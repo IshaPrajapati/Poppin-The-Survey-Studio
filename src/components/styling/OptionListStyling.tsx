@@ -10,10 +10,10 @@ interface LayoutCardDef {
 }
 
 const LAYOUT_CARDS: LayoutCardDef[] = [
-  { id: 'radio', label: 'Radio Style', description: 'Single-select circles' },
-  { id: 'checkbox', label: 'Checkbox Style', description: 'Multi-select checks' },
-  { id: 'filled', label: 'Filled Option', description: 'Clean full cards' },
-  { id: 'alternative', label: 'Alternative', description: '2-column pill grid' },
+  { id: 'radio', label: 'Radio', description: 'Single choice' },
+  { id: 'checkbox', label: 'Checkbox', description: 'Multi choice' },
+  { id: 'filled', label: 'Filled', description: 'Full card' },
+  { id: 'alternative', label: 'Alternative', description: '2-col grid' },
 ];
 
 function LayoutIllustration({ layout }: { layout: OptionLayout }) {
@@ -132,7 +132,7 @@ function LayoutIllustration({ layout }: { layout: OptionLayout }) {
           height="14"
           rx="4"
           fill="currentColor"
-          fillOpacity="0.18"
+          fillOpacity="0.14"
           stroke="currentColor"
           strokeOpacity="0.55"
         />
@@ -152,7 +152,7 @@ function LayoutIllustration({ layout }: { layout: OptionLayout }) {
           height="14"
           rx="4"
           fill="currentColor"
-          fillOpacity="0.06"
+          fillOpacity="0.04"
           stroke="currentColor"
           strokeOpacity="0.25"
         />
@@ -177,7 +177,7 @@ function LayoutIllustration({ layout }: { layout: OptionLayout }) {
         height="13"
         rx="6.5"
         fill="currentColor"
-        fillOpacity="0.18"
+        fillOpacity="0.14"
         stroke="currentColor"
         strokeOpacity="0.6"
       />
@@ -219,8 +219,8 @@ export function OptionListStyling() {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
-          Option Layout
+        <span className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
+          Option layout
         </span>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {LAYOUT_CARDS.map((card) => {
@@ -231,17 +231,17 @@ export function OptionListStyling() {
                 type="button"
                 onClick={() => updateStyling('optionList.layout', card.id)}
                 className={clsx(
-                  'flex flex-col items-start rounded-xl border p-2.5 text-left transition active:scale-[0.98]',
+                  'flex flex-col items-start rounded-lg border p-2.5 text-left transition-colors duration-150 active:scale-[0.98]',
                   active
-                    ? 'border-violet-500 bg-violet-500/10 text-violet-600 ring-2 ring-violet-500/20 dark:text-violet-300'
-                    : 'border-slate-200 bg-white/70 text-slate-500 hover:border-slate-300 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-400',
+                    ? 'border-[#2563eb] bg-[#2563eb]/8 text-[#2563eb] dark:border-[#3b82f6] dark:bg-[#3b82f6]/12 dark:text-[#60a5fa]'
+                    : 'border-black/[0.08] bg-[#fafafa] text-[#737373] hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#85858b]',
                 )}
               >
                 <LayoutIllustration layout={card.id} />
-                <span className="mt-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                <span className="mt-2 text-xs font-medium text-[#171717] dark:text-[#ededed]">
                   {card.label}
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] text-[#737373] dark:text-[#85858b]">
                   {card.description}
                 </span>
               </button>
@@ -250,16 +250,16 @@ export function OptionListStyling() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Option Height"
+          label="Option height"
           value={optionList.height}
           min={32}
           max={80}
           onChange={(val) => updateStyling('optionList.height', val)}
         />
         <SliderField
-          label="Corner Radius"
+          label="Corner radius"
           value={optionList.radius}
           min={0}
           max={40}
@@ -267,9 +267,9 @@ export function OptionListStyling() {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Bullet Spacing"
+          label="Bullet spacing"
           value={optionList.bulletSpacing}
           min={0}
           max={28}
@@ -277,7 +277,7 @@ export function OptionListStyling() {
           onChange={(val) => updateStyling('optionList.bulletSpacing', val)}
         />
         <SliderField
-          label="Option Spacing"
+          label="Option spacing"
           value={optionList.optionSpacing}
           min={4}
           max={24}

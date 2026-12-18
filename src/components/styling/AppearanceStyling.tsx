@@ -11,19 +11,19 @@ export function AppearanceStyling() {
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <ColorField
-          label="Card Background Color"
+          label="Card background color"
           value={appearance.backgroundColor}
           onChange={(val) => updateStyling('appearance.backgroundColor', val)}
         />
         <ColorField
-          label="Backdrop Overlay Color"
+          label="Backdrop overlay color"
           value={appearance.backdropColor}
           onChange={(val) => updateStyling('appearance.backdropColor', val)}
         />
       </div>
 
       <SliderField
-        label="Backdrop Opacity"
+        label="Backdrop opacity"
         value={appearance.backdropOpacity}
         min={0}
         max={100}
@@ -32,7 +32,7 @@ export function AppearanceStyling() {
       />
 
       <FourSideInput
-        label="Card Corner Radius"
+        label="Card corner radius"
         mode="corners"
         min={0}
         max={48}
@@ -53,7 +53,7 @@ export function AppearanceStyling() {
       />
 
       <SliderField
-        label="Display Delay"
+        label="Display delay"
         value={appearance.delaySeconds}
         min={0}
         max={15}

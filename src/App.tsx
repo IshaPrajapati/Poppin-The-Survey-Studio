@@ -6,6 +6,8 @@ import { StylingTab } from './components/styling/StylingTab';
 import { SurveyPreview } from './components/preview/SurveyPreview';
 import { ToastContainer } from './components/ui/ToastContainer';
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 export function App() {
   const activeTab = useSurveyStore((s) => s.ui.activeTab);
 
@@ -17,20 +19,20 @@ export function App() {
             {activeTab === 'content' ? (
               <motion.div
                 key="content-tab"
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: EASE_OUT }}
               >
                 <ContentTab />
               </motion.div>
             ) : (
               <motion.div
                 key="styling-tab"
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: EASE_OUT }}
               >
                 <StylingTab />
               </motion.div>

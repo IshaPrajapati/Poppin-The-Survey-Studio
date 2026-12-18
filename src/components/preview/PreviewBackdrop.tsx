@@ -8,6 +8,12 @@ interface PreviewBackdropProps {
   overlayVisible: boolean;
 }
 
+const SAMPLE_ITEMS = [
+  { title: 'Onboarding checklist', meta: 'Updated 14m ago', tag: 'Setup' },
+  { title: 'Q4 NPS cohort export', meta: '1,284 responses', tag: 'Report' },
+  { title: 'Billing & seat limits', meta: '12 active seats', tag: 'Team' },
+];
+
 export function PreviewBackdrop({
   fauxAppTheme,
   backdropColor,
@@ -22,102 +28,93 @@ export function PreviewBackdrop({
   const isDark = fauxAppTheme === 'dark';
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Faux host app UI */}
+    <div className="pointer-events-none absolute inset-0 overflow-hidden select-none">
+      {/* Plausible host application UI */}
       <div
         className={
           isDark
-            ? 'h-full w-full bg-gradient-to-b from-[#0E1324] via-[#131932] to-[#0B0F1E] p-5 pt-4 text-slate-100'
-            : 'h-full w-full bg-gradient-to-b from-slate-50 via-indigo-50/50 to-slate-100 p-5 pt-4 text-slate-900'
+            ? 'h-full w-full bg-[#141415] p-5 pt-4 text-[#ededed]'
+            : 'h-full w-full bg-[#fafafa] p-5 pt-4 text-[#171717]'
         }
       >
-        {/* Top faux navbar */}
         <div className="mb-5 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 opacity-85" />
-            <div className="space-y-1.5">
-              <div
-                className={
-                  isDark
-                    ? 'h-2.5 w-24 rounded-full bg-white/15'
-                    : 'h-2.5 w-24 rounded-full bg-slate-300/80'
-                }
-              />
-              <div
-                className={
-                  isDark
-                    ? 'h-2 w-16 rounded-full bg-white/10'
-                    : 'h-2 w-16 rounded-full bg-slate-200'
-                }
-              />
-            </div>
+          <div>
+            <p className={isDark ? 'text-xs text-[#85858b]' : 'text-xs text-[#737373]'}>
+              Workspace
+            </p>
+            <p className="text-base font-medium tracking-tight">Northstar Analytics</p>
           </div>
           <div
             className={
-              isDark ? 'h-8 w-8 rounded-full bg-white/10' : 'h-8 w-8 rounded-full bg-slate-200/90'
+              isDark
+                ? 'flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-[#232325] text-xs font-medium text-[#a1a1a6]'
+                : 'flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white text-xs font-medium text-[#525252]'
             }
-          />
+          >
+            AP
+          </div>
         </div>
 
-        {/* Faux hero card */}
+        {/* Host app summary card */}
         <div
           className={
             isDark
-              ? 'mb-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4'
-              : 'mb-4 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm'
+              ? 'mb-4 rounded-xl border border-white/[0.08] bg-[#19191b] p-4'
+              : 'mb-4 rounded-xl border border-black/[0.08] bg-white p-4 shadow-xs'
           }
         >
-          <div className="mb-3 h-24 rounded-xl bg-gradient-to-r from-violet-500/25 via-indigo-500/20 to-cyan-400/25" />
+          <p className={isDark ? 'text-xs text-[#85858b]' : 'text-xs text-[#737373]'}>
+            Weekly active workspaces
+          </p>
+          <div className="mt-1 flex items-baseline justify-between">
+            <span className="font-mono-spec text-2xl font-medium">4,812</span>
+            <span className="font-mono-spec text-xs text-[#16a34a] dark:text-[#4cc38a]">
+              +8.4% vs last wk
+            </span>
+          </div>
           <div
             className={
               isDark
-                ? 'mb-2 h-3 w-2/3 rounded-full bg-white/15'
-                : 'mb-2 h-3 w-2/3 rounded-full bg-slate-200'
+                ? 'mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#232325]'
+                : 'mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5]'
             }
-          />
-          <div
-            className={
-              isDark
-                ? 'h-2.5 w-1/2 rounded-full bg-white/10'
-                : 'h-2.5 w-1/2 rounded-full bg-slate-200/70'
-            }
-          />
+          >
+            <div className="h-full w-3/4 rounded-full bg-[#2563eb] dark:bg-[#3b82f6]" />
+          </div>
         </div>
 
-        {/* Faux list items */}
-        <div className="space-y-3">
-          {[1, 2, 3].map((row) => (
+        {/* Host app recent rows */}
+        <div className="space-y-2.5">
+          {SAMPLE_ITEMS.map((item) => (
             <div
-              key={row}
+              key={item.title}
               className={
                 isDark
-                  ? 'flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.04] p-3'
-                  : 'flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-white/80 p-3'
+                  ? 'flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#19191b] px-3.5 py-3'
+                  : 'flex items-center justify-between rounded-xl border border-black/[0.08] bg-white px-3.5 py-3'
               }
             >
-              <div
+              <div>
+                <p className="text-xs font-medium">{item.title}</p>
+                <p
+                  className={
+                    isDark
+                      ? 'font-mono-spec mt-0.5 text-[11px] text-[#85858b]'
+                      : 'font-mono-spec mt-0.5 text-[11px] text-[#737373]'
+                  }
+                >
+                  {item.meta}
+                </p>
+              </div>
+              <span
                 className={
                   isDark
-                    ? 'h-10 w-10 rounded-xl bg-white/10'
-                    : 'h-10 w-10 rounded-xl bg-slate-200/80'
+                    ? 'rounded-md border border-white/[0.08] bg-[#232325] px-2 py-0.5 text-[11px] text-[#a1a1a6]'
+                    : 'rounded-md border border-black/[0.08] bg-[#f4f4f5] px-2 py-0.5 text-[11px] text-[#525252]'
                 }
-              />
-              <div className="flex-1 space-y-1.5">
-                <div
-                  className={
-                    isDark
-                      ? 'h-2.5 w-3/4 rounded-full bg-white/15'
-                      : 'h-2.5 w-3/4 rounded-full bg-slate-300/70'
-                  }
-                />
-                <div
-                  className={
-                    isDark
-                      ? 'h-2 w-1/2 rounded-full bg-white/10'
-                      : 'h-2 w-1/2 rounded-full bg-slate-200'
-                  }
-                />
-              </div>
+              >
+                {item.tag}
+              </span>
             </div>
           ))}
         </div>

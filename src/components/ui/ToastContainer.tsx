@@ -3,11 +3,11 @@ import { AlertCircle, CheckCircle2, Info, X, AlertTriangle } from 'lucide-react'
 import clsx from 'clsx';
 import { useToastStore, type ToastVariant } from '../../store/useToastStore';
 
-const VARIANT_STYLES: Record<ToastVariant, string> = {
-  info: 'border-violet-500/30 bg-slate-900/90 text-slate-100 dark:bg-[#171C31]/95',
-  success: 'border-emerald-500/40 bg-emerald-950/90 text-emerald-100',
-  warning: 'border-amber-500/40 bg-amber-950/90 text-amber-100',
-  error: 'border-rose-500/40 bg-rose-950/90 text-rose-100',
+const VARIANT_ICON_COLOR: Record<ToastVariant, string> = {
+  info: 'text-[#a1a1a6]',
+  success: 'text-[#4cc38a]',
+  warning: 'text-amber-400',
+  error: 'text-[#e5484d]',
 };
 
 const VARIANT_ICON: Record<ToastVariant, typeof Info> = {
@@ -24,7 +24,7 @@ export function ToastContainer() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-5 right-5 z-[100] flex max-w-sm flex-col gap-2"
+      className="pointer-events-none fixed bottom-4 right-4 z-[100] flex max-w-sm flex-col gap-2"
     >
       <AnimatePresence>
         {toasts.map((toast) => {
@@ -32,16 +32,16 @@ export function ToastContainer() {
           return (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 14, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className={clsx(
-                'pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-xs font-medium shadow-2xl backdrop-blur-xl',
-                VARIANT_STYLES[toast.variant],
-              )}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#19191b] px-3.5 py-2.5 text-xs font-normal text-[#ededed] shadow-lg"
             >
-              <Icon className="h-4 w-4 shrink-0 opacity-90" />
+              <Icon
+                className={clsx('h-4 w-4 shrink-0', VARIANT_ICON_COLOR[toast.variant])}
+                strokeWidth={1.5}
+              />
               <span className="flex-1 leading-relaxed">{toast.message}</span>
               {toast.actionLabel && toast.onAction && (
                 <button
@@ -50,7 +50,7 @@ export function ToastContainer() {
                     toast.onAction?.();
                     dismissToast(toast.id);
                   }}
-                  className="rounded-lg bg-white/15 px-2 py-1 text-[11px] font-semibold transition hover:bg-white/25"
+                  className="rounded-md border border-white/[0.12] bg-[#232325] px-2 py-1 text-xs font-medium text-[#ededed] transition-colors duration-150 hover:bg-white/[0.1]"
                 >
                   {toast.actionLabel}
                 </button>
@@ -59,9 +59,9 @@ export function ToastContainer() {
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={() => dismissToast(toast.id)}
-                className="rounded-md p-0.5 opacity-70 transition hover:bg-white/10 hover:opacity-100"
+                className="rounded-md p-0.5 text-[#85858b] transition-colors duration-150 hover:text-[#ededed]"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </motion.div>
           );

@@ -11,6 +11,8 @@ import { QuestionScreen } from './QuestionScreen';
 import { ThankYouScreen } from './ThankYouScreen';
 import { PreviewControls } from './PreviewControls';
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 export function SurveyPreview() {
   const questions = useSurveyStore((s) => s.questions);
   const thankYou = useSurveyStore((s) => s.thankYou);
@@ -112,13 +114,14 @@ export function SurveyPreview() {
         <AnimatePresence>
           {effectiveCountdown > 0 && (
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="absolute left-1/2 top-6 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/20 bg-slate-900/90 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md"
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: EASE_OUT }}
+              className="font-mono-spec absolute left-1/2 top-6 z-30 flex -translate-x-1/2 items-center gap-2 rounded-lg border border-white/[0.12] bg-[#19191b] px-3.5 py-2 text-xs font-medium text-[#ededed] shadow-lg"
             >
-              <Clock className="h-3.5 w-3.5 text-cyan-400" />
-              <span>Appears in {effectiveCountdown}s...</span>
+              <Clock className="h-3.5 w-3.5 text-[#3b82f6]" strokeWidth={1.5} />
+              <span>Appears in {String(effectiveCountdown).padStart(2, '0')}s</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -127,22 +130,23 @@ export function SurveyPreview() {
         <AnimatePresence>
           {!showSurveyCard && effectiveCountdown === 0 && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.18, ease: EASE_OUT }}
               className="absolute inset-x-0 bottom-12 z-30 flex flex-col items-center gap-2 px-6"
             >
               {previewPage.kind === 'ended' && (
-                <div className="rounded-xl bg-slate-900/85 px-3 py-1.5 text-[11px] font-medium text-slate-200 shadow-lg backdrop-blur-md">
+                <div className="rounded-lg border border-white/[0.1] bg-[#19191b] px-3 py-1.5 text-xs font-medium text-[#ededed] shadow-md">
                   Survey ended
                 </div>
               )}
               <button
                 type="button"
                 onClick={handleRestartImmediate}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-xl shadow-violet-600/35 transition hover:brightness-110 active:scale-95"
+                className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-white/[0.1] bg-[#171717] px-4 text-xs font-medium text-white shadow-md transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Re-open survey</span>
               </button>
             </motion.div>
@@ -150,22 +154,21 @@ export function SurveyPreview() {
         </AnimatePresence>
 
         {/* Survey Modal / Bottom Sheet Card */}
-        <div className="relative z-20 flex h-full w-full items-end justify-center p-3.5 pb-6">
+        <div className="relative z-20 flex h-full w-full items-end justify-center p-4 pb-6">
           <AnimatePresence>
             {showSurveyCard && (
               <motion.div
                 key="survey-card"
-                initial={{ opacity: 0, y: 40, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 36, scale: 0.95 }}
-                transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: 0.22, ease: EASE_OUT }}
                 style={{
                   backgroundColor: styling.appearance.backgroundColor,
                   borderRadius: cardRadius,
                 }}
-                className="relative max-h-[86%] w-full overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+                className="relative max-h-[86%] w-full overflow-y-auto shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
               >
-                {/* Cross button row */}
                 {styling.cross.enabled && (
                   <div className="flex justify-end">
                     <CrossButton config={styling.cross} onClose={() => setIsOpen(false)} />
@@ -177,10 +180,10 @@ export function SurveyPreview() {
                     {previewPage.kind === 'thankyou' && thankYou.enabled ? (
                       <motion.div
                         key="thankyou-screen"
-                        initial={{ opacity: 0, x: 18 }}
+                        initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -18 }}
-                        transition={{ duration: 0.2 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        transition={{ duration: 0.16, ease: EASE_OUT }}
                       >
                         <ThankYouScreen
                           content={thankYou}
@@ -193,10 +196,10 @@ export function SurveyPreview() {
                       activeQuestion && (
                         <motion.div
                           key={activeQuestion.id}
-                          initial={{ opacity: 0, x: 18 }}
+                          initial={{ opacity: 0, x: 10 }}
                           animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -18 }}
-                          transition={{ duration: 0.2 }}
+                          exit={{ opacity: 0, x: -10 }}
+                          transition={{ duration: 0.16, ease: EASE_OUT }}
                         >
                           <QuestionScreen
                             question={activeQuestion}

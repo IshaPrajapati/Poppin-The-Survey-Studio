@@ -25,9 +25,17 @@ const WEIGHT_OPTIONS = [
 ];
 
 const ALIGN_OPTIONS: Array<{ value: Align; label: string; icon: ReactNode }> = [
-  { value: 'left', label: 'Left', icon: <AlignLeft className="h-3.5 w-3.5" /> },
-  { value: 'center', label: 'Center', icon: <AlignCenter className="h-3.5 w-3.5" /> },
-  { value: 'right', label: 'Right', icon: <AlignRight className="h-3.5 w-3.5" /> },
+  { value: 'left', label: 'Left', icon: <AlignLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> },
+  {
+    value: 'center',
+    label: 'Center',
+    icon: <AlignCenter className="h-3.5 w-3.5" strokeWidth={1.5} />,
+  },
+  {
+    value: 'right',
+    label: 'Right',
+    icon: <AlignRight className="h-3.5 w-3.5" strokeWidth={1.5} />,
+  },
 ];
 
 export function TextStyling({ basePath, value }: TextStylingProps) {
@@ -37,7 +45,7 @@ export function TextStyling({ basePath, value }: TextStylingProps) {
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <ColorField
-          label="Text Color"
+          label="Text color"
           value={value.color}
           onChange={(val) => updateStyling(`${basePath}.color`, val)}
         />
@@ -47,16 +55,16 @@ export function TextStyling({ basePath, value }: TextStylingProps) {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Font Size"
+          label="Font size"
           value={value.fontSize}
           min={10}
           max={36}
           onChange={(val) => updateStyling(`${basePath}.fontSize`, val)}
         />
         <SelectField
-          label="Font Weight"
+          label="Font weight"
           value={value.fontWeight}
           options={WEIGHT_OPTIONS}
           onChange={(val) => updateStyling(`${basePath}.fontWeight`, val)}

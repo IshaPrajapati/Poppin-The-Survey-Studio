@@ -38,8 +38,8 @@ export function ThankYouScreen({ content, styling, onClose, onRestart }: ThankYo
     if (prefersReduced) return;
 
     confetti({
-      particleCount: 45,
-      spread: 60,
+      particleCount: 36,
+      spread: 52,
       origin: { x: 0.75, y: 0.55 },
       disableForReducedMotion: true,
     });
@@ -52,15 +52,15 @@ export function ThankYouScreen({ content, styling, onClose, onRestart }: ThankYo
         break;
       case 'restart':
         onRestart();
-        showToast('Survey restarted from Question 1.', 'info');
+        showToast('Survey restarted from Question 1', 'info');
         break;
       case 'next-survey':
-        showToast('Mock: Launching next survey campaign...', 'info');
+        showToast('Mock: launching next survey campaign', 'info');
         break;
       case 'url': {
         const target = content.redirect.url.trim();
         if (!isValidHttpUrl(target)) {
-          showToast('Invalid redirect URL. Please enter a valid http(s):// link.', 'warning');
+          showToast('Enter a valid http:// or https:// redirect URL', 'warning');
           return;
         }
         showToast(`Would redirect to ${target}`, 'success', {
@@ -88,9 +88,10 @@ export function ThankYouScreen({ content, styling, onClose, onRestart }: ThankYo
     margin: marginToCSS(styling.thankYou.image.margin),
   };
 
+  const emblemAccent = styling.cta.backgroundColor || '#2563EB';
+
   return (
     <div className="flex flex-col items-center text-center">
-      {/* Uploaded Media or Default Celebration Graphic */}
       <div style={mediaStyle} className="flex shrink-0 items-center justify-center overflow-hidden">
         {content.media ? (
           content.media.kind === 'lottie' && lottieData ? (
@@ -103,52 +104,36 @@ export function ThankYouScreen({ content, styling, onClose, onRestart }: ThankYo
             />
           )
         ) : (
-          <svg viewBox="0 0 80 80" fill="none" className="h-full w-full" aria-hidden="true">
-            <circle cx="40" cy="40" r="36" fill="url(#tyGrad)" fillOpacity="0.14" />
-            <circle cx="40" cy="40" r="26" fill="url(#tyGrad)" />
+          <svg viewBox="0 0 64 64" fill="none" className="h-full w-full" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill={emblemAccent} fillOpacity="0.12" />
+            <circle cx="32" cy="32" r="20" fill={emblemAccent} />
             <path
-              d="M29 40.5L36.5 48L52 32.5"
+              d="M23.5 32.5L29 38L41 26"
               stroke="white"
-              strokeWidth="4"
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <defs>
-              <linearGradient
-                id="tyGrad"
-                x1="14"
-                y1="14"
-                x2="66"
-                y2="66"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="#7C3AED" />
-                <stop offset="1" stopColor="#22D3EE" />
-              </linearGradient>
-            </defs>
           </svg>
         )}
       </div>
 
-      {/* Title */}
       <h4 style={titleCSS} className="w-full">
-        {content.title.trim() || 'Thank you!'}
+        {content.title.trim() || 'Response recorded'}
       </h4>
 
-      {/* Subtitle */}
       {(content.description.trim().length > 0 || content.title.trim().length === 0) && (
         <p style={subtitleCSS} className="w-full">
-          {content.description.trim() || 'Your response has been recorded.'}
+          {content.description.trim() || 'Your feedback has been saved.'}
         </p>
       )}
 
-      {/* CTA Button */}
       <div className={`flex w-full ${buttonWrapperJustify}`}>
         <button
           type="button"
           onClick={handleCtaClick}
           style={buttonCSS}
-          className="cursor-pointer transition-all duration-150 hover:brightness-110 active:scale-[0.97]"
+          className="cursor-pointer transition-[opacity,filter,transform] duration-150 hover:brightness-105 active:scale-[0.98]"
         >
           {content.ctaText.trim() || 'Done'}
         </button>

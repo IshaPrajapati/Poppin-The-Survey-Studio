@@ -17,9 +17,9 @@ export function CommentBox({ value, onChange, styleConfig }: CommentBoxProps) {
         rows={2}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Add additional comments (optional)..."
+        placeholder="Additional comments"
         style={css}
-        className="w-full resize-none rounded-xl px-3 py-2 outline-none transition placeholder:opacity-55 focus:ring-2 focus:ring-violet-500/25"
+        className="w-full resize-none rounded-lg px-3 py-2 outline-none transition-[border-color] duration-150 placeholder:opacity-55 focus:ring-2 focus:ring-blue-500/20"
       />
     </div>
   );

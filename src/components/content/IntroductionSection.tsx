@@ -16,10 +16,9 @@ interface IntroductionSectionProps {
 function questionHasUserData(q: Question): boolean {
   const hasCustomLogic = q.logic.length > 0;
   const hasNonGenericTitle =
-    q.title.trim().length > 0 && !q.title.startsWith('What could we improve in step');
+    q.title.trim().length > 0 && !q.title.startsWith('Which area needs work in step');
   const hasNonGenericDesc =
-    q.description.trim().length > 0 &&
-    q.description !== 'Select the option that best describes your view.';
+    q.description.trim().length > 0 && q.description !== 'Pick the closest match for your team.';
   return hasCustomLogic || hasNonGenericTitle || hasNonGenericDesc || q.options.length > 3;
 }
 
@@ -56,9 +55,9 @@ export function IntroductionSection({
 
   return (
     <Section
-      title="Introduction Page"
-      subtitle="Configure the number of survey question pages"
-      icon={<Layers className="h-4 w-4" />}
+      title="Introduction page"
+      subtitle="Set total question pages"
+      icon={<Layers className="h-4 w-4" strokeWidth={1.5} />}
       badge={`${pageCount} ${pageCount === 1 ? 'page' : 'pages'}`}
       isOpen={isOpen}
       onToggle={onToggle}
@@ -68,12 +67,12 @@ export function IntroductionSection({
           <div>
             <label
               htmlFor="page-count-input"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-200"
+              className="block text-xs font-medium text-[#171717] dark:text-[#ededed]"
             >
-              Number of Survey Pages
+              Number of survey pages
             </label>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Choose between 1 and 20 question pages. Existing data is preserved when resizing.
+            <p className="mt-0.5 text-xs text-[#737373] dark:text-[#85858b]">
+              Range 1 to 20 pages. Remaining questions keep their content.
             </p>
           </div>
 
@@ -83,12 +82,12 @@ export function IntroductionSection({
               disabled={pageCount <= 1}
               aria-label="Decrease number of survey pages"
               onClick={() => requestPageCount(pageCount - 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.1] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.1] bg-white text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
             >
-              <Minus className="h-4 w-4" />
+              <Minus className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
-            <div className="relative flex h-9 w-16 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white/90 dark:border-white/[0.1] dark:bg-white/[0.04]">
+            <div className="flex h-9 w-16 items-center justify-center rounded-lg border border-black/[0.1] bg-white dark:border-white/[0.08] dark:bg-[#232325]">
               <input
                 id="page-count-input"
                 type="number"
@@ -101,7 +100,7 @@ export function IntroductionSection({
                     requestPageCount(val);
                   }
                 }}
-                className="w-full bg-transparent text-center text-sm font-bold tabular-nums text-slate-900 outline-none dark:text-white"
+                className="font-mono-spec w-full bg-transparent text-center text-sm font-medium text-[#171717] outline-none dark:text-[#ededed]"
               />
             </div>
 
@@ -110,34 +109,34 @@ export function IntroductionSection({
               disabled={pageCount >= 20}
               aria-label="Increase number of survey pages"
               onClick={() => requestPageCount(pageCount + 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.1] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.1] bg-white text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </div>
         </div>
 
-        {/* Confirmation bar if decreasing removes customized questions */}
         <AnimatePresence>
           {pendingDecrease !== null && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-xs text-amber-800 dark:text-amber-200"
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200"
             >
               <div className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" />
+                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" strokeWidth={1.5} />
                 <span>
-                  Reducing to {pendingDecrease} {pendingDecrease === 1 ? 'page' : 'pages'} will
-                  remove {pageCount - pendingDecrease} question(s) with edited content.
+                  Reducing to {pendingDecrease} {pendingDecrease === 1 ? 'page' : 'pages'} removes{' '}
+                  {pageCount - pendingDecrease} edited question(s).
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setPendingDecrease(null)}
-                  className="rounded-lg px-2.5 py-1 text-xs font-medium hover:bg-black/5 dark:hover:bg-white/10"
+                  className="rounded-md px-2.5 py-1 text-xs font-medium hover:bg-black/5 dark:hover:bg-white/10"
                 >
                   Cancel
                 </button>
@@ -147,9 +146,9 @@ export function IntroductionSection({
                     const target = pendingDecrease;
                     setPendingDecrease(null);
                     setPageCount(target);
-                    showToast(`Survey resized to ${target} page(s). Press Ctrl+Z to undo.`, 'info');
+                    showToast(`Resized to ${target} page(s)`, 'info');
                   }}
-                  className="rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-semibold text-slate-950 transition hover:bg-amber-400 active:scale-95"
+                  className="rounded-md bg-amber-500 px-2.5 py-1 text-xs font-medium text-[#141415] transition-opacity duration-150 hover:opacity-90"
                 >
                   Remove
                 </button>
@@ -158,12 +157,9 @@ export function IntroductionSection({
           )}
         </AnimatePresence>
 
-        {/* Live Question Chips */}
-        <div className="space-y-1.5">
-          <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-400">
-            Survey Flow
-          </span>
-          <div className="flex flex-wrap gap-1.5">
+        <div className="space-y-2">
+          <span className="block text-xs text-[#737373] dark:text-[#85858b]">Survey flow</span>
+          <div className="flex flex-wrap gap-2">
             <AnimatePresence initial={false}>
               {questions.map((q, idx) => {
                 const isActive = previewPage.kind === 'question' && previewPage.questionId === q.id;
@@ -171,23 +167,29 @@ export function IntroductionSection({
                   <motion.button
                     key={q.id}
                     type="button"
-                    layout
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.18 }}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => {
                       setPreviewPage({ kind: 'question', questionId: q.id });
                       onSelectQuestion(q.id);
                     }}
                     className={clsx(
-                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition active:scale-95',
+                      'inline-flex h-7 items-center gap-2 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150 active:scale-[0.98]',
                       isActive
-                        ? 'border-violet-500/60 bg-violet-500/15 text-violet-700 dark:text-violet-200'
-                        : 'border-slate-200 bg-white/80 text-slate-600 hover:border-slate-300 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]',
+                        ? 'border-[#2563eb]/40 bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6]/40 dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
+                        : 'border-black/[0.08] bg-[#fafafa] text-[#525252] hover:border-black/[0.16] hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]',
                     )}
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+                    <span
+                      className={clsx(
+                        'h-1.5 w-1.5 rounded-full',
+                        isActive
+                          ? 'bg-[#2563eb] dark:bg-[#3b82f6]'
+                          : 'bg-[#737373] dark:bg-[#85858b]',
+                      )}
+                    />
                     <span>Question {idx + 1}</span>
                   </motion.button>
                 );

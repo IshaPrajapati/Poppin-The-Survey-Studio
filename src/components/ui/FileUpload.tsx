@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Lottie } from 'lottie-react';
 import { CheckCircle2, FileWarning, Trash2, UploadCloud } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import clsx from 'clsx';
 import { decodeLottieFromSrc } from '../../utils/fileHelpers';
 
@@ -50,7 +49,7 @@ export function FileUpload({
 
   return (
     <div className="space-y-2">
-      <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">{label}</span>
+      <span className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">{label}</span>
 
       <input
         ref={inputRef}
@@ -82,47 +81,50 @@ export function FileUpload({
             handleFiles(e.dataTransfer.files);
           }}
           className={clsx(
-            'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-5 text-center transition-all',
+            'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-5 text-center transition-colors duration-150',
             dragging
-              ? 'border-violet-500 bg-violet-500/10'
-              : 'border-slate-300/80 bg-slate-50/60 hover:border-violet-400 hover:bg-violet-500/5 dark:border-white/[0.12] dark:bg-white/[0.02] dark:hover:border-violet-500/50',
+              ? 'border-[#2563eb] bg-[#2563eb]/5 dark:border-[#3b82f6]'
+              : 'border-black/[0.14] bg-[#fafafa] hover:border-black/[0.28] dark:border-white/[0.12] dark:bg-[#141415] dark:hover:border-white/[0.24]',
           )}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-300">
-            <UploadCloud className="h-5 w-5" />
-          </div>
+          <UploadCloud className="h-5 w-5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
           <div>
-            <p className="text-xs font-medium text-slate-700 dark:text-slate-200">
-              Click to upload or drag & drop
+            <p className="text-xs font-medium text-[#171717] dark:text-[#ededed]">
+              Choose file or drop here
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{helperText}</p>
+            <p className="mt-1 text-xs text-[#737373] dark:text-[#85858b]">{helperText}</p>
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/80 p-2.5 dark:border-white/[0.1] dark:bg-white/[0.04]">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.08] bg-[#fafafa] p-2 dark:border-white/[0.08] dark:bg-[#232325]">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#141415]">
               {value.kind === 'lottie' && lottieData ? (
-                <Lottie src={lottieData} autoplay loop className="h-11 w-11" />
+                <Lottie src={lottieData} autoplay loop className="h-10 w-10" />
               ) : (
                 <img src={value.src} alt={value.name} className="h-full w-full object-contain" />
               )}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                <p className="truncate text-xs font-medium text-slate-800 dark:text-slate-100">
+                <CheckCircle2
+                  className="h-4 w-4 shrink-0 text-[#16a34a] dark:text-[#4cc38a]"
+                  strokeWidth={1.5}
+                />
+                <p className="truncate text-xs font-medium text-[#171717] dark:text-[#ededed]">
                   {value.name}
                 </p>
               </div>
-              <p className="text-[11px] uppercase tracking-wider text-slate-400">{value.kind}</p>
+              <p className="font-mono-spec text-xs text-[#737373] dark:text-[#85858b]">
+                {value.kind}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="rounded-lg px-2 py-1 text-xs font-medium text-violet-600 transition hover:bg-violet-500/10 dark:text-violet-300"
+              className="rounded-md px-2 py-1 text-xs font-medium text-[#2563eb] transition-colors duration-150 hover:bg-black/[0.04] dark:text-[#60a5fa] dark:hover:bg-white/[0.06]"
             >
               Replace
             </button>
@@ -130,28 +132,20 @@ export function FileUpload({
               type="button"
               aria-label="Remove uploaded media"
               onClick={onRemove}
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-rose-500 transition hover:bg-rose-500/10 active:scale-95"
+              className="flex h-8 w-8 items-center justify-center rounded-md text-[#737373] transition-colors duration-150 hover:text-[#dc2626] dark:text-[#85858b] dark:hover:text-[#e5484d]"
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash2 className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </div>
         </div>
       )}
 
-      <AnimatePresence>
-        {error && (
-          <motion.div
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: [0, -5, 5, -3, 3, 0] }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-600 dark:text-rose-300"
-          >
-            <FileWarning className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            <span>{error}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {error && (
+        <div className="flex items-start gap-2 rounded-lg border border-[#dc2626]/30 bg-[#dc2626]/8 px-3 py-2 text-xs text-[#dc2626] dark:border-[#e5484d]/30 dark:text-[#e5484d]">
+          <FileWarning className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
+          <span>{error}</span>
+        </div>
+      )}
     </div>
   );
 }

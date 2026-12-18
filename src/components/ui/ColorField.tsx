@@ -5,17 +5,17 @@ import clsx from 'clsx';
 
 const PRESET_SWATCHES = [
   '#FFFFFF',
-  '#F8FAFC',
+  '#F4F4F5',
+  '#171717',
   '#0F172A',
-  '#1E293B',
-  '#6D28D9',
-  '#4F46E5',
-  '#22D3EE',
-  '#EC4899',
-  '#EA580C',
-  '#10B981',
-  '#E2E8F0',
-  '#64748B',
+  '#2563EB',
+  '#1D4ED8',
+  '#0891B2',
+  '#16A34A',
+  '#C2410C',
+  '#DC2626',
+  '#E4E4E7',
+  '#737373',
 ];
 
 interface ColorFieldProps {
@@ -48,23 +48,23 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
 
   return (
     <div ref={containerRef} className="relative space-y-1.5">
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
         {label}
       </label>
       <div
         className={clsx(
-          'flex items-center gap-2 rounded-xl border px-2.5 py-1.5 transition-all',
-          'bg-white/80 dark:bg-white/[0.04]',
+          'flex h-9 items-center gap-2 rounded-lg border px-2 transition-[border-color] duration-150',
+          'bg-white dark:bg-[#232325]',
           open
-            ? 'border-violet-500 ring-2 ring-violet-500/25'
-            : 'border-slate-200 hover:border-slate-300 dark:border-white/[0.1] dark:hover:border-white/[0.18]',
+            ? 'border-[#2563eb] dark:border-[#3b82f6]'
+            : 'border-black/[0.1] hover:border-black/[0.18] dark:border-white/[0.08] dark:hover:border-white/[0.16]',
         )}
       >
         <button
           type="button"
           aria-label={`Open color picker for ${label}`}
           onClick={() => setOpen((o) => !o)}
-          className="bg-checkerboard relative h-6 w-6 shrink-0 overflow-hidden rounded-lg border border-slate-300/60 shadow-inner dark:border-white/15"
+          className="bg-checkerboard relative h-5 w-5 shrink-0 overflow-hidden rounded-[5px] border border-black/15 dark:border-white/15"
         >
           <span className="absolute inset-0" style={{ backgroundColor: value }} />
         </button>
@@ -76,20 +76,20 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
             const raw = e.target.value;
             onChange(raw.startsWith('#') ? raw : `#${raw}`);
           }}
-          className="w-full min-w-0 bg-transparent font-mono text-xs font-medium uppercase text-slate-800 outline-none dark:text-slate-200"
+          className="font-mono-spec w-full min-w-0 bg-transparent text-xs font-medium uppercase text-[#171717] outline-none dark:text-[#ededed]"
         />
       </div>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.97 }}
-            transition={{ duration: 0.15 }}
-            className="absolute left-0 top-full z-50 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-white/15 dark:bg-[#171B2E]"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-0 top-full z-50 mt-2 w-56 rounded-xl border border-black/[0.1] bg-white p-3 shadow-xl dark:border-white/[0.12] dark:bg-[#19191b]"
           >
-            <HexColorPicker color={value} onChange={onChange} className="!w-full !h-36" />
+            <HexColorPicker color={value} onChange={onChange} className="!h-36 !w-full" />
             <div className="mt-3 grid grid-cols-6 gap-1.5">
               {PRESET_SWATCHES.map((swatch) => (
                 <button
@@ -99,10 +99,10 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
                   aria-label={`Choose color ${swatch}`}
                   onClick={() => onChange(swatch)}
                   className={clsx(
-                    'h-6 w-full rounded-md border transition hover:scale-105',
+                    'h-6 w-full rounded-[5px] border transition-transform duration-150 active:scale-[0.96]',
                     value.toUpperCase() === swatch
-                      ? 'border-violet-500 ring-2 ring-violet-500/30'
-                      : 'border-slate-300/60 dark:border-white/15',
+                      ? 'border-[#2563eb] ring-2 ring-[#2563eb]/30'
+                      : 'border-black/15 dark:border-white/15',
                   )}
                   style={{ backgroundColor: swatch }}
                 />

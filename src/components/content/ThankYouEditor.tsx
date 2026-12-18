@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { CheckSquare } from 'lucide-react';
 import { useSurveyStore } from '../../store/useSurveyStore';
 import { isValidHttpUrl, validateAndReadThankYouMedia } from '../../utils/fileHelpers';
 import type { ThankYouContent } from '../../types/survey';
@@ -53,12 +53,12 @@ export function ThankYouEditor({ isOpen, onToggle }: ThankYouEditorProps) {
 
   return (
     <Section
-      title="Thank You Page"
+      title="Thank you page"
       subtitle={
-        thankYou.enabled ? 'Shown after survey completion' : 'Disabled — survey ends directly'
+        thankYou.enabled ? 'Shown after survey completion' : 'Disabled — closes after last question'
       }
-      icon={<Sparkles className="h-4 w-4" />}
-      badge={thankYou.enabled ? 'Active' : 'Off'}
+      icon={<CheckSquare className="h-4 w-4" strokeWidth={1.5} />}
+      badge={thankYou.enabled ? 'On' : 'Off'}
       isOpen={isOpen}
       onToggle={() => {
         onToggle();
@@ -80,16 +80,16 @@ export function ThankYouEditor({ isOpen, onToggle }: ThankYouEditorProps) {
       }
     >
       {!thankYou.enabled ? (
-        <div className="rounded-xl border border-dashed border-slate-200 px-4 py-5 text-center text-xs text-slate-500 dark:border-white/[0.1] dark:text-slate-400">
-          Thank You page is disabled. Enable the toggle in the header to customize completion media
-          and redirects.
+        <div className="rounded-lg border border-dashed border-black/[0.12] px-4 py-5 text-center text-xs text-[#737373] dark:border-white/[0.1] dark:text-[#85858b]">
+          Thank you page is disabled. Enable the switch above to customize completion media and
+          redirect behavior.
         </div>
       ) : (
         <div className="space-y-4" onFocus={syncToThankYou}>
           <FileUpload
-            label="Media (Image, GIF, or Lottie JSON)"
+            label="Media (PNG, JPG, JPEG, GIF, Lottie JSON)"
             accept=".png,.jpg,.jpeg,.gif,.json,image/png,image/jpeg,image/gif,application/json"
-            helperText="PNG, JPG, JPEG, GIF, or Lottie .json up to 5 MB"
+            helperText="Up to 5 MB"
             value={thankYou.media}
             error={uploadError}
             onSelectFile={handleFile}
@@ -100,25 +100,25 @@ export function ThankYouEditor({ isOpen, onToggle }: ThankYouEditorProps) {
           />
 
           <TextField
-            label="Thank You Title"
+            label="Thank you title"
             value={thankYou.title}
             onChange={(val) => updateThankYou({ title: val })}
-            placeholder="Thank you!"
+            placeholder="Response recorded"
             onFocus={syncToThankYou}
           />
 
           <TextAreaField
-            label="Thank You Subtitle"
+            label="Thank you subtitle"
             value={thankYou.description}
             onChange={(val) => updateThankYou({ description: val })}
-            placeholder="We appreciate your feedback."
+            placeholder="Optional closing note"
             rows={2}
             onFocus={syncToThankYou}
           />
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <TextField
-              label="CTA Button Text"
+              label="Button text"
               value={thankYou.ctaText}
               onChange={(val) => updateThankYou({ ctaText: val })}
               placeholder="Done"
@@ -126,7 +126,7 @@ export function ThankYouEditor({ isOpen, onToggle }: ThankYouEditorProps) {
             />
 
             <SelectField
-              label="Redirect Action"
+              label="Redirect action"
               value={thankYou.redirect.type}
               onChange={(type) =>
                 updateThankYou({
@@ -148,8 +148,8 @@ export function ThankYouEditor({ isOpen, onToggle }: ThankYouEditorProps) {
                 })
               }
               placeholder="https://example.com"
-              error={urlInvalid ? 'Please enter a valid http:// or https:// URL' : undefined}
-              hint="Clicking the CTA in the preview simulates navigating to this URL."
+              error={urlInvalid ? 'Enter a valid http:// or https:// URL' : undefined}
+              hint="Preview simulates redirecting to this address"
               onFocus={syncToThankYou}
             />
           )}

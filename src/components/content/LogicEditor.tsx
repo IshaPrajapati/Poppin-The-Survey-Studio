@@ -17,27 +17,27 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
   const otherQuestions = allQuestions.filter((q) => q.id !== question.id);
 
   return (
-    <div className="space-y-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-white/[0.07] dark:bg-white/[0.02]">
+    <div className="space-y-3 rounded-lg border border-black/[0.08] bg-[#fafafa] p-3 dark:border-white/[0.08] dark:bg-[#141415]">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <GitBranch className="h-3.5 w-3.5 text-violet-500" />
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-            Conditional Logic
+        <div className="flex items-center gap-2">
+          <GitBranch className="h-4 w-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
+          <span className="text-xs font-medium text-[#171717] dark:text-[#ededed]">
+            Conditional logic
           </span>
         </div>
         <button
           type="button"
           onClick={() => addLogicRule(question.id)}
-          className="inline-flex items-center gap-1 rounded-lg bg-violet-500/15 px-2.5 py-1 text-[11px] font-semibold text-violet-600 transition hover:bg-violet-500/25 dark:text-violet-300 active:scale-95"
+          className="inline-flex h-7 items-center gap-1.5 rounded-md border border-black/[0.08] bg-white px-2.5 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.08] active:scale-[0.98]"
         >
-          <Plus className="h-3 w-3" />
-          <span>Add Condition</span>
+          <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <span>Add condition</span>
         </button>
       </div>
 
       {question.logic.length === 0 ? (
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-          No branching rules yet. By default, clicking submit proceeds sequentially.
+        <p className="text-xs text-[#737373] dark:text-[#85858b]">
+          No rules configured. Submit proceeds to the next page in order.
         </p>
       ) : (
         <div className="space-y-2">
@@ -45,13 +45,13 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
             {question.logic.map((rule) => (
               <motion.div
                 key={rule.id}
-                layout
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, height: 0 }}
-                className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white/90 p-2 text-xs dark:border-white/[0.08] dark:bg-[#14192B]"
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-wrap items-center gap-2 rounded-lg border border-black/[0.08] bg-white p-2 text-xs dark:border-white/[0.08] dark:bg-[#19191b]"
               >
-                <span className="font-medium text-slate-500 dark:text-slate-400">If answer is</span>
+                <span className="text-[#737373] dark:text-[#85858b]">If answer is</span>
 
                 <select
                   aria-label="Condition answer option"
@@ -59,7 +59,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                   onChange={(e) =>
                     updateLogicRule(question.id, rule.id, { optionId: e.target.value })
                   }
-                  className="max-w-[160px] truncate rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-800 outline-none focus:border-violet-500 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-slate-100"
+                  className="h-8 max-w-[164px] truncate rounded-md border border-black/[0.1] bg-[#fafafa] px-2 text-xs font-medium text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
                 >
                   {question.options.map((opt, idx) => (
                     <option key={opt.id} value={opt.id}>
@@ -68,7 +68,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                   ))}
                 </select>
 
-                <span className="font-medium text-slate-500 dark:text-slate-400">→</span>
+                <span className="text-[#737373] dark:text-[#85858b]">→</span>
 
                 <select
                   aria-label="Condition action"
@@ -92,7 +92,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                       });
                     }
                   }}
-                  className="flex-1 min-w-[140px] rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-800 outline-none focus:border-violet-500 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-slate-100"
+                  className="h-8 min-w-[140px] flex-1 rounded-md border border-black/[0.1] bg-[#fafafa] px-2 text-xs font-medium text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
                 >
                   {otherQuestions.map((targetQ) => {
                     const idx = allQuestions.findIndex((q) => q.id === targetQ.id);
@@ -112,9 +112,9 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                   type="button"
                   aria-label="Delete condition"
                   onClick={() => removeLogicRule(question.id, rule.id)}
-                  className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-500 active:scale-95"
+                  className="flex h-7 w-7 items-center justify-center rounded-md text-[#737373] transition-colors duration-150 hover:text-[#dc2626] dark:text-[#85858b] dark:hover:text-[#e5484d] active:scale-[0.97]"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </motion.div>
             ))}

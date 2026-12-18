@@ -10,8 +10,8 @@ type ThankYouSubTab = 'title' | 'subtitle' | 'image' | 'button';
 const SUB_TABS: Array<{ id: ThankYouSubTab; label: string }> = [
   { id: 'title', label: 'Title' },
   { id: 'subtitle', label: 'Subtitle' },
-  { id: 'image', label: 'Image / Media' },
-  { id: 'button', label: 'CTA Button' },
+  { id: 'image', label: 'Media' },
+  { id: 'button', label: 'Button' },
 ];
 
 export function ThankYouStyling() {
@@ -20,17 +20,17 @@ export function ThankYouStyling() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
+      <div className="flex flex-wrap gap-1 rounded-lg border border-black/[0.08] bg-[#f4f4f5] p-0.5 dark:border-white/[0.08] dark:bg-[#141415]">
         {SUB_TABS.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveSub(tab.id)}
             className={clsx(
-              'flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition',
+              'h-7 flex-1 rounded-md px-3 text-xs font-medium transition-colors duration-150',
               activeSub === tab.id
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-white/[0.12] dark:text-white'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200',
+                ? 'border border-black/[0.06] bg-white text-[#171717] shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed]'
+                : 'text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]',
             )}
           >
             {tab.label}

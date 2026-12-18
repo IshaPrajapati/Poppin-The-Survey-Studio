@@ -40,7 +40,7 @@ export function QuestionEditor({
     <Section
       title={`Question ${index + 1}`}
       subtitle={question.title.trim() || 'Untitled question'}
-      icon={<HelpCircle className="h-4 w-4" />}
+      icon={<HelpCircle className="h-4 w-4" strokeWidth={1.5} />}
       badge={`${question.options.length} opts`}
       isOpen={isOpen}
       active={activeQuestionId === question.id}
@@ -51,28 +51,28 @@ export function QuestionEditor({
     >
       <div className="space-y-4" onFocus={syncPreview}>
         <TextField
-          label="Question Title"
+          label="Question title"
           value={question.title}
           onChange={(val) => updateQuestion(question.id, { title: val })}
-          placeholder="Ask your question..."
+          placeholder="Enter question title"
           onFocus={syncPreview}
         />
 
         <TextAreaField
-          label="Question Description"
+          label="Question description"
           value={question.description}
           onChange={(val) => updateQuestion(question.id, { description: val })}
-          placeholder="Optional helpful context or instructions"
+          placeholder="Optional context"
           rows={2}
           onFocus={syncPreview}
         />
 
         <OptionsEditor questionId={question.id} options={question.options} />
 
-        <div className="rounded-xl border border-slate-200/80 bg-white/60 px-3 py-2.5 dark:border-white/[0.07] dark:bg-white/[0.02]">
+        <div className="rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 py-2.5 dark:border-white/[0.08] dark:bg-[#141415]">
           <ToggleSwitch
-            label="Additional Comments"
-            description="Show an open-ended comments box below the options"
+            label="Additional comments"
+            description="Show an open-ended comments field below options"
             checked={question.commentsEnabled}
             onChange={(checked) => toggleComments(question.id, checked)}
           />
@@ -85,7 +85,7 @@ export function QuestionEditor({
         />
 
         <TextField
-          label="Submit Button Text"
+          label="Button text"
           value={question.submitText}
           onChange={(val) => updateQuestion(question.id, { submitText: val })}
           placeholder={index === allQuestions.length - 1 ? 'Submit' : 'Next'}

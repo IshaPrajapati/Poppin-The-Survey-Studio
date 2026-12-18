@@ -19,7 +19,7 @@ export function TextAreaField({
 }: TextAreaFieldProps) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
         {label}
       </label>
       <textarea
@@ -29,11 +29,11 @@ export function TextAreaField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         className={clsx(
-          'w-full resize-y rounded-xl border px-3 py-2 text-sm transition-all duration-150 outline-none',
-          'bg-white/80 text-slate-900 placeholder:text-slate-400',
-          'dark:bg-white/[0.04] dark:text-slate-100 dark:placeholder:text-slate-500',
-          'border-slate-200 hover:border-slate-300 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/25',
-          'dark:border-white/[0.1] dark:hover:border-white/[0.18]',
+          'w-full resize-y rounded-lg border px-3 py-2 text-sm transition-[border-color,background-color] duration-150 outline-none',
+          'bg-white text-[#171717] placeholder:text-[#737373]',
+          'dark:bg-[#232325] dark:text-[#ededed] dark:placeholder:text-[#85858b]',
+          'border-black/[0.1] hover:border-black/[0.18] focus:border-[#2563eb]',
+          'dark:border-white/[0.08] dark:hover:border-white/[0.16] dark:focus:border-[#3b82f6]',
         )}
       />
     </div>

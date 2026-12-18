@@ -5,6 +5,8 @@ import { IntroductionSection } from './IntroductionSection';
 import { QuestionEditor } from './QuestionEditor';
 import { ThankYouEditor } from './ThankYouEditor';
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 export function ContentTab() {
   const questions = useSurveyStore((s) => s.questions);
   const thankYouEnabled = useSurveyStore((s) => s.thankYou.enabled);
@@ -25,19 +27,17 @@ export function ContentTab() {
   };
 
   return (
-    <div className="space-y-4">
-      {/* A. Introduction Page */}
+    <div className="space-y-6">
       <IntroductionSection
         isOpen={introOpen}
         onToggle={() => setIntroOpen((o) => !o)}
         onSelectQuestion={handleSelectQuestionFromChip}
       />
 
-      {/* B. Question Pages */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Question Pages ({questions.length})
+          <h2 className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
+            Question pages <span className="font-mono-spec">({questions.length})</span>
           </h2>
           <button
             type="button"
@@ -49,7 +49,7 @@ export function ContentTab() {
               });
               setOpenQuestionIds(next);
             }}
-            className="text-xs font-medium text-violet-600 hover:underline dark:text-violet-300"
+            className="text-xs font-medium text-[#2563eb] transition-colors duration-150 hover:underline dark:text-[#60a5fa]"
           >
             {questions.every((q) => openQuestionIds[q.id]) ? 'Collapse all' : 'Expand all'}
           </button>
@@ -59,11 +59,10 @@ export function ContentTab() {
           {questions.map((question, index) => (
             <motion.div
               key={question.id}
-              layout
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: EASE_OUT }}
             >
               <QuestionEditor
                 question={question}
@@ -78,7 +77,6 @@ export function ContentTab() {
         </AnimatePresence>
       </div>
 
-      {/* C. Thank You Page */}
       <ThankYouEditor isOpen={thankYouOpen} onToggle={() => setThankYouOpen((o) => !o)} />
     </div>
   );

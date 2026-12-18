@@ -46,7 +46,7 @@ export function OptionItem({
             borderColor: selected ? selectedStyle.borderColor : unselectedStyle.borderColor,
             marginRight: `${bulletSpacing}px`,
           }}
-          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors"
+          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-150"
         >
           {selected && (
             <span
@@ -66,9 +66,9 @@ export function OptionItem({
             backgroundColor: selected ? selectedStyle.borderColor : 'transparent',
             marginRight: `${bulletSpacing}px`,
           }}
-          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border-2 transition-colors"
+          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border-2 transition-colors duration-150"
         >
-          {selected && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
+          {selected && <Check className="h-3 w-3 text-white" strokeWidth={2.5} />}
         </span>
       );
     }
@@ -86,7 +86,7 @@ export function OptionItem({
         borderRadius: `${radius}px`,
         justifyContent,
       }}
-      className="flex w-full cursor-pointer items-center px-3.5 py-2 transition-all duration-150 active:scale-[0.98]"
+      className="flex w-full cursor-pointer items-center px-3.5 py-2 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98]"
     >
       {renderIndicator()}
       <span

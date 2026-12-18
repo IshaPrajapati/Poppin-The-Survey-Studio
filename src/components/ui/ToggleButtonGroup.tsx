@@ -14,7 +14,7 @@ interface ToggleButtonGroupProps {
 }
 
 export function ToggleButtonGroup({
-  label = 'Font Style',
+  label = 'Font style',
   bold = false,
   italic,
   underline = false,
@@ -26,15 +26,15 @@ export function ToggleButtonGroup({
 }: ToggleButtonGroupProps) {
   const btnClass = (active: boolean) =>
     clsx(
-      'flex h-9 flex-1 items-center justify-center rounded-lg border text-xs font-medium transition active:scale-95',
+      'flex h-9 flex-1 items-center justify-center rounded-lg border text-xs font-medium transition-colors duration-150 active:scale-[0.98]',
       active
-        ? 'border-violet-500/60 bg-violet-500/15 text-violet-700 dark:text-violet-300'
-        : 'border-slate-200 bg-white/80 text-slate-600 hover:bg-slate-100 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]',
+        ? 'border-[#2563eb]/50 bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6]/50 dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
+        : 'border-black/[0.1] bg-white text-[#525252] hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]',
     );
 
   return (
     <div className="space-y-1.5">
-      <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">{label}</span>
+      <span className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">{label}</span>
       <div className="flex items-center gap-1.5">
         {showBold && onToggleBold && (
           <button
@@ -44,7 +44,7 @@ export function ToggleButtonGroup({
             onClick={onToggleBold}
             className={btnClass(bold)}
           >
-            <Bold className="h-3.5 w-3.5" />
+            <Bold className="h-4 w-4" strokeWidth={1.5} />
           </button>
         )}
         <button
@@ -54,7 +54,7 @@ export function ToggleButtonGroup({
           onClick={onToggleItalic}
           className={btnClass(italic)}
         >
-          <Italic className="h-3.5 w-3.5" />
+          <Italic className="h-4 w-4" strokeWidth={1.5} />
         </button>
         {showUnderline && onToggleUnderline && (
           <button
@@ -64,7 +64,7 @@ export function ToggleButtonGroup({
             onClick={onToggleUnderline}
             className={btnClass(underline)}
           >
-            <Underline className="h-3.5 w-3.5" />
+            <Underline className="h-4 w-4" strokeWidth={1.5} />
           </button>
         )}
       </div>

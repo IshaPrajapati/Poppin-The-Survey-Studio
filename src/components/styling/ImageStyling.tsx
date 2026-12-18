@@ -8,16 +8,16 @@ export function ImageStyling() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Media Width"
+          label="Media width"
           value={image.width}
           min={32}
           max={240}
           onChange={(val) => updateStyling('thankYou.image.width', val)}
         />
         <SliderField
-          label="Media Height"
+          label="Media height"
           value={image.height}
           min={32}
           max={240}
@@ -26,7 +26,7 @@ export function ImageStyling() {
       </div>
 
       <FourSideInput
-        label="Media Margins"
+        label="Media margins"
         mode="spacing"
         min={0}
         max={48}

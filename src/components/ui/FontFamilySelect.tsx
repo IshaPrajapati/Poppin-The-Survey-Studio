@@ -8,13 +8,13 @@ interface FontFamilySelectProps {
 }
 
 export function FontFamilySelect({
-  label = 'Font Family',
+  label = 'Font family',
   value,
   onChange,
 }: FontFamilySelectProps) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
         {label}
       </label>
       <select
@@ -22,10 +22,10 @@ export function FontFamilySelect({
         onChange={(e) => onChange(e.target.value)}
         style={{ fontFamily: value }}
         className={clsx(
-          'w-full cursor-pointer rounded-xl border px-3 py-2 text-sm transition-all outline-none',
-          'bg-white/90 text-slate-900 dark:bg-[#161B2E] dark:text-slate-100',
-          'border-slate-200 hover:border-slate-300 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/25',
-          'dark:border-white/[0.1] dark:hover:border-white/[0.18]',
+          'h-9 w-full cursor-pointer rounded-lg border px-3 text-sm transition-[border-color] duration-150 outline-none',
+          'bg-white text-[#171717] dark:bg-[#232325] dark:text-[#ededed]',
+          'border-black/[0.1] hover:border-black/[0.18] focus:border-[#2563eb]',
+          'dark:border-white/[0.08] dark:hover:border-white/[0.16] dark:focus:border-[#3b82f6]',
         )}
       >
         {FONT_FAMILIES.map((font) => (

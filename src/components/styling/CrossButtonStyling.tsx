@@ -33,7 +33,7 @@ function CrossThumbnail({ styleId }: { styleId: Exclude<CrossStyle, 'custom'> })
           height="26"
           rx={rx}
           fill="currentColor"
-          fillOpacity="0.12"
+          fillOpacity="0.1"
           stroke="currentColor"
           strokeOpacity="0.4"
           strokeWidth="1.4"
@@ -67,10 +67,10 @@ export function CrossButtonStyling() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-200/80 bg-white/60 px-3 py-2.5 dark:border-white/[0.07] dark:bg-white/[0.02]">
+      <div className="rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 py-2.5 dark:border-white/[0.08] dark:bg-[#141415]">
         <ToggleSwitch
-          label="Show Close (Cross) Button"
-          description="Allow users to dismiss the survey modal"
+          label="Show close button"
+          description="Allow respondents to dismiss the survey"
           checked={cross.enabled}
           onChange={(checked) => updateStyling('cross.enabled', checked)}
         />
@@ -79,8 +79,8 @@ export function CrossButtonStyling() {
       {cross.enabled && (
         <>
           <div className="space-y-2">
-            <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
-              Choose Cross Button Style
+            <span className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
+              Button style
             </span>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               {PRESET_STYLES.map((preset) => {
@@ -91,14 +91,14 @@ export function CrossButtonStyling() {
                     type="button"
                     onClick={() => updateStyling('cross.style', preset.id)}
                     className={clsx(
-                      'flex flex-col items-center justify-center gap-1 rounded-xl border py-2.5 text-center transition active:scale-95',
+                      'flex flex-col items-center justify-center gap-1 rounded-lg border py-2.5 text-center transition-colors duration-150 active:scale-[0.98]',
                       active
-                        ? 'border-violet-500 bg-violet-500/15 text-violet-600 ring-2 ring-violet-500/20 dark:text-violet-300'
-                        : 'border-slate-200 bg-white/75 text-slate-600 hover:border-slate-300 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-300',
+                        ? 'border-[#2563eb] bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6] dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
+                        : 'border-black/[0.08] bg-[#fafafa] text-[#525252] hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]',
                     )}
                   >
                     <CrossThumbnail styleId={preset.id} />
-                    <span className="text-[10px] font-medium">{preset.label}</span>
+                    <span className="text-[11px] font-medium">{preset.label}</span>
                   </button>
                 );
               })}
@@ -106,9 +106,9 @@ export function CrossButtonStyling() {
           </div>
 
           <FileUpload
-            label="Custom Cross Icon (SVG or PNG)"
+            label="Custom cross icon (SVG or PNG)"
             accept=".svg,.png,image/svg+xml,image/png"
-            helperText="SVG or PNG up to 2 MB"
+            helperText="Up to 2 MB"
             value={
               cross.customIcon
                 ? { kind: 'image', src: cross.customIcon, name: 'Custom close icon' }
@@ -127,24 +127,24 @@ export function CrossButtonStyling() {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <ColorField
-              label="Cross Color"
+              label="Cross color"
               value={cross.crossColor}
               onChange={(val) => updateStyling('cross.crossColor', val)}
             />
             <ColorField
-              label="Fill Color"
+              label="Fill color"
               value={cross.fillColor}
               onChange={(val) => updateStyling('cross.fillColor', val)}
             />
             <ColorField
-              label="Stroke Color"
+              label="Stroke color"
               value={cross.strokeColor}
               onChange={(val) => updateStyling('cross.strokeColor', val)}
             />
           </div>
 
           <SliderField
-            label="Button Size"
+            label="Button size"
             value={cross.size}
             min={18}
             max={48}

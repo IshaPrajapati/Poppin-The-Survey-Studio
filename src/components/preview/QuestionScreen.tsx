@@ -54,30 +54,26 @@ export function QuestionScreen({
               key={i}
               style={{
                 backgroundColor:
-                  i === questionIndex ? styling.cta.backgroundColor : 'rgba(148, 163, 184, 0.35)',
+                  i === questionIndex ? styling.cta.backgroundColor : 'rgba(133, 133, 139, 0.3)',
               }}
               className={
                 i === questionIndex
-                  ? 'h-1.5 w-5 rounded-full transition-all'
-                  : 'h-1.5 w-1.5 rounded-full transition-all'
+                  ? 'h-1.5 w-5 rounded-full transition-[width,background-color] duration-150'
+                  : 'h-1.5 w-1.5 rounded-full transition-[width,background-color] duration-150'
               }
             />
           ))}
         </div>
-        <span className="text-[11px] font-semibold tabular-nums text-slate-400">
+        <span className="font-mono-spec text-[11px] font-medium text-[#737373]">
           {questionIndex + 1} / {totalQuestions}
         </span>
       </div>
 
       {/* Title & Subtitle */}
-      <h4 style={titleCSS}>
-        {question.title.trim() || 'Untitled question — type a title on the left'}
-      </h4>
+      <h4 style={titleCSS}>{question.title.trim() || 'Enter question title'}</h4>
 
       {(question.description.trim().length > 0 || question.title.trim().length === 0) && (
-        <p style={subtitleCSS}>
-          {question.description.trim() || 'Optional question description appears here.'}
-        </p>
+        <p style={subtitleCSS}>{question.description.trim() || 'Optional question description'}</p>
       )}
 
       {/* Options */}
@@ -114,16 +110,14 @@ export function QuestionScreen({
           disabled={!canSubmit}
           onClick={onSubmit}
           style={ctaCSS}
-          className="cursor-pointer transition-all duration-150 hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
+          className="cursor-pointer transition-[opacity,filter,transform] duration-150 hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
         >
           {question.submitText.trim() || (questionIndex === totalQuestions - 1 ? 'Submit' : 'Next')}
         </button>
       </div>
 
       {!canSubmit && (
-        <p className="mt-1.5 text-center text-[11px] text-slate-400">
-          Select an option to continue
-        </p>
+        <p className="mt-2 text-center text-[11px] text-[#737373]">Select an option to continue</p>
       )}
     </div>
   );

@@ -23,9 +23,17 @@ const WEIGHT_OPTIONS = [
 ];
 
 const ALIGN_OPTIONS: Array<{ value: Align; label: string; icon: ReactNode }> = [
-  { value: 'left', label: 'Left', icon: <AlignLeft className="h-3.5 w-3.5" /> },
-  { value: 'center', label: 'Center', icon: <AlignCenter className="h-3.5 w-3.5" /> },
-  { value: 'right', label: 'Right', icon: <AlignRight className="h-3.5 w-3.5" /> },
+  { value: 'left', label: 'Left', icon: <AlignLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> },
+  {
+    value: 'center',
+    label: 'Center',
+    icon: <AlignCenter className="h-3.5 w-3.5" strokeWidth={1.5} />,
+  },
+  {
+    value: 'right',
+    label: 'Right',
+    icon: <AlignRight className="h-3.5 w-3.5" strokeWidth={1.5} />,
+  },
 ];
 
 export function OptionStateStyling({ basePath, value }: OptionStateStylingProps) {
@@ -35,25 +43,25 @@ export function OptionStateStyling({ basePath, value }: OptionStateStylingProps)
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <ColorField
-          label="Border Color"
+          label="Border color"
           value={value.borderColor}
           onChange={(val) => updateStyling(`${basePath}.borderColor`, val)}
         />
         <ColorField
-          label="Text Color"
+          label="Text color"
           value={value.textColor}
           onChange={(val) => updateStyling(`${basePath}.textColor`, val)}
         />
         <ColorField
-          label="Background Color"
+          label="Background color"
           value={value.backgroundColor}
           onChange={(val) => updateStyling(`${basePath}.backgroundColor`, val)}
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Border Width"
+          label="Border width"
           value={value.borderWidth}
           min={0}
           max={6}
@@ -65,16 +73,16 @@ export function OptionStateStyling({ basePath, value }: OptionStateStylingProps)
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Font Size"
+          label="Font size"
           value={value.fontSize}
           min={10}
           max={24}
           onChange={(val) => updateStyling(`${basePath}.fontSize`, val)}
         />
         <SelectField
-          label="Font Weight"
+          label="Font weight"
           value={value.fontWeight}
           options={WEIGHT_OPTIONS}
           onChange={(val) => updateStyling(`${basePath}.fontWeight`, val)}

@@ -24,9 +24,17 @@ const WEIGHT_OPTIONS = [
 ];
 
 const ALIGN_OPTIONS: Array<{ value: Align; label: string; icon: ReactNode }> = [
-  { value: 'left', label: 'Left', icon: <AlignLeft className="h-3.5 w-3.5" /> },
-  { value: 'center', label: 'Center', icon: <AlignCenter className="h-3.5 w-3.5" /> },
-  { value: 'right', label: 'Right', icon: <AlignRight className="h-3.5 w-3.5" /> },
+  { value: 'left', label: 'Left', icon: <AlignLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> },
+  {
+    value: 'center',
+    label: 'Center',
+    icon: <AlignCenter className="h-3.5 w-3.5" strokeWidth={1.5} />,
+  },
+  {
+    value: 'right',
+    label: 'Right',
+    icon: <AlignRight className="h-3.5 w-3.5" strokeWidth={1.5} />,
+  },
 ];
 
 export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
@@ -34,9 +42,9 @@ export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-200/80 bg-white/60 px-3 py-2.5 dark:border-white/[0.07] dark:bg-white/[0.02]">
+      <div className="rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 py-2.5 dark:border-white/[0.08] dark:bg-[#141415]">
         <ToggleSwitch
-          label="Occupy Full Width"
+          label="Occupy full width"
           description="Stretches button across the full card width"
           checked={value.fullWidth}
           onChange={(checked) => updateStyling(`${basePath}.fullWidth`, checked)}
@@ -45,17 +53,17 @@ export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <ColorField
-          label="Border Color"
+          label="Border color"
           value={value.borderColor}
           onChange={(val) => updateStyling(`${basePath}.borderColor`, val)}
         />
         <ColorField
-          label="Text Color"
+          label="Text color"
           value={value.textColor}
           onChange={(val) => updateStyling(`${basePath}.textColor`, val)}
         />
         <ColorField
-          label="Background Color"
+          label="Background color"
           value={value.backgroundColor}
           onChange={(val) => updateStyling(`${basePath}.backgroundColor`, val)}
         />
@@ -67,23 +75,23 @@ export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
           onChange={(val) => updateStyling(`${basePath}.fontFamily`, val)}
         />
         <SelectField
-          label="Font Weight"
+          label="Font weight"
           value={value.fontWeight}
           options={WEIGHT_OPTIONS}
           onChange={(val) => updateStyling(`${basePath}.fontWeight`, val)}
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Font Size"
+          label="Font size"
           value={value.fontSize}
           min={11}
           max={24}
           onChange={(val) => updateStyling(`${basePath}.fontSize`, val)}
         />
         <SliderField
-          label="Border Width"
+          label="Border width"
           value={value.borderWidth}
           min={0}
           max={6}
@@ -91,16 +99,16 @@ export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SliderField
-          label="Button Height"
+          label="Button height"
           value={value.height}
           min={32}
           max={72}
           onChange={(val) => updateStyling(`${basePath}.height`, val)}
         />
         <SliderField
-          label="Button Width"
+          label="Button width"
           value={value.width}
           min={90}
           max={340}
@@ -117,7 +125,7 @@ export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
           onToggleItalic={() => updateStyling(`${basePath}.italic`, !value.italic)}
         />
         <SegmentedControl
-          label="Button Alignment"
+          label="Button alignment"
           idPrefix={`${basePath}-align`}
           value={value.align}
           options={ALIGN_OPTIONS}
@@ -126,7 +134,7 @@ export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
       </div>
 
       <FourSideInput
-        label="Corner Radius"
+        label="Corner radius"
         mode="corners"
         min={0}
         max={99}

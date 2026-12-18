@@ -26,11 +26,11 @@ export function SegmentedControl<T extends string>({
   return (
     <div className="space-y-1.5">
       {label && (
-        <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+        <span className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
           {label}
         </span>
       )}
-      <div className="inline-flex w-full rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
+      <div className="inline-flex w-full rounded-lg border border-black/[0.08] bg-[#f4f4f5] p-0.5 dark:border-white/[0.08] dark:bg-[#141415]">
         {options.map((opt) => {
           const active = opt.value === value;
           return (
@@ -39,20 +39,20 @@ export function SegmentedControl<T extends string>({
               type="button"
               onClick={() => onChange(opt.value)}
               className={clsx(
-                'relative flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors',
+                'relative flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors duration-150',
                 active
-                  ? 'text-slate-900 dark:text-white'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200',
+                  ? 'text-[#171717] dark:text-[#ededed]'
+                  : 'text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]',
               )}
             >
               {active && (
                 <motion.span
                   layoutId={`${idPrefix}-pill`}
-                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                  className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-white/[0.12]"
+                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 rounded-md border border-black/[0.06] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#232325]"
                 />
               )}
-              <span className="relative z-10 flex items-center gap-1">
+              <span className="relative z-10 flex items-center gap-1.5">
                 {opt.icon}
                 <span>{opt.label}</span>
               </span>

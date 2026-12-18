@@ -11,7 +11,6 @@ import {
   Square,
   Type,
   XCircle,
-  Wand2,
 } from 'lucide-react';
 import { useSurveyStore } from '../../store/useSurveyStore';
 import { STYLING_PRESETS } from '../../store/defaults';
@@ -58,95 +57,95 @@ export function StylingTab() {
       {
         key: 'appearance',
         title: 'Appearance',
-        subtitle: 'Card background, corner radius, delay & backdrop',
+        subtitle: 'Card background, corner radius, delay and backdrop',
         keywords: 'appearance background color corner radius delay backdrop opacity',
         targetScreen: 'question',
-        icon: <Palette className="h-4 w-4" />,
+        icon: <Palette className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <AppearanceStyling />,
       },
       {
         key: 'questionTitle',
-        title: 'Question Title Styling',
-        subtitle: 'Font, size, weight, style, alignment & margins',
+        title: 'Question title styling',
+        subtitle: 'Font, size, weight, style, alignment and margins',
         keywords: 'title heading typography font color align margin',
         targetScreen: 'question',
-        icon: <Heading className="h-4 w-4" />,
+        icon: <Heading className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <TextStyling basePath="questionTitle" value={styling.questionTitle} />,
       },
       {
         key: 'questionSubtitle',
-        title: 'Subtitle Styling',
-        subtitle: 'Description font, color, spacing & alignment',
+        title: 'Subtitle styling',
+        subtitle: 'Description font, color, spacing and alignment',
         keywords: 'subtitle description typography font color align margin',
         targetScreen: 'question',
-        icon: <Type className="h-4 w-4" />,
+        icon: <Type className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <TextStyling basePath="questionSubtitle" value={styling.questionSubtitle} />,
       },
       {
         key: 'optionList',
-        title: 'Option List Style',
-        subtitle: 'Radio, checkbox, filled or 2-col alternative layout',
+        title: 'Option list style',
+        subtitle: 'Radio, checkbox, filled or 2-column alternative layout',
         keywords: 'option list layout radio checkbox filled alternative height spacing radius',
         targetScreen: 'question',
-        icon: <ListChecks className="h-4 w-4" />,
+        icon: <ListChecks className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <OptionListStyling />,
       },
       {
         key: 'selectedOption',
-        title: 'Selected Option Styling',
-        subtitle: 'Border, text, fill & typography when chosen',
+        title: 'Selected option styling',
+        subtitle: 'Border, text, fill and typography when chosen',
         keywords: 'selected option active border background text font',
         targetScreen: 'question',
-        icon: <CheckSquare className="h-4 w-4" />,
+        icon: <CheckSquare className="h-4 w-4" strokeWidth={1.5} />,
         render: () => (
           <OptionStateStyling basePath="selectedOption" value={styling.selectedOption} />
         ),
       },
       {
         key: 'unselectedOption',
-        title: 'Unselected Option Styling',
+        title: 'Unselected option styling',
         subtitle: 'Default option card appearance',
         keywords: 'unselected option default border background text font',
         targetScreen: 'question',
-        icon: <Square className="h-4 w-4" />,
+        icon: <Square className="h-4 w-4" strokeWidth={1.5} />,
         render: () => (
           <OptionStateStyling basePath="unselectedOption" value={styling.unselectedOption} />
         ),
       },
       {
         key: 'comment',
-        title: 'Additional Comment Styling',
-        subtitle: 'Textarea colors, border & font styling',
+        title: 'Additional comment styling',
+        subtitle: 'Textarea colors, border and font styling',
         keywords: 'comment textarea feedback input border background font',
         targetScreen: 'question',
-        icon: <MessageSquare className="h-4 w-4" />,
+        icon: <MessageSquare className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <CommentStyling />,
       },
       {
         key: 'cta',
-        title: 'CTA Button Styling',
-        subtitle: 'Full width, colors, dimensions, radius & alignment',
+        title: 'CTA button styling',
+        subtitle: 'Full width, colors, dimensions, radius and alignment',
         keywords: 'cta submit next button width height color radius margin',
         targetScreen: 'question',
-        icon: <MousePointerClick className="h-4 w-4" />,
+        icon: <MousePointerClick className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <ButtonStyling basePath="cta" value={styling.cta} />,
       },
       {
         key: 'cross',
-        title: 'Cross Button Styling',
-        subtitle: 'Close icon presets, custom SVG/PNG, colors & size',
+        title: 'Cross button styling',
+        subtitle: 'Close icon presets, custom SVG/PNG, colors and size',
         keywords: 'cross close dismiss button icon svg png color size margin',
         targetScreen: 'question',
-        icon: <XCircle className="h-4 w-4" />,
+        icon: <XCircle className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <CrossButtonStyling />,
       },
       {
         key: 'thankYou',
-        title: 'Thank You Page Styling',
-        subtitle: 'Thank you title, subtitle, media size & CTA button',
+        title: 'Thank you page styling',
+        subtitle: 'Thank you title, subtitle, media size and button',
         keywords: 'thank you completion title subtitle image media button',
         targetScreen: 'thankyou',
-        icon: <Sparkles className="h-4 w-4" />,
+        icon: <Sparkles className="h-4 w-4" strokeWidth={1.5} />,
         render: () => <ThankYouStyling />,
       },
     ],
@@ -181,14 +180,13 @@ export function StylingTab() {
 
   return (
     <div className="space-y-4">
-      {/* Quick Theme Presets */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-3.5 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#111524]/80">
-        <div className="mb-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-            <Wand2 className="h-3.5 w-3.5 text-violet-500" />
-            <span>Quick Presets</span>
-          </div>
-          <span className="text-[11px] text-slate-400">One-click theme</span>
+      {/* Presets Row */}
+      <div className="rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.08] dark:bg-[#19191b]">
+        <div className="mb-3 flex items-center justify-between">
+          <span className="text-xs font-medium text-[#171717] dark:text-[#ededed]">
+            Theme presets
+          </span>
+          <span className="text-xs text-[#737373] dark:text-[#85858b]">Applies full palette</span>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {STYLING_PRESETS.map((preset) => (
@@ -197,20 +195,20 @@ export function StylingTab() {
               type="button"
               onClick={() => {
                 applyStylingPreset(preset.build());
-                showToast(`Applied "${preset.name}" preset.`, 'success');
+                showToast(`Applied ${preset.name} preset`, 'success');
               }}
-              className="flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2 text-left transition hover:border-violet-400 hover:shadow-sm dark:border-white/[0.08] dark:bg-white/[0.04] dark:hover:border-violet-500/50 active:scale-[0.98]"
+              className="flex h-9 items-center gap-2.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-left transition-colors duration-150 hover:border-black/[0.18] hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:hover:border-white/[0.16] active:scale-[0.98]"
             >
               <div className="flex -space-x-1">
                 {preset.swatches.map((hex, i) => (
                   <span
                     key={i}
                     style={{ backgroundColor: hex }}
-                    className="h-4 w-4 rounded-full border border-slate-300/70 dark:border-white/20"
+                    className="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20"
                   />
                 ))}
               </div>
-              <span className="truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
+              <span className="truncate text-xs font-medium text-[#171717] dark:text-[#ededed]">
                 {preset.name}
               </span>
             </button>
@@ -220,21 +218,24 @@ export function StylingTab() {
 
       {/* Filter Input */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#737373] dark:text-[#85858b]"
+          strokeWidth={1.5}
+        />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search styling sections (e.g. font, backdrop, radius, cross)..."
+          placeholder="Search styling"
           aria-label="Filter styling sections"
-          className="w-full rounded-2xl border border-slate-200/80 bg-white/80 py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none backdrop-blur-xl transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/25 dark:border-white/[0.08] dark:bg-[#111524]/80 dark:text-slate-100"
+          className="h-10 w-full rounded-xl border border-black/[0.08] bg-white pl-9 pr-4 text-sm text-[#171717] outline-none transition-[border-color] duration-150 placeholder:text-[#737373] focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#ededed] dark:placeholder:text-[#85858b] dark:focus:border-[#3b82f6]"
         />
       </div>
 
       {/* Accordion Sections */}
       {filteredSections.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500 dark:border-white/[0.1] dark:text-slate-400">
-          No styling sections match &ldquo;{query}&rdquo;.
+        <div className="rounded-xl border border-dashed border-black/[0.12] p-8 text-center text-xs text-[#737373] dark:border-white/[0.1] dark:text-[#85858b]">
+          No styling sections match &ldquo;{query}&rdquo;
         </div>
       ) : (
         <div className="space-y-3">
@@ -256,7 +257,7 @@ export function StylingTab() {
                   }}
                   onReset={() => {
                     resetSection(sec.key);
-                    showToast(`${sec.title} reset to default.`, 'info');
+                    showToast(`${sec.title} reset`, 'info');
                   }}
                   resetLabel={`Reset ${sec.title} to default`}
                 >
