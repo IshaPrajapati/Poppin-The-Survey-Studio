@@ -18,8 +18,8 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 function PanelFallback() {
   return (
     <div className="space-y-3">
-      <div className="h-24 rounded-xl border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#19191b]" />
-      <div className="h-44 rounded-xl border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#19191b]" />
+      <div className="h-24 rounded-xl border border-black/[0.1] bg-[#faf8f3] dark:border-white/[0.08] dark:bg-[#19191b]" />
+      <div className="h-44 rounded-xl border border-black/[0.1] bg-[#faf8f3] dark:border-white/[0.08] dark:bg-[#19191b]" />
     </div>
   );
 }

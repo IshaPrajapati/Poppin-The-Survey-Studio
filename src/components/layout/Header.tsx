@@ -139,18 +139,18 @@ export function Header() {
   };
 
   const iconBtnClass =
-    'flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-white text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
+    'flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f1eee6] text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
 
   const textBtnClass =
-    'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-medium text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
+    'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-2.5 text-xs font-medium text-[#334155] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#141415]">
+      <header className="sticky top-0 z-40 border-b border-black/[0.1] bg-[#f7f5ef] dark:border-white/[0.08] dark:bg-[#141415]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Flat Wordmark & Product Mark */}
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-[#171717] text-[#ededed] dark:border-white/[0.1] dark:bg-[#232325]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#1e293b] text-[#faf8f3] dark:border-white/[0.1] dark:bg-[#232325]">
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
                 <rect
                   x="5"
@@ -171,10 +171,10 @@ export function Header() {
               </svg>
             </div>
             <div className="flex items-baseline gap-3">
-              <span className="text-base font-medium tracking-tight text-[#171717] dark:text-[#ededed]">
+              <span className="text-base font-medium tracking-tight text-[#1e293b] dark:text-[#ededed]">
                 Survey Studio
               </span>
-              <span className="hidden items-center gap-1.5 text-xs text-[#737373] dark:text-[#85858b] md:inline-flex">
+              <span className="hidden items-center gap-1.5 text-xs text-[#64748b] dark:text-[#85858b] md:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]" />
                 <span>{lastSavedAt ? 'Saved' : 'Autosaved'}</span>
               </span>
@@ -195,7 +195,7 @@ export function Header() {
               onClick={() => setCmdOpen(true)}
               title="Command palette (Ctrl+K)"
               aria-label="Open command palette"
-              className="hidden h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-2.5 text-xs text-[#737373] transition-colors duration-150 hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#85858b] dark:hover:text-[#ededed] md:inline-flex"
+              className="hidden h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-2.5 text-xs text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#85858b] dark:hover:text-[#ededed] md:inline-flex"
             >
               <Command className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span className="font-mono-spec text-[11px]">Ctrl+K</span>
@@ -284,7 +284,7 @@ export function Header() {
               className={
                 confirmReset
                   ? 'flex h-8 items-center gap-1.5 rounded-lg bg-[#dc2626] px-2.5 text-xs font-medium text-white transition-colors duration-150 dark:bg-[#e5484d] active:scale-[0.98]'
-                  : 'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-medium text-[#525252] transition-colors duration-150 hover:border-[#dc2626]/40 hover:text-[#dc2626] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:border-[#e5484d]/40 dark:hover:text-[#e5484d] active:scale-[0.98]'
+                  : 'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-2.5 text-xs font-medium text-[#334155] transition-colors duration-150 hover:border-[#dc2626]/40 hover:text-[#dc2626] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:border-[#e5484d]/40 dark:hover:text-[#e5484d] active:scale-[0.98]'
               }
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />

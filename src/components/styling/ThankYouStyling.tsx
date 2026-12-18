@@ -20,7 +20,7 @@ export function ThankYouStyling() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1 rounded-lg border border-black/[0.08] bg-[#f4f4f5] p-0.5 dark:border-white/[0.08] dark:bg-[#141415]">
+      <div className="flex flex-wrap gap-1 rounded-lg border border-black/[0.1] bg-[#e8e4da] p-0.5 dark:border-white/[0.08] dark:bg-[#141415]">
         {SUB_TABS.map((tab) => (
           <button
             key={tab.id}
@@ -29,8 +29,8 @@ export function ThankYouStyling() {
             className={clsx(
               'h-7 flex-1 rounded-md px-3 text-xs font-medium transition-colors duration-150',
               activeSub === tab.id
-                ? 'border border-black/[0.06] bg-white text-[#171717] shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed]'
-                : 'text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]',
+                ? 'border border-black/[0.08] bg-[#faf8f3] text-[#1e293b] shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed]'
+                : 'text-[#64748b] hover:text-[#1e293b] dark:text-[#85858b] dark:hover:text-[#ededed]',
             )}
           >
             {tab.label}

@@ -68,7 +68,7 @@ export function CrossButtonStyling() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 py-2.5 dark:border-white/[0.08] dark:bg-[#141415]">
+      <div className="rounded-lg border border-black/[0.1] bg-[#f3f0e8] px-3 py-2.5 dark:border-white/[0.08] dark:bg-[#141415]">
         <ToggleSwitch
           label="Show close button"
           description="Allow respondents to dismiss the survey"
@@ -98,7 +98,7 @@ export function CrossButtonStyling() {
                       'flex flex-col items-center justify-center gap-1 rounded-lg border py-2.5 text-center transition-colors duration-150',
                       active
                         ? 'border-[#2563eb] bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6] dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
-                        : 'border-black/[0.08] bg-[#fafafa] text-[#525252] hover:border-black/[0.18] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:border-white/[0.16]',
+                        : 'border-black/[0.1] bg-[#f1eee6] text-[#475569] hover:border-black/[0.2] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:border-white/[0.16]',
                     )}
                   >
                     <CrossThumbnail styleId={preset.id} />

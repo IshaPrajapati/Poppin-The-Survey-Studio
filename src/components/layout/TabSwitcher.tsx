@@ -20,7 +20,7 @@ export function TabSwitcher({ activeTab, onChange, reportBadge }: TabSwitcherPro
     <div
       role="tablist"
       aria-label="Workspace view"
-      className="relative inline-flex items-center rounded-lg border border-black/[0.08] bg-[#f4f4f5] p-1 dark:border-white/[0.08] dark:bg-[#0f0f10]"
+      className="relative inline-flex items-center rounded-lg border border-black/[0.1] bg-[#e8e4da] p-1 dark:border-white/[0.08] dark:bg-[#0f0f10]"
     >
       {TABS.map((tab) => {
         const Icon = tab.icon;
@@ -35,15 +35,15 @@ export function TabSwitcher({ activeTab, onChange, reportBadge }: TabSwitcherPro
             className={clsx(
               'relative flex h-7 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors duration-150 sm:text-sm',
               active
-                ? 'text-[#171717] dark:text-[#ededed]'
-                : 'text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]',
+                ? 'text-[#1e293b] dark:text-[#ededed]'
+                : 'text-[#64748b] hover:text-[#1e293b] dark:text-[#85858b] dark:hover:text-[#ededed]',
             )}
           >
             {active && (
               <motion.span
                 layoutId="header-tab-pill"
                 transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 rounded-md border border-black/[0.06] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#232325]"
+                className="absolute inset-0 rounded-md border border-black/[0.08] bg-[#faf8f3] shadow-xs dark:border-white/[0.08] dark:bg-[#232325]"
               />
             )}
             <span className="relative z-10 flex items-center gap-1.5">

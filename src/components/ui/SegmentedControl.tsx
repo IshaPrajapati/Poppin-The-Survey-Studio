@@ -30,7 +30,7 @@ export function SegmentedControl<T extends string>({
           {label}
         </span>
       )}
-      <div className="inline-flex w-full rounded-lg border border-black/[0.08] bg-[#f4f4f5] p-0.5 dark:border-white/[0.08] dark:bg-[#141415]">
+      <div className="inline-flex w-full rounded-lg border border-black/[0.1] bg-[#e8e4da] p-0.5 dark:border-white/[0.08] dark:bg-[#141415]">
         {options.map((opt) => {
           const active = opt.value === value;
           return (
@@ -41,15 +41,15 @@ export function SegmentedControl<T extends string>({
               className={clsx(
                 'relative flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors duration-150',
                 active
-                  ? 'text-[#171717] dark:text-[#ededed]'
-                  : 'text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]',
+                  ? 'text-[#1e293b] dark:text-[#ededed]'
+                  : 'text-[#64748b] hover:text-[#1e293b] dark:text-[#85858b] dark:hover:text-[#ededed]',
               )}
             >
               {active && (
                 <motion.span
                   layoutId={`${idPrefix}-pill`}
                   transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 rounded-md border border-black/[0.06] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#232325]"
+                  className="absolute inset-0 rounded-md border border-black/[0.08] bg-[#faf8f3] shadow-xs dark:border-white/[0.08] dark:bg-[#232325]"
                 />
               )}
               <span className="relative z-10 flex items-center gap-1.5">

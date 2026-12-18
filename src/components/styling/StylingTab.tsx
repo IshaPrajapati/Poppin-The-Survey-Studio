@@ -182,12 +182,12 @@ export function StylingTab() {
   return (
     <div className="space-y-4">
       {/* Presets Row */}
-      <div className="rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.08] dark:bg-[#19191b]">
+      <div className="rounded-xl border border-black/[0.1] bg-[#faf8f3] p-4 dark:border-white/[0.08] dark:bg-[#19191b]">
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-xs font-medium text-[#171717] dark:text-[#ededed]">
+          <span className="text-xs font-medium text-[#1e293b] dark:text-[#ededed]">
             Theme presets
           </span>
-          <span className="text-xs text-[#737373] dark:text-[#85858b]">Applies full palette</span>
+          <span className="text-xs text-[#64748b] dark:text-[#85858b]">Applies full palette</span>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {STYLING_PRESETS.map((preset) => (
@@ -201,7 +201,7 @@ export function StylingTab() {
                 applyStylingPreset(preset.build());
                 showToast(`Applied ${preset.name} preset`, 'success');
               }}
-              className="flex h-9 items-center gap-2.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-left transition-[border-color,background-color,box-shadow] duration-150 hover:border-black/[0.2] hover:bg-[#f4f4f5] hover:shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:hover:border-white/[0.18]"
+              className="flex h-9 items-center gap-2.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-3 text-left transition-[border-color,background-color,box-shadow] duration-150 hover:border-black/[0.2] hover:bg-[#e8e4da] hover:shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:hover:border-white/[0.18]"
             >
               <div className="flex -space-x-1">
                 {preset.swatches.map((hex, i) => (
@@ -212,7 +212,7 @@ export function StylingTab() {
                   />
                 ))}
               </div>
-              <span className="truncate text-xs font-medium text-[#171717] dark:text-[#ededed]">
+              <span className="truncate text-xs font-medium text-[#1e293b] dark:text-[#ededed]">
                 {preset.name}
               </span>
             </motion.button>
@@ -223,7 +223,7 @@ export function StylingTab() {
       {/* Filter Input */}
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#737373] dark:text-[#85858b]"
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b] dark:text-[#85858b]"
           strokeWidth={1.5}
         />
         <input
@@ -232,7 +232,7 @@ export function StylingTab() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search styling"
           aria-label="Filter styling sections"
-          className="h-10 w-full rounded-xl border border-black/[0.08] bg-white pl-9 pr-4 text-sm text-[#171717] outline-none transition-[border-color] duration-150 placeholder:text-[#737373] focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#ededed] dark:placeholder:text-[#85858b] dark:focus:border-[#3b82f6]"
+          className="h-10 w-full rounded-xl border border-black/[0.1] bg-[#faf8f3] pl-9 pr-4 text-sm text-[#1e293b] outline-none transition-[border-color] duration-150 placeholder:text-[#64748b] focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#ededed] dark:placeholder:text-[#85858b] dark:focus:border-[#3b82f6]"
         />
       </div>
 

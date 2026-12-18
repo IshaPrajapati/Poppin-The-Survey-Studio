@@ -240,7 +240,7 @@ export function CommandPaletteModal({
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            className="w-full max-w-lg overflow-hidden rounded-xl border border-black/[0.1] bg-white shadow-2xl dark:border-white/[0.1] dark:bg-[#19191b]"
+            className="w-full max-w-lg overflow-hidden rounded-xl border border-black/[0.12] bg-[#faf8f3] shadow-2xl dark:border-white/[0.1] dark:bg-[#19191b]"
           >
             <div className="flex items-center gap-2.5 border-b border-black/[0.08] px-4 dark:border-white/[0.08]">
               <Search
@@ -279,7 +279,7 @@ export function CommandPaletteModal({
                 placeholder="Type a command or jump to screen"
                 className="h-11 w-full bg-transparent text-sm text-[#171717] outline-none placeholder:text-[#737373] dark:text-[#ededed] dark:placeholder:text-[#85858b]"
               />
-              <kbd className="font-mono-spec rounded-md border border-black/[0.08] bg-[#f4f4f5] px-1.5 py-0.5 text-[11px] text-[#737373] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#85858b]">
+              <kbd className="font-mono-spec rounded-md border border-black/[0.1] bg-[#e8e4da] px-1.5 py-0.5 text-[11px] text-[#475569] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#85858b]">
                 Esc
               </kbd>
             </div>
@@ -305,8 +305,8 @@ export function CommandPaletteModal({
                       className={clsx(
                         'flex h-9 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-xs transition-colors duration-100',
                         active
-                          ? 'bg-[#f4f4f5] text-[#171717] dark:bg-[#232325] dark:text-[#ededed]'
-                          : 'text-[#525252] dark:text-[#a1a1a6]',
+                          ? 'bg-[#e8e4da] text-[#1e293b] dark:bg-[#232325] dark:text-[#ededed]'
+                          : 'text-[#475569] dark:text-[#a1a1a6]',
                       )}
                     >
                       <span className="flex min-w-0 items-center gap-2.5">

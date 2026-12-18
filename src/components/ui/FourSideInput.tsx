@@ -99,7 +99,7 @@ export function FourSideInput({
         {items.map((item) => (
           <div
             key={item.key}
-            className="flex flex-col rounded-lg border border-black/[0.1] bg-white px-2.5 py-1.5 focus-within:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:focus-within:border-[#3b82f6]"
+            className="flex flex-col rounded-lg border border-black/[0.1] bg-[#f3f0e8] px-2.5 py-1.5 focus-within:border-[#2563eb] focus-within:bg-[#faf8f3] dark:border-white/[0.08] dark:bg-[#232325] dark:focus-within:border-[#3b82f6]"
           >
             <span className="truncate text-[11px] text-[#737373] dark:text-[#85858b]">
               {item.title}
@@ -112,7 +112,7 @@ export function FourSideInput({
                 value={values[item.key]}
                 aria-label={`${label} ${item.title}`}
                 onChange={(e) => updateField(item.key, Number(e.target.value))}
-                className="font-mono-spec w-full min-w-0 bg-transparent text-xs font-medium text-[#171717] outline-none dark:text-[#ededed]"
+                className="font-mono-spec w-full min-w-0 bg-transparent text-xs font-medium text-[#1e293b] outline-none dark:text-[#ededed]"
               />
               <span className="font-mono-spec text-[11px] text-[#737373] dark:text-[#85858b]">
                 {unit}

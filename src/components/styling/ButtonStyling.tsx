@@ -42,7 +42,7 @@ export function ButtonStyling({ basePath, value }: ButtonStylingProps) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 py-2.5 dark:border-white/[0.08] dark:bg-[#141415]">
+      <div className="rounded-lg border border-black/[0.1] bg-[#f3f0e8] px-3 py-2.5 dark:border-white/[0.08] dark:bg-[#141415]">
         <ToggleSwitch
           label="Occupy full width"
           description="Stretches button across the full card width"

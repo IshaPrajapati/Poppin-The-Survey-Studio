@@ -15,7 +15,7 @@ export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellPr
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-[#171717] dark:bg-[#141415] dark:text-[#ededed]">
+    <div className="min-h-screen bg-[#eeeae2] text-[#1e293b] dark:bg-[#141415] dark:text-[#ededed]">
       <Header />
 
       {fullWidthContent ? (
@@ -43,7 +43,7 @@ export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellPr
             <button
               type="button"
               onClick={() => setMobilePreviewOpen(true)}
-              className="flex h-10 items-center gap-2 rounded-lg bg-[#171717] px-4 text-sm font-medium text-white shadow-md transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-[#ededed] dark:text-[#141415]"
+              className="flex h-10 items-center gap-2 rounded-lg bg-[#1e293b] px-4 text-sm font-medium text-[#faf8f3] shadow-md transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-[#ededed] dark:text-[#141415]"
             >
               <Smartphone className="h-4 w-4" strokeWidth={1.5} />
               <span>Preview</span>
@@ -69,17 +69,17 @@ export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellPr
               exit={{ y: 24, opacity: 0 }}
               transition={{ duration: 0.24, ease: EASE_OUT }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full flex-col items-center overflow-y-auto rounded-t-2xl border-t border-black/[0.08] bg-[#fafafa] p-4 pb-8 dark:border-white/[0.08] dark:bg-[#141415]"
+              className="relative flex max-h-[92vh] w-full flex-col items-center overflow-y-auto rounded-t-2xl border-t border-black/[0.1] bg-[#eeeae2] p-4 pb-8 dark:border-white/[0.08] dark:bg-[#141415]"
             >
               <div className="mb-3 flex w-full max-w-md items-center justify-between">
-                <span className="text-sm font-medium text-[#171717] dark:text-[#ededed]">
+                <span className="text-sm font-medium text-[#1e293b] dark:text-[#ededed]">
                   Device preview
                 </span>
                 <button
                   type="button"
                   aria-label="Close preview drawer"
                   onClick={() => setMobilePreviewOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-[#f4f4f5] text-[#525252] transition-colors hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f1eee6] text-[#475569] transition-colors hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]"
                 >
                   <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>

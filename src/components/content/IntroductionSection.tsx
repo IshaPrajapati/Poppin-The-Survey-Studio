@@ -63,7 +63,7 @@ export function IntroductionSection({
       isOpen={isOpen}
       onToggle={onToggle}
       headerRight={
-        <span className="font-mono-spec hidden items-center gap-1 rounded-md border border-black/[0.08] bg-[#fafafa] px-2 py-0.5 text-xs text-[#525252] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] sm:inline-flex">
+        <span className="font-mono-spec hidden items-center gap-1 rounded-md border border-black/[0.1] bg-[#e8e4da] px-2 py-0.5 text-xs text-[#475569] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] sm:inline-flex">
           <CountUp to={pageCount} mode="roll" duration={0.45} trigger="load" />
           <span>{pageCount === 1 ? 'pg' : 'pgs'}</span>
         </span>
@@ -89,12 +89,12 @@ export function IntroductionSection({
               disabled={pageCount <= 1}
               aria-label="Decrease number of survey pages"
               onClick={() => requestPageCount(pageCount - 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.1] bg-white text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f1eee6] text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
             >
               <Minus className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
-            <div className="flex h-9 w-16 items-center justify-center rounded-lg border border-black/[0.1] bg-white dark:border-white/[0.08] dark:bg-[#232325]">
+            <div className="flex h-9 w-16 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f3f0e8] dark:border-white/[0.08] dark:bg-[#232325]">
               <input
                 id="page-count-input"
                 type="number"
@@ -107,7 +107,7 @@ export function IntroductionSection({
                     requestPageCount(val);
                   }
                 }}
-                className="font-mono-spec w-full bg-transparent text-center text-sm font-medium text-[#171717] outline-none dark:text-[#ededed]"
+                className="font-mono-spec w-full bg-transparent text-center text-sm font-medium text-[#1e293b] outline-none dark:text-[#ededed]"
               />
             </div>
 
@@ -116,7 +116,7 @@ export function IntroductionSection({
               disabled={pageCount >= 20}
               aria-label="Increase number of survey pages"
               onClick={() => requestPageCount(pageCount + 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.1] bg-white text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f1eee6] text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -186,7 +186,7 @@ export function IntroductionSection({
                       'inline-flex h-7 items-center gap-2 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150 active:scale-[0.98]',
                       isActive
                         ? 'border-[#2563eb]/40 bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6]/40 dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
-                        : 'border-black/[0.08] bg-[#fafafa] text-[#525252] hover:border-black/[0.16] hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]',
+                        : 'border-black/[0.1] bg-[#f1eee6] text-[#475569] hover:border-black/[0.2] hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]',
                     )}
                   >
                     <span

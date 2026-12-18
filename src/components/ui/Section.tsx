@@ -47,10 +47,10 @@ export function Section({
   return (
     <div
       className={clsx(
-        'rounded-xl border bg-white transition-[border-color,box-shadow] duration-150 dark:bg-[#19191b]',
+        'rounded-xl border bg-[#faf8f3] transition-[border-color,box-shadow] duration-150 dark:bg-[#19191b]',
         active || isOpen
-          ? 'border-black/[0.16] shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:border-white/[0.15] dark:shadow-none'
-          : 'border-black/[0.08] hover:border-black/[0.14] dark:border-white/[0.08] dark:hover:border-white/[0.14]',
+          ? 'border-[#1e293b]/[0.18] shadow-[0_2px_10px_rgba(28,25,23,0.05)] dark:border-white/[0.15] dark:shadow-none'
+          : 'border-black/[0.1] hover:border-black/[0.18] dark:border-white/[0.08] dark:hover:border-white/[0.14]',
       )}
     >
       <div
@@ -67,7 +67,7 @@ export function Section({
             onToggle();
           }
         }}
-        className="group/sec relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-xl px-4 py-3 text-left select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+        className="group/sec relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-xl bg-[#f4f1ea]/70 px-4 py-3 text-left select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 dark:bg-transparent"
       >
         <span
           aria-hidden="true"
@@ -87,7 +87,7 @@ export function Section({
           )}
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="truncate text-sm font-medium text-[#171717] dark:text-[#ededed]">
+              <h3 className="truncate text-sm font-medium text-[#1e293b] dark:text-[#ededed]">
                 {title}
               </h3>
               {badge !== undefined && (

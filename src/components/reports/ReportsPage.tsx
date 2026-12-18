@@ -328,9 +328,9 @@ export function ReportsPage() {
   return (
     <div className="space-y-6">
       {/* Top Studio Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.08] dark:bg-[#19191b]">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-black/[0.1] bg-[#faf8f3] p-4 dark:border-white/[0.08] dark:bg-[#19191b]">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-black/[0.08] bg-[#fafafa] text-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#60a5fa]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f1eee6] text-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#60a5fa]">
             <BarChart3 className="h-4 w-4" strokeWidth={1.5} />
           </div>
           <div className="min-w-0 flex-1">
@@ -343,13 +343,13 @@ export function ReportsPage() {
                 type="text"
                 value={campaignName}
                 onChange={(e) => setCampaignName(e.target.value)}
-                className="min-w-[180px] rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-base font-medium text-[#171717] outline-none transition-colors hover:border-black/[0.1] focus:border-[#2563eb] dark:text-[#ededed] dark:hover:border-white/[0.12] dark:focus:border-[#3b82f6]"
+                className="min-w-[180px] rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-base font-medium text-[#1e293b] outline-none transition-colors hover:border-black/[0.12] focus:border-[#2563eb] dark:text-[#ededed] dark:hover:border-white/[0.12] dark:focus:border-[#3b82f6]"
               />
-              <span className="text-xs text-[#737373] dark:text-[#85858b]">
+              <span className="text-xs text-[#64748b] dark:text-[#85858b]">
                 {allCampaigns.length} campaigns stored locally
               </span>
             </div>
-            <p className="px-1.5 text-xs text-[#737373] dark:text-[#85858b]">
+            <p className="px-1.5 text-xs text-[#64748b] dark:text-[#85858b]">
               Inspect live preview submissions and revisit archived surveys for iteration
             </p>
           </div>
@@ -363,7 +363,7 @@ export function ReportsPage() {
               setSelectedId('current-campaign');
               showToast('Added 5 sample responses to live campaign', 'success');
             }}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-3 text-xs font-medium text-[#1e293b] transition-colors duration-150 hover:bg-[#e8e4da] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
           >
             <Play className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Simulate 5</span>
@@ -375,7 +375,7 @@ export function ReportsPage() {
               saveCurrentToArchive();
               showToast(`Saved "${campaignName}" snapshot to archive`, 'success');
             }}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-3 text-xs font-medium text-[#1e293b] transition-colors duration-150 hover:bg-[#e8e4da] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
           >
             <Archive className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Archive snapshot</span>
@@ -384,7 +384,7 @@ export function ReportsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#171717] px-3 text-xs font-medium text-white transition-opacity duration-150 hover:opacity-90 dark:bg-[#ededed] dark:text-[#141415] active:scale-[0.98]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1e293b] px-3 text-xs font-medium text-[#faf8f3] transition-opacity duration-150 hover:opacity-90 dark:bg-[#ededed] dark:text-[#141415] active:scale-[0.98]"
           >
             <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Export CSV</span>
@@ -424,10 +424,10 @@ export function ReportsPage() {
                   key={camp.id}
                   lift
                   className={clsx(
-                    'rounded-xl border bg-white p-3.5 transition-colors duration-150 dark:bg-[#19191b]',
+                    'rounded-xl border bg-[#faf8f3] p-3.5 transition-colors duration-150 dark:bg-[#19191b]',
                     isSelected
                       ? 'border-[#2563eb]/60 ring-1 ring-[#2563eb]/20 dark:border-[#3b82f6]/60'
-                      : 'border-black/[0.08] hover:border-black/[0.16] dark:border-white/[0.08] dark:hover:border-white/[0.16]',
+                      : 'border-black/[0.1] hover:border-black/[0.2] dark:border-white/[0.08] dark:hover:border-white/[0.16]',
                   )}
                 >
                   <div
@@ -453,18 +453,18 @@ export function ReportsPage() {
                                 : 'bg-[#737373] dark:bg-[#85858b]',
                             )}
                           />
-                          <h3 className="truncate text-sm font-medium text-[#171717] dark:text-[#ededed]">
+                          <h3 className="truncate text-sm font-medium text-[#1e293b] dark:text-[#ededed]">
                             {camp.name}
                           </h3>
                         </div>
-                        <p className="font-mono-spec mt-1 text-[11px] text-[#737373] dark:text-[#85858b]">
+                        <p className="font-mono-spec mt-1 text-[11px] text-[#64748b] dark:text-[#85858b]">
                           {camp.status === 'live'
                             ? 'Active draft'
                             : formatRelativeTime(camp.updatedAt, referenceNow)}{' '}
                           · {camp.config.questions.length} pages
                         </p>
                       </div>
-                      <span className="font-mono-spec shrink-0 rounded-md border border-black/[0.08] bg-[#fafafa] px-2 py-0.5 text-[11px] text-[#525252] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]">
+                      <span className="font-mono-spec shrink-0 rounded-md border border-black/[0.1] bg-[#f1eee6] px-2 py-0.5 text-[11px] text-[#475569] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]">
                         {campStats.total} resp
                       </span>
                     </div>
@@ -508,10 +508,10 @@ export function ReportsPage() {
             >
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-medium text-[#171717] dark:text-[#ededed]">
+                  <h2 className="text-sm font-medium text-[#1e293b] dark:text-[#ededed]">
                     {activeCampaign.name}
                   </h2>
-                  <p className="text-xs text-[#737373] dark:text-[#85858b]">
+                  <p className="text-xs text-[#64748b] dark:text-[#85858b]">
                     {activeCampaign.completionDelta}
                   </p>
                 </div>
@@ -519,7 +519,7 @@ export function ReportsPage() {
                   <button
                     type="button"
                     onClick={() => handleLoadIntoBuilder(activeCampaign)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-xs font-medium text-[#171717] transition-colors hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-3 text-xs font-medium text-[#1e293b] transition-colors hover:bg-[#e8e4da] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed]"
                   >
                     <span>Duplicate & improve</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -530,24 +530,24 @@ export function ReportsPage() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <HoverSurface
                   lift
-                  className="rounded-lg border border-black/[0.08] bg-[#fafafa] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
+                  className="rounded-lg border border-black/[0.1] bg-[#f3f0e8] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
                 >
-                  <span className="text-xs text-[#737373] dark:text-[#85858b]">
+                  <span className="text-xs text-[#64748b] dark:text-[#85858b]">
                     Total responses
                   </span>
-                  <div className="font-mono-spec mt-1 text-2xl font-medium text-[#171717] dark:text-[#ededed]">
+                  <div className="font-mono-spec mt-1 text-2xl font-medium text-[#1e293b] dark:text-[#ededed]">
                     <CountUp to={stats.total} mode="roll" duration={0.45} trigger="load" />
                   </div>
                 </HoverSurface>
 
                 <HoverSurface
                   lift
-                  className="rounded-lg border border-black/[0.08] bg-[#fafafa] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
+                  className="rounded-lg border border-black/[0.1] bg-[#f3f0e8] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
                 >
-                  <span className="text-xs text-[#737373] dark:text-[#85858b]">
+                  <span className="text-xs text-[#64748b] dark:text-[#85858b]">
                     Completion rate
                   </span>
-                  <div className="font-mono-spec mt-1 text-2xl font-medium text-[#171717] dark:text-[#ededed]">
+                  <div className="font-mono-spec mt-1 text-2xl font-medium text-[#1e293b] dark:text-[#ededed]">
                     <CountUp
                       to={stats.completionRate}
                       suffix="%"
@@ -560,12 +560,12 @@ export function ReportsPage() {
 
                 <HoverSurface
                   lift
-                  className="rounded-lg border border-black/[0.08] bg-[#fafafa] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
+                  className="rounded-lg border border-black/[0.1] bg-[#f3f0e8] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
                 >
-                  <span className="text-xs text-[#737373] dark:text-[#85858b]">Avg duration</span>
-                  <div className="font-mono-spec mt-1 flex items-center gap-1.5 text-2xl font-medium text-[#171717] dark:text-[#ededed]">
+                  <span className="text-xs text-[#64748b] dark:text-[#85858b]">Avg duration</span>
+                  <div className="font-mono-spec mt-1 flex items-center gap-1.5 text-2xl font-medium text-[#1e293b] dark:text-[#ededed]">
                     <Clock
-                      className="h-4 w-4 text-[#737373] dark:text-[#85858b]"
+                      className="h-4 w-4 text-[#64748b] dark:text-[#85858b]"
                       strokeWidth={1.5}
                     />
                     <CountUp
@@ -580,9 +580,9 @@ export function ReportsPage() {
 
                 <HoverSurface
                   lift
-                  className="rounded-lg border border-black/[0.08] bg-[#fafafa] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
+                  className="rounded-lg border border-black/[0.1] bg-[#f3f0e8] p-3 dark:border-white/[0.08] dark:bg-[#141415]"
                 >
-                  <span className="text-xs text-[#737373] dark:text-[#85858b]">
+                  <span className="text-xs text-[#64748b] dark:text-[#85858b]">
                     Logic branches hit
                   </span>
                   <div className="font-mono-spec mt-1 flex items-center gap-1.5 text-2xl font-medium text-[#2563eb] dark:text-[#60a5fa]">
@@ -601,7 +601,7 @@ export function ReportsPage() {
 
             {/* Actionable Improvement Callout */}
             {improvementInsight && (
-              <HoverSurface className="rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.08] dark:bg-[#19191b]">
+              <HoverSurface className="rounded-xl border border-black/[0.1] bg-[#f6f3eb] p-4 dark:border-white/[0.08] dark:bg-[#19191b]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-start gap-3">
                     <Lightbulb
@@ -609,10 +609,10 @@ export function ReportsPage() {
                       strokeWidth={1.5}
                     />
                     <div>
-                      <p className="text-sm font-medium text-[#171717] dark:text-[#ededed]">
+                      <p className="text-sm font-medium text-[#1e293b] dark:text-[#ededed]">
                         {improvementInsight.title}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#737373] dark:text-[#85858b]">
+                      <p className="mt-0.5 text-xs text-[#475569] dark:text-[#85858b]">
                         {improvementInsight.detail}
                       </p>
                     </div>
@@ -621,7 +621,7 @@ export function ReportsPage() {
                   <button
                     type="button"
                     onClick={() => handleRefineQuestion(improvementInsight.questionId)}
-                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-xs font-medium text-[#171717] transition-colors hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] active:scale-[0.98]"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#faf8f3] px-3 text-xs font-medium text-[#1e293b] transition-colors hover:bg-[#e8e4da] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] active:scale-[0.98]"
                   >
                     <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>Refine in editor</span>
@@ -639,19 +639,19 @@ export function ReportsPage() {
               {questionAnalytics.map((item) => (
                 <HoverSurface
                   key={item.question.id}
-                  className="rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.08] dark:bg-[#19191b]"
+                  className="rounded-xl border border-black/[0.1] bg-[#faf8f3] p-4 dark:border-white/[0.08] dark:bg-[#19191b]"
                 >
                   <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono-spec text-xs text-[#737373] dark:text-[#85858b]">
+                        <span className="font-mono-spec text-xs text-[#64748b] dark:text-[#85858b]">
                           Q{item.index + 1}
                         </span>
-                        <h4 className="text-sm font-medium text-[#171717] dark:text-[#ededed]">
+                        <h4 className="text-sm font-medium text-[#1e293b] dark:text-[#ededed]">
                           {item.question.title.trim() || 'Untitled question'}
                         </h4>
                       </div>
-                      <p className="font-mono-spec mt-0.5 text-xs text-[#737373] dark:text-[#85858b]">
+                      <p className="font-mono-spec mt-0.5 text-xs text-[#64748b] dark:text-[#85858b]">
                         {item.totalSelections} selections · {item.commentCount} comments
                       </p>
                     </div>
@@ -671,14 +671,14 @@ export function ReportsPage() {
                       return (
                         <div key={row.id} className="space-y-1">
                           <div className="flex items-center justify-between gap-3 text-xs">
-                            <span className="truncate font-medium text-[#171717] dark:text-[#ededed]">
+                            <span className="truncate font-medium text-[#1e293b] dark:text-[#ededed]">
                               {row.label}
                             </span>
-                            <span className="font-mono-spec shrink-0 text-[#525252] dark:text-[#a1a1a6]">
+                            <span className="font-mono-spec shrink-0 text-[#475569] dark:text-[#a1a1a6]">
                               {row.count} ({row.pct}%)
                             </span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#232325]">
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-[#e8e4da] dark:bg-[#232325]">
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${row.pct}%` }}
@@ -701,8 +701,8 @@ export function ReportsPage() {
 
             {/* Bottom Row: Device Breakdown + Comments Feed */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-              <HoverSurface className="rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.08] dark:bg-[#19191b] md:col-span-5">
-                <h3 className="mb-3 text-xs font-medium text-[#737373] dark:text-[#85858b]">
+              <HoverSurface className="rounded-xl border border-black/[0.1] bg-[#faf8f3] p-4 dark:border-white/[0.08] dark:bg-[#19191b] md:col-span-5">
+                <h3 className="mb-3 text-xs font-medium text-[#64748b] dark:text-[#85858b]">
                   Device viewport & outcome
                 </h3>
 
@@ -710,24 +710,24 @@ export function ReportsPage() {
                   {deviceBreakdown.map((dev) => (
                     <div key={dev.key} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-[#171717] dark:text-[#ededed]">{dev.label}</span>
-                        <span className="font-mono-spec text-[#737373] dark:text-[#85858b]">
+                        <span className="text-[#1e293b] dark:text-[#ededed]">{dev.label}</span>
+                        <span className="font-mono-spec text-[#64748b] dark:text-[#85858b]">
                           {dev.count} ({dev.pct}%)
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#232325]">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#e8e4da] dark:bg-[#232325]">
                         <div
                           style={{ width: `${dev.pct}%` }}
-                          className="h-full rounded-full bg-[#52525b] dark:bg-[#a1a1a6]"
+                          className="h-full rounded-full bg-[#475569] dark:bg-[#a1a1a6]"
                         />
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/[0.06] pt-3 dark:border-white/[0.06]">
+                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/[0.08] pt-3 dark:border-white/[0.06]">
                   <div>
-                    <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">
+                    <span className="block text-[11px] text-[#64748b] dark:text-[#85858b]">
                       Completed
                     </span>
                     <span className="font-mono-spec text-sm font-medium text-[#16a34a] dark:text-[#4cc38a]">
@@ -735,7 +735,7 @@ export function ReportsPage() {
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">
+                    <span className="block text-[11px] text-[#64748b] dark:text-[#85858b]">
                       Dismissed
                     </span>
                     <span className="font-mono-spec text-sm font-medium text-[#dc2626] dark:text-[#e5484d]">
@@ -745,14 +745,14 @@ export function ReportsPage() {
                 </div>
               </HoverSurface>
 
-              <HoverSurface className="rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/[0.08] dark:bg-[#19191b] md:col-span-7">
+              <HoverSurface className="rounded-xl border border-black/[0.1] bg-[#faf8f3] p-4 dark:border-white/[0.08] dark:bg-[#19191b] md:col-span-7">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <MessageSquare
-                      className="h-4 w-4 text-[#737373] dark:text-[#85858b]"
+                      className="h-4 w-4 text-[#64748b] dark:text-[#85858b]"
                       strokeWidth={1.5}
                     />
-                    <h3 className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
+                    <h3 className="text-xs font-medium text-[#64748b] dark:text-[#85858b]">
                       Respondent comments ({commentEntries.length})
                     </h3>
                   </div>
@@ -763,12 +763,12 @@ export function ReportsPage() {
                     onChange={(e) => setCommentQuery(e.target.value)}
                     placeholder="Filter comments"
                     aria-label="Filter respondent comments"
-                    className="h-7 w-40 rounded-md border border-black/[0.08] bg-[#fafafa] px-2.5 text-xs text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
+                    className="h-7 w-40 rounded-md border border-black/[0.1] bg-[#f3f0e8] px-2.5 text-xs text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
                   />
                 </div>
 
                 {commentEntries.length === 0 ? (
-                  <p className="py-8 text-center text-xs text-[#737373] dark:text-[#85858b]">
+                  <p className="py-8 text-center text-xs text-[#64748b] dark:text-[#85858b]">
                     No comments recorded for this filter
                   </p>
                 ) : (
@@ -776,9 +776,9 @@ export function ReportsPage() {
                     {commentEntries.map((item) => (
                       <div
                         key={item.id}
-                        className="rounded-lg border border-black/[0.06] bg-[#fafafa] p-3 dark:border-white/[0.06] dark:bg-[#141415]"
+                        className="rounded-lg border border-black/[0.08] bg-[#f3f0e8] p-3 dark:border-white/[0.06] dark:bg-[#141415]"
                       >
-                        <p className="text-xs leading-relaxed text-[#171717] dark:text-[#ededed]">
+                        <p className="text-xs leading-relaxed text-[#1e293b] dark:text-[#ededed]">
                           &ldquo;{item.comment}&rdquo;
                         </p>
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#737373] dark:text-[#85858b]">

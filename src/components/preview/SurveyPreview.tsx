@@ -325,23 +325,23 @@ export function SurveyPreview() {
       </PhoneFrame>
 
       {/* Live Session Telemetry Strip */}
-      <div className="mt-4 grid w-full max-w-[390px] grid-cols-3 divide-x divide-black/[0.08] rounded-xl border border-black/[0.08] bg-[#fafafa] text-center dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-[#141415]">
+      <div className="mt-4 grid w-full max-w-[390px] grid-cols-3 divide-x divide-black/[0.1] rounded-xl border border-black/[0.1] bg-[#f3f0e8] text-center dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-[#141415]">
         <div className="px-2 py-2">
-          <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">Answered</span>
-          <span className="font-mono-spec text-xs font-medium text-[#171717] dark:text-[#ededed]">
+          <span className="block text-[11px] text-[#64748b] dark:text-[#85858b]">Answered</span>
+          <span className="font-mono-spec text-xs font-medium text-[#1e293b] dark:text-[#ededed]">
             <CountUp to={answeredCount} mode="roll" duration={0.35} trigger="load" /> /{' '}
             {questions.length}
           </span>
         </div>
         <div className="px-2 py-2">
-          <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">Next route</span>
+          <span className="block text-[11px] text-[#64748b] dark:text-[#85858b]">Next route</span>
           <span className="font-mono-spec block truncate text-xs font-medium text-[#2563eb] dark:text-[#60a5fa]">
             {liveRouteLabel}
           </span>
         </div>
         <div className="px-2 py-2">
-          <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">Delay</span>
-          <span className="font-mono-spec text-xs font-medium text-[#171717] dark:text-[#ededed]">
+          <span className="block text-[11px] text-[#64748b] dark:text-[#85858b]">Delay</span>
+          <span className="font-mono-spec text-xs font-medium text-[#1e293b] dark:text-[#ededed]">
             {String(delaySeconds).padStart(2, '0')}s
           </span>
         </div>

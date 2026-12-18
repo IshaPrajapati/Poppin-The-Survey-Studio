@@ -117,10 +117,10 @@ export function AppSurvey() {
             role="dialog"
             aria-modal="true"
             aria-label="Embed and SDK code"
-            className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-black/[0.1] bg-white shadow-2xl dark:border-white/[0.1] dark:bg-[#19191b]"
+            className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-black/[0.12] bg-[#faf8f3] shadow-2xl dark:border-white/[0.1] dark:bg-[#19191b]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-3.5 dark:border-white/[0.08]">
+            <div className="flex items-center justify-between border-b border-black/[0.1] bg-[#f4f1ea] px-5 py-3.5 dark:border-white/[0.08] dark:bg-transparent">
               <div className="flex items-center gap-2.5">
                 <Code2 className="h-4 w-4 text-[#2563eb] dark:text-[#3b82f6]" strokeWidth={1.5} />
                 <div>
@@ -143,8 +143,8 @@ export function AppSurvey() {
             </div>
 
             {/* Sub-tabs + Copy */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-[#fafafa] px-5 py-2.5 dark:border-white/[0.06] dark:bg-[#141415]">
-              <div className="flex items-center gap-1 rounded-lg border border-black/[0.08] bg-[#f4f4f5] p-0.5 dark:border-white/[0.08] dark:bg-[#19191b]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] bg-[#f3f0e8] px-5 py-2.5 dark:border-white/[0.06] dark:bg-[#141415]">
+              <div className="flex items-center gap-1 rounded-lg border border-black/[0.1] bg-[#e8e4da] p-0.5 dark:border-white/[0.08] dark:bg-[#19191b]">
                 {(
                   [
                     { id: 'react', label: 'React TSX' },
@@ -159,8 +159,8 @@ export function AppSurvey() {
                     className={clsx(
                       'h-7 rounded-md px-3 text-xs font-medium transition-colors duration-150',
                       tab === t.id
-                        ? 'bg-white text-[#171717] shadow-xs dark:bg-[#232325] dark:text-[#ededed]'
-                        : 'text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]',
+                        ? 'bg-[#faf8f3] text-[#1e293b] shadow-xs dark:bg-[#232325] dark:text-[#ededed]'
+                        : 'text-[#64748b] hover:text-[#1e293b] dark:text-[#85858b] dark:hover:text-[#ededed]',
                     )}
                   >
                     {t.label}

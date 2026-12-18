@@ -52,12 +52,12 @@ const THEMES: Record<'dark' | 'light', Palette> = {
     edge: 1,
   },
   light: {
-    surface: '#ffffff',
-    border: 'rgba(24, 24, 27, 0.1)',
-    shadow: '0 1px 2px rgba(24, 24, 27, 0.04), 0 18px 40px -20px rgba(24, 24, 27, 0.16)',
-    light: '#18181b',
-    fill: 0.28,
-    edge: 0.7,
+    surface: '#faf8f3',
+    border: 'rgba(30, 41, 59, 0.11)',
+    shadow: '0 1px 2px rgba(28, 25, 23, 0.05), 0 18px 40px -20px rgba(28, 25, 23, 0.14)',
+    light: '#334155',
+    fill: 0.24,
+    edge: 0.65,
   },
 };
 

@@ -29,7 +29,7 @@ export function ToggleButtonGroup({
       'flex h-9 flex-1 items-center justify-center rounded-lg border text-xs font-medium transition-colors duration-150 active:scale-[0.98]',
       active
         ? 'border-[#2563eb]/50 bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6]/50 dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
-        : 'border-black/[0.1] bg-white text-[#525252] hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]',
+        : 'border-black/[0.1] bg-[#f1eee6] text-[#475569] hover:bg-[#e6e2d8] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed]',
     );
 
   return (

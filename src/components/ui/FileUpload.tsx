@@ -84,7 +84,7 @@ export function FileUpload({
             'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-5 text-center transition-colors duration-150',
             dragging
               ? 'border-[#2563eb] bg-[#2563eb]/5 dark:border-[#3b82f6]'
-              : 'border-black/[0.14] bg-[#fafafa] hover:border-black/[0.28] dark:border-white/[0.12] dark:bg-[#141415] dark:hover:border-white/[0.24]',
+              : 'border-black/[0.14] bg-[#f3f0e8] hover:border-black/[0.28] dark:border-white/[0.12] dark:bg-[#141415] dark:hover:border-white/[0.24]',
           )}
         >
           <UploadCloud className="h-5 w-5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
@@ -96,9 +96,9 @@ export function FileUpload({
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.08] bg-[#fafafa] p-2 dark:border-white/[0.08] dark:bg-[#232325]">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.1] bg-[#f3f0e8] p-2 dark:border-white/[0.08] dark:bg-[#232325]">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#141415]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-black/[0.1] bg-[#faf8f3] dark:border-white/[0.08] dark:bg-[#141415]">
               {value.kind === 'lottie' && lottieData ? (
                 <LazyLottie src={lottieData} className="h-10 w-10" />
               ) : (

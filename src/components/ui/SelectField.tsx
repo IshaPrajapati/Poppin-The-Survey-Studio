@@ -37,7 +37,7 @@ export function SelectField<T extends string | number = string>({
         }}
         className={clsx(
           'h-9 w-full cursor-pointer rounded-lg border px-3 text-sm transition-[border-color] duration-150 outline-none',
-          'bg-white text-[#171717] dark:bg-[#232325] dark:text-[#ededed]',
+          'bg-[#f3f0e8] text-[#1e293b] dark:bg-[#232325] dark:text-[#ededed]',
           'border-black/[0.1] hover:border-black/[0.18] focus:border-[#2563eb]',
           'dark:border-white/[0.08] dark:hover:border-white/[0.16] dark:focus:border-[#3b82f6]',
         )}

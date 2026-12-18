@@ -54,10 +54,10 @@ export function FlowMapModal({ open, onClose }: FlowMapModalProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Campaign flow map"
-            className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-black/[0.1] bg-white shadow-2xl dark:border-white/[0.1] dark:bg-[#19191b]"
+            className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-black/[0.12] bg-[#faf8f3] shadow-2xl dark:border-white/[0.1] dark:bg-[#19191b]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-3.5 dark:border-white/[0.08]">
+            <div className="flex items-center justify-between border-b border-black/[0.1] bg-[#f4f1ea] px-5 py-3.5 dark:border-white/[0.08] dark:bg-transparent">
               <div className="flex items-center gap-2.5">
                 <GitBranch
                   className="h-4 w-4 text-[#2563eb] dark:text-[#3b82f6]"
@@ -102,7 +102,7 @@ export function FlowMapModal({ open, onClose }: FlowMapModalProps) {
                           'rounded-xl border p-4 transition-colors duration-150',
                           isActive
                             ? 'border-[#2563eb]/50 bg-[#2563eb]/5 dark:border-[#3b82f6]/50 dark:bg-[#3b82f6]/10'
-                            : 'border-black/[0.08] bg-[#fafafa] dark:border-white/[0.08] dark:bg-[#141415]',
+                            : 'border-black/[0.1] bg-[#f3f0e8] dark:border-white/[0.08] dark:bg-[#141415]',
                         )}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -140,7 +140,7 @@ export function FlowMapModal({ open, onClose }: FlowMapModalProps) {
                             </div>
                           </button>
 
-                          <span className="font-mono-spec inline-flex items-center gap-1.5 rounded-md border border-black/[0.08] bg-white px-2.5 py-1 text-xs text-[#525252] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]">
+                          <span className="font-mono-spec inline-flex items-center gap-1.5 rounded-md border border-black/[0.1] bg-[#faf8f3] px-2.5 py-1 text-xs text-[#475569] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]">
                             <span>Default</span>
                             <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
                             <span className="font-medium text-[#171717] dark:text-[#ededed]">
@@ -195,7 +195,7 @@ export function FlowMapModal({ open, onClose }: FlowMapModalProps) {
                         ? 'cursor-not-allowed border-dashed border-black/[0.08] opacity-45 dark:border-white/[0.08]'
                         : previewPage.kind === 'thankyou'
                           ? 'border-[#16a34a]/50 bg-[#16a34a]/8 dark:border-[#4cc38a]/50 dark:bg-[#4cc38a]/10'
-                          : 'border-black/[0.08] bg-[#fafafa] hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-[#141415]',
+                          : 'border-black/[0.1] bg-[#f3f0e8] hover:border-black/[0.2] dark:border-white/[0.08] dark:bg-[#141415]',
                     )}
                   >
                     <div className="flex items-center gap-2.5">
@@ -214,7 +214,7 @@ export function FlowMapModal({ open, onClose }: FlowMapModalProps) {
                     </div>
                   </button>
 
-                  <div className="flex items-center gap-2.5 rounded-xl border border-black/[0.08] bg-[#fafafa] p-4 dark:border-white/[0.08] dark:bg-[#141415]">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-black/[0.1] bg-[#f3f0e8] p-4 dark:border-white/[0.08] dark:bg-[#141415]">
                     <OctagonX
                       className="h-4 w-4 text-[#737373] dark:text-[#85858b]"
                       strokeWidth={1.5}

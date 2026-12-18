@@ -54,7 +54,7 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
       <div
         className={clsx(
           'flex h-9 items-center gap-2 rounded-lg border px-2 transition-[border-color] duration-150',
-          'bg-white dark:bg-[#232325]',
+          'bg-[#f3f0e8] dark:bg-[#232325]',
           open
             ? 'border-[#2563eb] dark:border-[#3b82f6]'
             : 'border-black/[0.1] hover:border-black/[0.18] dark:border-white/[0.08] dark:hover:border-white/[0.16]',
@@ -76,7 +76,7 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
             const raw = e.target.value;
             onChange(raw.startsWith('#') ? raw : `#${raw}`);
           }}
-          className="font-mono-spec w-full min-w-0 bg-transparent text-xs font-medium uppercase text-[#171717] outline-none dark:text-[#ededed]"
+          className="font-mono-spec w-full min-w-0 bg-transparent text-xs font-medium uppercase text-[#1e293b] outline-none dark:text-[#ededed]"
         />
       </div>
 
@@ -87,7 +87,7 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-full z-50 mt-2 w-56 rounded-xl border border-black/[0.1] bg-white p-3 shadow-xl dark:border-white/[0.12] dark:bg-[#19191b]"
+            className="absolute left-0 top-full z-50 mt-2 w-56 rounded-xl border border-black/[0.12] bg-[#faf8f3] p-3 shadow-xl dark:border-white/[0.12] dark:bg-[#19191b]"
           >
             <HexColorPicker color={value} onChange={onChange} className="!h-36 !w-full" />
             <div className="mt-3 grid grid-cols-6 gap-1.5">

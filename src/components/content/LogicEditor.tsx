@@ -17,7 +17,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
   const otherQuestions = allQuestions.filter((q) => q.id !== question.id);
 
   return (
-    <div className="space-y-3 rounded-lg border border-black/[0.08] bg-[#fafafa] p-3 dark:border-white/[0.08] dark:bg-[#141415]">
+    <div className="space-y-3 rounded-lg border border-black/[0.1] bg-[#f3f0e8] p-3 dark:border-white/[0.08] dark:bg-[#141415]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <GitBranch className="h-4 w-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
@@ -28,7 +28,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
         <button
           type="button"
           onClick={() => addLogicRule(question.id)}
-          className="inline-flex h-7 items-center gap-1.5 rounded-md border border-black/[0.08] bg-white px-2.5 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.08] active:scale-[0.98]"
+          className="inline-flex h-7 items-center gap-1.5 rounded-md border border-black/[0.1] bg-[#faf8f3] px-2.5 text-xs font-medium text-[#1e293b] transition-colors duration-150 hover:bg-[#e8e4da] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.08] active:scale-[0.98]"
         >
           <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
           <span>Add condition</span>
@@ -49,7 +49,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-wrap items-center gap-2 rounded-lg border border-black/[0.08] bg-white p-2 text-xs dark:border-white/[0.08] dark:bg-[#19191b]"
+                className="flex flex-wrap items-center gap-2 rounded-lg border border-black/[0.1] bg-[#faf8f3] p-2 text-xs dark:border-white/[0.08] dark:bg-[#19191b]"
               >
                 <span className="text-[#737373] dark:text-[#85858b]">If answer is</span>
 
@@ -59,7 +59,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                   onChange={(e) =>
                     updateLogicRule(question.id, rule.id, { optionId: e.target.value })
                   }
-                  className="h-8 max-w-[164px] truncate rounded-md border border-black/[0.1] bg-[#fafafa] px-2 text-xs font-medium text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
+                  className="h-8 max-w-[164px] truncate rounded-md border border-black/[0.1] bg-[#f3f0e8] px-2 text-xs font-medium text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
                 >
                   {question.options.map((opt, idx) => (
                     <option key={opt.id} value={opt.id}>
@@ -92,7 +92,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                       });
                     }
                   }}
-                  className="h-8 min-w-[140px] flex-1 rounded-md border border-black/[0.1] bg-[#fafafa] px-2 text-xs font-medium text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
+                  className="h-8 min-w-[140px] flex-1 rounded-md border border-black/[0.1] bg-[#f3f0e8] px-2 text-xs font-medium text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
                 >
                   {otherQuestions.map((targetQ) => {
                     const idx = allQuestions.findIndex((q) => q.id === targetQ.id);

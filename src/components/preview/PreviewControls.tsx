@@ -36,13 +36,13 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
   const isDark = builderTheme === 'dark';
 
   return (
-    <div className="mb-4 flex w-full max-w-[390px] flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-white p-2 dark:border-white/[0.08] dark:bg-[#19191b]">
+    <div className="mb-4 flex w-full max-w-[390px] flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.1] bg-[#f3f0e8] p-2 dark:border-white/[0.08] dark:bg-[#19191b]">
       <Magnet padding={28} magnetStrength={6} maxOffset={4}>
         <button
           type="button"
           onClick={onReplay}
           title="Replay survey and delay"
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#f4f4f5] px-2.5 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#e4e4e7] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#faf8f3] px-2.5 text-xs font-medium text-[#1e293b] transition-colors duration-150 hover:bg-[#e8e4da] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
         >
           <RotateCw className="h-3.5 w-3.5" strokeWidth={1.5} />
           <span>Replay</span>
@@ -60,7 +60,7 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
             setPreviewPage({ kind: 'thankyou' });
           }
         }}
-        className="h-8 min-w-[110px] flex-1 cursor-pointer rounded-lg border border-black/[0.08] bg-[#fafafa] px-2.5 text-xs font-medium text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
+        className="h-8 min-w-[110px] flex-1 cursor-pointer rounded-lg border border-black/[0.1] bg-[#faf8f3] px-2.5 text-xs font-medium text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
       >
         {questions.map((q, idx) => (
           <option key={q.id} value={`q:${q.id}`}>
@@ -85,10 +85,10 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
         inset={3}
         stretch={45}
         squash={1}
-        trackColor={isDark ? '#141415' : '#f4f4f5'}
-        thumbColor={isDark ? '#232325' : '#ffffff'}
-        textColor={isDark ? '#85858b' : '#737373'}
-        activeTextColor={isDark ? '#ededed' : '#171717'}
+        trackColor={isDark ? '#141415' : '#e8e4da'}
+        thumbColor={isDark ? '#232325' : '#faf8f3'}
+        textColor={isDark ? '#85858b' : '#64748b'}
+        activeTextColor={isDark ? '#ededed' : '#1e293b'}
         className="font-mono-spec"
       />
 
@@ -97,7 +97,7 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
         onClick={() => setFauxAppTheme(fauxAppTheme === 'dark' ? 'light' : 'dark')}
         title={`Host app theme: ${fauxAppTheme}`}
         aria-label="Toggle host app light or dark background"
-        className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-[#fafafa] text-[#525252] transition-colors duration-150 hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
+        className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#faf8f3] text-[#475569] transition-colors duration-150 hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:text-[#ededed] active:scale-[0.98]"
       >
         {fauxAppTheme === 'dark' ? (
           <Moon className="h-4 w-4" strokeWidth={1.5} />

@@ -66,7 +66,7 @@ export function OptionsEditor({ questionId, options }: OptionsEditorProps) {
               }}
               onDragEnd={() => setDragIndex(null)}
               className={clsx(
-                'group flex h-9 items-center gap-2 rounded-lg border border-black/[0.08] bg-white px-2.5 transition-[border-color,opacity] duration-150 dark:border-white/[0.08] dark:bg-[#232325]',
+                'group flex h-9 items-center gap-2 rounded-lg border border-black/[0.1] bg-[#f3f0e8] px-2.5 transition-[border-color,opacity,background-color] duration-150 hover:bg-[#faf8f3] dark:border-white/[0.08] dark:bg-[#232325] dark:hover:bg-[#232325]',
                 dragIndex === idx && 'opacity-50 ring-1 ring-[#3b82f6]',
               )}
             >

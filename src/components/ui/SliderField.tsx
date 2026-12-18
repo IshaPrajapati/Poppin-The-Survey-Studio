@@ -27,7 +27,7 @@ export function SliderField({
     <div className={clsx('space-y-2', disabled && 'pointer-events-none opacity-45')}>
       <div className="flex items-center justify-between gap-2">
         <label className="text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">{label}</label>
-        <div className="flex h-6 items-center gap-1 rounded-md border border-black/[0.08] bg-[#f4f4f5] px-2 dark:border-white/[0.08] dark:bg-[#232325]">
+        <div className="flex h-6 items-center gap-1 rounded-md border border-black/[0.1] bg-[#f1eee6] px-2 dark:border-white/[0.08] dark:bg-[#232325]">
           <input
             type="number"
             min={min}
@@ -58,7 +58,7 @@ export function SliderField({
         disabled={disabled}
         value={value}
         onChange={(e) => onChange(clamp(Number(e.target.value)))}
-        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#e4e4e7] accent-[#2563eb] dark:bg-[#27272a] dark:accent-[#3b82f6]"
+        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#dedad0] accent-[#2563eb] dark:bg-[#27272a] dark:accent-[#3b82f6]"
       />
     </div>
   );

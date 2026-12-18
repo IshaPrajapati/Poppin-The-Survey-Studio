@@ -4,14 +4,14 @@
 
 @layer base {
   :root {
-    --bg-deep: #f4f4f5;
-    --bg-page: #fafafa;
-    --bg-card: #ffffff;
-    --bg-raised: #f4f4f5;
-    --border-hairline: rgba(23, 23, 23, 0.09);
-    --text-primary: #171717;
-    --text-secondary: #525252;
-    --text-muted: #737373;
+    --bg-deep: #e6e2d8;
+    --bg-page: #eeeae2;
+    --bg-card: #faf8f3;
+    --bg-raised: #f1eee6;
+    --border-hairline: rgba(30, 41, 59, 0.1);
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
     --accent: #2563eb;
     --accent-contrast: #ffffff;
   }
