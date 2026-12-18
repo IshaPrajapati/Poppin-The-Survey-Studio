@@ -6,41 +6,51 @@ import { Header } from './Header';
 interface AppShellProps {
   leftPanel: ReactNode;
   rightPanel: ReactNode;
+  fullWidthContent?: ReactNode;
 }
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
-export function AppShell({ leftPanel, rightPanel }: AppShellProps) {
+export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellProps) {
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#fafafa] text-[#171717] dark:bg-[#141415] dark:text-[#ededed]">
       <Header />
 
-      {/* Main split layout: 60% editor / 40% specimen */}
-      <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12">
-        <section aria-label="Survey configuration" className="min-w-0 pb-20 lg:col-span-7 lg:pb-8">
-          {leftPanel}
-        </section>
+      {fullWidthContent ? (
+        <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">{fullWidthContent}</main>
+      ) : (
+        <>
+          {/* Main split layout: 60% editor / 40% specimen */}
+          <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12">
+            <section
+              aria-label="Survey configuration"
+              className="min-w-0 pb-20 lg:col-span-7 lg:pb-8"
+            >
+              {leftPanel}
+            </section>
 
-        <aside aria-label="Live mobile preview" className="hidden lg:col-span-5 lg:block">
-          <div className="sticky top-20 flex min-h-[calc(100vh-104px)] flex-col items-center justify-center">
-            {rightPanel}
+            <aside aria-label="Live mobile preview" className="hidden lg:col-span-5 lg:block">
+              <div className="sticky top-20 flex min-h-[calc(100vh-104px)] flex-col items-center justify-center">
+                {rightPanel}
+              </div>
+            </aside>
+          </main>
+
+          {/* Mobile floating Preview trigger */}
+          <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobilePreviewOpen(true)}
+              className="flex h-10 items-center gap-2 rounded-lg bg-[#171717] px-4 text-sm font-medium text-white shadow-md transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-[#ededed] dark:text-[#141415]"
+            >
+              <Smartphone className="h-4 w-4" strokeWidth={1.5} />
+              <span>Preview</span>
+            </button>
           </div>
-        </aside>
-      </main>
-
-      {/* Mobile floating Preview trigger */}
-      <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 lg:hidden">
-        <button
-          type="button"
-          onClick={() => setMobilePreviewOpen(true)}
-          className="flex h-10 items-center gap-2 rounded-lg bg-[#171717] px-4 text-sm font-medium text-white shadow-md transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-[#ededed] dark:text-[#141415]"
-        >
-          <Smartphone className="h-4 w-4" strokeWidth={1.5} />
-          <span>Preview</span>
-        </button>
-      </div>
+        </>
+      )}
 
       {/* Mobile slide-up preview drawer */}
       <AnimatePresence>

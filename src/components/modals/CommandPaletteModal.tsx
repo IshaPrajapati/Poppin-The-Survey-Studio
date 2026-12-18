@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  BarChart3,
   Code2,
   FileText,
   GitBranch,
@@ -89,6 +90,14 @@ export function CommandPaletteModal({
         hint: 'Appearance & typography',
         icon: Paintbrush,
         run: () => setActiveTab('styling'),
+      },
+      {
+        id: 'tab-reports',
+        group: 'Navigation',
+        label: 'Open Survey Reports & Previous Campaigns',
+        hint: 'Analytics & archive',
+        icon: BarChart3,
+        run: () => setActiveTab('reports'),
       },
       {
         id: 'open-flow',

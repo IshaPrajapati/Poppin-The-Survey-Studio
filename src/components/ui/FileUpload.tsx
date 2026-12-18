@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
-import { Lottie } from 'lottie-react';
 import { CheckCircle2, FileWarning, Trash2, UploadCloud } from 'lucide-react';
 import clsx from 'clsx';
 import { decodeLottieFromSrc } from '../../utils/fileHelpers';
+import { LazyLottie } from './LazyLottie';
 
 export interface UploadedFilePreview {
   kind: 'image' | 'gif' | 'lottie';
@@ -100,7 +100,7 @@ export function FileUpload({
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#141415]">
               {value.kind === 'lottie' && lottieData ? (
-                <Lottie src={lottieData} autoplay loop className="h-10 w-10" />
+                <LazyLottie src={lottieData} className="h-10 w-10" />
               ) : (
                 <img src={value.src} alt={value.name} className="h-full w-full object-contain" />
               )}

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, RotateCcw } from 'lucide-react';
 import clsx from 'clsx';
@@ -30,31 +30,58 @@ export function Section({
   active = false,
   children,
 }: SectionProps) {
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  const handleHeaderMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || !headerRef.current) return;
+    const rect = headerRef.current.getBoundingClientRect();
+    headerRef.current.style.setProperty('--sx', `${e.clientX - rect.left}px`);
+    headerRef.current.style.setProperty('--sy', `${e.clientY - rect.top}px`);
+    headerRef.current.style.setProperty('--so', '1');
+  };
+
+  const handleHeaderLeave = () => {
+    headerRef.current?.style.setProperty('--so', '0');
+  };
+
   return (
     <div
       className={clsx(
-        'rounded-xl border bg-white transition-colors duration-150 dark:bg-[#19191b]',
+        'rounded-xl border bg-white transition-[border-color,box-shadow] duration-150 dark:bg-[#19191b]',
         active || isOpen
-          ? 'border-black/[0.15] dark:border-white/[0.14]'
-          : 'border-black/[0.08] dark:border-white/[0.08]',
+          ? 'border-black/[0.16] shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:border-white/[0.15] dark:shadow-none'
+          : 'border-black/[0.08] hover:border-black/[0.14] dark:border-white/[0.08] dark:hover:border-white/[0.14]',
       )}
     >
       <div
+        ref={headerRef}
         role="button"
         tabIndex={0}
         aria-expanded={isOpen}
         onClick={onToggle}
+        onPointerMove={handleHeaderMove}
+        onPointerLeave={handleHeaderLeave}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             onToggle();
           }
         }}
-        className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 text-left select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+        className="group/sec relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-xl px-4 py-3 text-left select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
       >
-        <div className="flex min-w-0 items-center gap-3">
+        <span
+          aria-hidden="true"
+          style={{
+            opacity: 'var(--so, 0)',
+            background:
+              'radial-gradient(220px circle at var(--sx, 50%) var(--sy, 50%), rgba(59, 130, 246, 0.07), transparent 72%)',
+          }}
+          className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+        />
+
+        <div className="relative z-10 flex min-w-0 items-center gap-3">
           {icon && (
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center text-[#737373] dark:text-[#85858b]">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center text-[#737373] transition-transform duration-150 group-hover/sec:scale-105 group-hover/sec:text-[#2563eb] dark:text-[#85858b] dark:group-hover/sec:text-[#60a5fa]">
               {icon}
             </div>
           )}
@@ -75,7 +102,10 @@ export function Section({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="relative z-10 flex shrink-0 items-center gap-1"
+          onClick={(e) => e.stopPropagation()}
+        >
           {headerRight}
           {onReset && (
             <button

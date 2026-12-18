@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import clsx from 'clsx';
 import type { CrossStyle } from '../../types/survey';
 import { useSurveyStore } from '../../store/useSurveyStore';
@@ -86,20 +87,23 @@ export function CrossButtonStyling() {
               {PRESET_STYLES.map((preset) => {
                 const active = cross.style === preset.id;
                 return (
-                  <button
+                  <motion.button
                     key={preset.id}
                     type="button"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => updateStyling('cross.style', preset.id)}
                     className={clsx(
-                      'flex flex-col items-center justify-center gap-1 rounded-lg border py-2.5 text-center transition-colors duration-150 active:scale-[0.98]',
+                      'flex flex-col items-center justify-center gap-1 rounded-lg border py-2.5 text-center transition-colors duration-150',
                       active
                         ? 'border-[#2563eb] bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6] dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
-                        : 'border-black/[0.08] bg-[#fafafa] text-[#525252] hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]',
+                        : 'border-black/[0.08] bg-[#fafafa] text-[#525252] hover:border-black/[0.18] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:border-white/[0.16]',
                     )}
                   >
                     <CrossThumbnail styleId={preset.id} />
                     <span className="text-[11px] font-medium">{preset.label}</span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

@@ -11,10 +11,12 @@ import type {
   Styling,
   StylingSectionKey,
   SurveyCampaignConfig,
+  SurveyResponseEntry,
   SurveyStoreState,
   ThankYouContent,
 } from '../types/survey';
 import { createDefaultCampaign, createDefaultQuestion, createDefaultStyling } from './defaults';
+import { createSeedPreviousCampaigns, generateSyntheticResponses } from './reportSeeds';
 import { setByPath } from '../utils/styleHelpers';
 
 const MAX_HISTORY = 40;
@@ -66,6 +68,14 @@ interface SurveyActions {
   setFauxAppTheme: (theme: 'dark' | 'light') => void;
   setDeviceSize: (size: DeviceSize) => void;
   setActiveQuestionId: (id: string | null) => void;
+  setCampaignName: (name: string) => void;
+  recordPreviewResponse: (
+    entry: Omit<SurveyResponseEntry, 'id' | 'campaignId' | 'submittedAt'>,
+  ) => void;
+  simulateSampleResponses: (count?: number) => void;
+  clearLiveResponses: () => void;
+  saveCurrentToArchive: (name?: string) => void;
+  loadPreviousCampaign: (campaignId: string) => boolean;
   importCampaign: (config: SurveyCampaignConfig) => void;
   undo: () => void;
   redo: () => void;
@@ -74,6 +84,13 @@ interface SurveyActions {
 export type FullSurveyStore = SurveyStoreState & SurveyHistoryState & SurveyActions;
 
 const initialCampaign = createDefaultCampaign();
+const initialLiveResponses = generateSyntheticResponses(
+  'current-campaign',
+  initialCampaign.questions,
+  14,
+  2,
+);
+const initialPreviousCampaigns = createSeedPreviousCampaigns();
 
 function pushHistory(state: FullSurveyStore): void {
   const snapshot = cloneConfig(extractConfig(state));
@@ -89,6 +106,9 @@ export const useSurveyStore = create<FullSurveyStore>()(
   persist(
     immer((set, get) => ({
       ...initialCampaign,
+      campaignName: 'Onboarding Feedback v2.5',
+      liveResponses: initialLiveResponses,
+      previousCampaigns: initialPreviousCampaigns,
       ui: {
         activeTab: 'content',
         previewPage: {
@@ -414,6 +434,96 @@ export const useSurveyStore = create<FullSurveyStore>()(
         });
       },
 
+      setCampaignName: (name) => {
+        set((state) => {
+          state.campaignName = name;
+          state.ui.lastSavedAt = Date.now();
+        });
+      },
+
+      recordPreviewResponse: (entry) => {
+        set((state) => {
+          state.liveResponses.unshift({
+            ...entry,
+            id: nanoid(8),
+            campaignId: 'current-campaign',
+            submittedAt: Date.now(),
+          });
+          if (state.liveResponses.length > 200) {
+            state.liveResponses.length = 200;
+          }
+          state.ui.lastSavedAt = Date.now();
+        });
+      },
+
+      simulateSampleResponses: (count = 5) => {
+        set((state) => {
+          const offset = state.liveResponses.length + Math.floor(Math.random() * 10);
+          const batch = generateSyntheticResponses(
+            'current-campaign',
+            state.questions,
+            count,
+            offset,
+          ).map((r) => ({ ...r, submittedAt: Date.now() - Math.floor(Math.random() * 120000) }));
+          state.liveResponses.unshift(...batch);
+          if (state.liveResponses.length > 200) {
+            state.liveResponses.length = 200;
+          }
+          state.ui.lastSavedAt = Date.now();
+        });
+      },
+
+      clearLiveResponses: () => {
+        set((state) => {
+          state.liveResponses = [];
+          state.ui.lastSavedAt = Date.now();
+        });
+      },
+
+      saveCurrentToArchive: (name) => {
+        set((state) => {
+          const title = (name ?? state.campaignName).trim() || 'Untitled Campaign';
+          const snapshot = cloneConfig(extractConfig(state));
+          const responses = JSON.parse(
+            JSON.stringify(state.liveResponses),
+          ) as SurveyResponseEntry[];
+          state.previousCampaigns.unshift({
+            id: `camp-${nanoid(6)}`,
+            name: title,
+            status: 'archived',
+            updatedAt: Date.now(),
+            completionDelta: 'Snapshot',
+            config: snapshot,
+            responses,
+          });
+          state.ui.lastSavedAt = Date.now();
+        });
+      },
+
+      loadPreviousCampaign: (campaignId) => {
+        const target = get().previousCampaigns.find((c) => c.id === campaignId);
+        if (!target) return false;
+        set((state) => {
+          pushHistory(state);
+          const cloned = cloneConfig(target.config);
+          state.campaignName = `${target.name} (Copy)`;
+          state.introduction = { pageCount: cloned.questions.length };
+          state.questions = cloned.questions;
+          state.thankYou = cloned.thankYou;
+          state.styling = cloned.styling;
+          state.liveResponses = JSON.parse(
+            JSON.stringify(target.responses),
+          ) as SurveyResponseEntry[];
+          state.ui.activeTab = 'content';
+          state.ui.previewPage = {
+            kind: 'question',
+            questionId: cloned.questions[0]?.id ?? '',
+          };
+          state.ui.activeQuestionId = cloned.questions[0]?.id ?? null;
+        });
+        return true;
+      },
+
       importCampaign: (config) => {
         set((state) => {
           pushHistory(state);
@@ -486,10 +596,13 @@ export const useSurveyStore = create<FullSurveyStore>()(
     {
       name: 'survey-studio-campaign-v1',
       partialize: (state) => ({
+        campaignName: state.campaignName,
         introduction: state.introduction,
         questions: state.questions,
         thankYou: state.thankYou,
         styling: state.styling,
+        liveResponses: state.liveResponses,
+        previousCampaigns: state.previousCampaigns,
         ui: {
           theme: state.ui.theme,
           fauxAppTheme: state.ui.fauxAppTheme,
@@ -503,10 +616,16 @@ export const useSurveyStore = create<FullSurveyStore>()(
           Array.isArray(p.questions) && p.questions.length > 0 ? p.questions : current.questions;
         return {
           ...current,
+          campaignName: p.campaignName ?? current.campaignName,
           introduction: p.introduction ?? current.introduction,
           questions,
           thankYou: p.thankYou ?? current.thankYou,
           styling: p.styling ?? current.styling,
+          liveResponses: Array.isArray(p.liveResponses) ? p.liveResponses : current.liveResponses,
+          previousCampaigns:
+            Array.isArray(p.previousCampaigns) && p.previousCampaigns.length > 0
+              ? p.previousCampaigns
+              : current.previousCampaigns,
           ui: {
             ...current.ui,
             theme: p.ui?.theme ?? current.ui.theme,

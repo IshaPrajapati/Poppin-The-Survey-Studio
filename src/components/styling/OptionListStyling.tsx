@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import clsx from 'clsx';
 import type { OptionLayout } from '../../types/survey';
 import { useSurveyStore } from '../../store/useSurveyStore';
@@ -226,15 +227,18 @@ export function OptionListStyling() {
           {LAYOUT_CARDS.map((card) => {
             const active = optionList.layout === card.id;
             return (
-              <button
+              <motion.button
                 key={card.id}
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => updateStyling('optionList.layout', card.id)}
                 className={clsx(
-                  'flex flex-col items-start rounded-lg border p-2.5 text-left transition-colors duration-150 active:scale-[0.98]',
+                  'flex flex-col items-start rounded-lg border p-2.5 text-left transition-colors duration-150',
                   active
                     ? 'border-[#2563eb] bg-[#2563eb]/8 text-[#2563eb] dark:border-[#3b82f6] dark:bg-[#3b82f6]/12 dark:text-[#60a5fa]'
-                    : 'border-black/[0.08] bg-[#fafafa] text-[#737373] hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#85858b]',
+                    : 'border-black/[0.08] bg-[#fafafa] text-[#737373] hover:border-black/[0.18] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#85858b] dark:hover:border-white/[0.16]',
                 )}
               >
                 <LayoutIllustration layout={card.id} />
@@ -244,7 +248,7 @@ export function OptionListStyling() {
                 <span className="text-[11px] text-[#737373] dark:text-[#85858b]">
                   {card.description}
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>

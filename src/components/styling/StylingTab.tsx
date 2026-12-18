@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
 import {
   CheckSquare,
   Heading,
@@ -190,14 +191,17 @@ export function StylingTab() {
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {STYLING_PRESETS.map((preset) => (
-            <button
+            <motion.button
               key={preset.id}
               type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => {
                 applyStylingPreset(preset.build());
                 showToast(`Applied ${preset.name} preset`, 'success');
               }}
-              className="flex h-9 items-center gap-2.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-left transition-colors duration-150 hover:border-black/[0.18] hover:bg-[#f4f4f5] dark:border-white/[0.08] dark:bg-[#232325] dark:hover:border-white/[0.16] active:scale-[0.98]"
+              className="flex h-9 items-center gap-2.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-3 text-left transition-[border-color,background-color,box-shadow] duration-150 hover:border-black/[0.2] hover:bg-[#f4f4f5] hover:shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:hover:border-white/[0.18]"
             >
               <div className="flex -space-x-1">
                 {preset.swatches.map((hex, i) => (
@@ -211,7 +215,7 @@ export function StylingTab() {
               <span className="truncate text-xs font-medium text-[#171717] dark:text-[#ededed]">
                 {preset.name}
               </span>
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>

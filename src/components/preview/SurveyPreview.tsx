@@ -25,6 +25,7 @@ export function SurveyPreview() {
   const fauxAppTheme = useSurveyStore((s) => s.ui.fauxAppTheme);
   const builderTheme = useSurveyStore((s) => s.ui.theme);
   const setPreviewPage = useSurveyStore((s) => s.setPreviewPage);
+  const recordPreviewResponse = useSurveyStore((s) => s.recordPreviewResponse);
 
   const delaySeconds = styling.appearance.delaySeconds;
 
@@ -32,6 +33,9 @@ export function SurveyPreview() {
   const [countdown, setCountdown] = useState(() => delaySeconds);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [comments, setComments] = useState<Record<string, string>>({});
+  const [sessionStartMs, setSessionStartMs] = useState(() => Date.now());
+  const [sessionRecorded, setSessionRecorded] = useState(false);
+  const [usedLogicInSession, setUsedLogicInSession] = useState(false);
 
   const effectiveCountdown = delaySeconds > 0 ? countdown : 0;
 
@@ -46,6 +50,9 @@ export function SurveyPreview() {
   const handleReplay = useCallback(() => {
     setAnswers({});
     setComments({});
+    setSessionStartMs(Date.now());
+    setSessionRecorded(false);
+    setUsedLogicInSession(false);
     setIsOpen(true);
     setCountdown(delaySeconds);
     const firstId = questions[0]?.id ?? '';
@@ -55,11 +62,43 @@ export function SurveyPreview() {
   const handleRestartImmediate = useCallback(() => {
     setAnswers({});
     setComments({});
+    setSessionStartMs(Date.now());
+    setSessionRecorded(false);
+    setUsedLogicInSession(false);
     setCountdown(0);
     setIsOpen(true);
     const firstId = questions[0]?.id ?? '';
     setPreviewPage({ kind: 'question', questionId: firstId });
   }, [questions, setPreviewPage]);
+
+  const commitSessionResponse = useCallback(
+    (
+      completed: boolean,
+      latestAnswers: Record<string, string[]>,
+      latestComments: Record<string, string>,
+      logicHit: boolean,
+    ) => {
+      if (sessionRecorded) return;
+      const answerRecords = Object.entries(latestAnswers)
+        .filter(([, optIds]) => optIds.length > 0)
+        .map(([questionId, optionIds]) => ({
+          questionId,
+          optionIds,
+          comment: latestComments[questionId]?.trim() || undefined,
+        }));
+      if (answerRecords.length === 0 && !completed) return;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - sessionStartMs) / 1000));
+      recordPreviewResponse({
+        durationSeconds: elapsedSec,
+        completed,
+        logicTriggered: logicHit,
+        deviceSize,
+        answers: answerRecords,
+      });
+      setSessionRecorded(true);
+    },
+    [deviceSize, recordPreviewResponse, sessionRecorded, sessionStartMs],
+  );
 
   const currentQuestionIndex = useMemo(() => {
     if (previewPage.kind !== 'question') return -1;
@@ -91,13 +130,29 @@ export function SurveyPreview() {
   const handleSubmitQuestion = () => {
     if (!activeQuestion) return;
     const selectedIds = answers[activeQuestion.id] ?? [];
+    const matchedRule = activeQuestion.logic.some((r) => selectedIds.includes(r.optionId));
+    const nextLogicHit = usedLogicInSession || matchedRule;
+    if (matchedRule) {
+      setUsedLogicInSession(true);
+    }
     const nextScreen = resolveNextScreen(activeQuestion, selectedIds, questions, thankYou.enabled);
-    if (nextScreen.kind === 'ended') {
+    if (nextScreen.kind === 'thankyou') {
+      commitSessionResponse(true, answers, comments, nextLogicHit);
+      setPreviewPage(nextScreen);
+    } else if (nextScreen.kind === 'ended') {
+      commitSessionResponse(true, answers, comments, nextLogicHit);
       setPreviewPage({ kind: 'ended' });
       setIsOpen(false);
     } else {
       setPreviewPage(nextScreen);
     }
+  };
+
+  const handleCloseSurvey = () => {
+    if (previewPage.kind === 'question') {
+      commitSessionResponse(false, answers, comments, usedLogicInSession);
+    }
+    setIsOpen(false);
   };
 
   const showSurveyCard = isOpen && effectiveCountdown === 0 && previewPage.kind !== 'ended';
@@ -209,7 +264,7 @@ export function SurveyPreview() {
                 >
                   {styling.cross.enabled && (
                     <div className="flex justify-end">
-                      <CrossButton config={styling.cross} onClose={() => setIsOpen(false)} />
+                      <CrossButton config={styling.cross} onClose={handleCloseSurvey} />
                     </div>
                   )}
 

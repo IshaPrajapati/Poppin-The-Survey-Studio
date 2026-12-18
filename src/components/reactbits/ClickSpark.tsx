@@ -1,6 +1,13 @@
 'use client';
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, type CSSProperties, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 
 export type ClickSparkShape = 'line' | 'streak' | 'dot' | 'star';
 
@@ -76,11 +83,11 @@ interface Burst {
 }
 
 const EASINGS: Record<string, (t: number) => number> = {
-  linear: t => t,
-  'ease-in': t => t * t,
-  'ease-out': t => 1 - Math.pow(1 - t, 3),
-  'ease-in-out': t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
-  spring: t => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2)
+  linear: (t) => t,
+  'ease-in': (t) => t * t,
+  'ease-out': (t) => 1 - Math.pow(1 - t, 3),
+  'ease-in-out': (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  spring: (t) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2),
 };
 
 const SHAPES: ClickSparkShape[] = ['line', 'streak', 'dot', 'star'];
@@ -99,7 +106,13 @@ const toColors = (value: string | string[]): string[] => {
   return list.length ? list : ['#ffffff'];
 };
 
-const starPath = (ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, rotation: number) => {
+const starPath = (
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  radius: number,
+  rotation: number,
+) => {
   const pinch = radius * 0.16;
   ctx.beginPath();
   ctx.moveTo(x + Math.cos(rotation) * radius, y + Math.sin(rotation) * radius);
@@ -110,7 +123,7 @@ const starPath = (ctx: CanvasRenderingContext2D, x: number, y: number, radius: n
       x + Math.cos(mid) * pinch,
       y + Math.sin(mid) * pinch,
       x + Math.cos(a) * radius,
-      y + Math.sin(a) * radius
+      y + Math.sin(a) * radius,
     );
   }
   ctx.closePath();
@@ -129,7 +142,7 @@ const channels = (ctx: CanvasRenderingContext2D, color: string): number[] => {
     return rgb[1]
       .split(',')
       .slice(0, 3)
-      .map(part => parseFloat(part));
+      .map((part) => parseFloat(part));
   return [0, 0, 0];
 };
 
@@ -155,9 +168,9 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
       disabled = false,
       className = '',
       style,
-      children
+      children,
     },
-    ref
+    ref,
   ) => {
     const rootRef = useRef<HTMLDivElement>(null);
     const layerRef = useRef<HTMLSpanElement>(null);
@@ -177,7 +190,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
       direction,
       glow: clamp(glow, 0, 1),
       ring,
-      disabled
+      disabled,
     };
     const settingsRef = useRef(settings);
     settingsRef.current = settings;
@@ -194,12 +207,22 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
 
       const drop = (s: Settings, seconds: number) => 0.5 * s.gravity * GRAVITY * seconds * seconds;
 
-      const position = (burst: Burst, spark: Spark, distance: number, seconds: number): [number, number] => [
+      const position = (
+        burst: Burst,
+        spark: Spark,
+        distance: number,
+        seconds: number,
+      ): [number, number] => [
         burst.x + Math.cos(spark.angle) * distance,
-        burst.y + Math.sin(spark.angle) * distance + drop(burst.settings, seconds)
+        burst.y + Math.sin(spark.angle) * distance + drop(burst.settings, seconds),
       ];
 
-      const drawSpark = (ctx: CanvasRenderingContext2D, burst: Burst, spark: Spark, elapsed: number) => {
+      const drawSpark = (
+        ctx: CanvasRenderingContext2D,
+        burst: Burst,
+        spark: Spark,
+        elapsed: number,
+      ) => {
         const s = burst.settings;
         const life = reduced ? REDUCED_MS : s.duration * spark.life;
         const p = elapsed / life;
@@ -239,7 +262,12 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
           const lag = reduced ? 0 : Math.min(elapsed, 70 + s.size * 4 * spark.scale);
           const back = reduced ? 0.4 : s.ease(clamp((elapsed - lag) / life, 0, 1));
           const [hx, hy] = position(burst, spark, distance, seconds);
-          const [tx, ty] = position(burst, spark, s.radius * spark.reach * back, Math.max(0, seconds - lag / 1000));
+          const [tx, ty] = position(
+            burst,
+            spark,
+            s.radius * spark.reach * back,
+            Math.max(0, seconds - lag / 1000),
+          );
           const dx = hx - tx;
           const dy = hy - ty;
           const length = Math.hypot(dx, dy) || 1;
@@ -329,7 +357,14 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
           const ctx = burst.ctx;
           ctx.setTransform(1, 0, 0, 1, 0, 0);
           ctx.clearRect(0, 0, burst.canvas.width, burst.canvas.height);
-          ctx.setTransform(burst.ratio, 0, 0, burst.ratio, -burst.left * burst.ratio, -burst.top * burst.ratio);
+          ctx.setTransform(
+            burst.ratio,
+            0,
+            0,
+            burst.ratio,
+            -burst.left * burst.ratio,
+            -burst.top * burst.ratio,
+          );
           let alive = false;
           if (burst.settings.ring && drawRing(ctx, burst, elapsed)) alive = true;
           for (const spark of burst.sparks) {
@@ -351,7 +386,11 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
         const heading = ((s.direction - 90) * Math.PI) / 180;
         const step = full ? (Math.PI * 2) / s.count : s.count > 1 ? arc / (s.count - 1) : 0;
         const sparks: Spark[] = Array.from({ length: s.count }, (_, i) => {
-          const base = full ? heading + step * i : s.count > 1 ? heading - arc / 2 + step * i : heading;
+          const base = full
+            ? heading + step * i
+            : s.count > 1
+              ? heading - arc / 2 + step * i
+              : heading;
           const jitter = (Math.random() - 0.5) * s.randomness;
           return {
             angle: base + jitter * (step || arc || 1) * 0.9,
@@ -361,7 +400,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
             spin: Math.random() - 0.5,
             color: s.colors[(i + offset) % s.colors.length] ?? '#ffffff',
             clear: '',
-            glow: 0
+            glow: 0,
           };
         });
         const longest = s.duration * (1 + 0.25 * s.randomness);
@@ -375,7 +414,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
           left: Math.max(clientX - reach, 0),
           top: Math.max(clientY - reach, 0),
           right: Math.min(clientX + reach, window.innerWidth),
-          bottom: Math.min(clientY + reach + fall, window.innerHeight)
+          bottom: Math.min(clientY + reach + fall, window.innerHeight),
         };
         if (box.right - box.left < 1 || box.bottom - box.top < 1) return;
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -389,7 +428,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
           width: `${box.right - box.left}px`,
           height: `${box.bottom - box.top}px`,
           display: 'block',
-          pointerEvents: 'none'
+          pointerEvents: 'none',
         });
         canvas.setAttribute('aria-hidden', 'true');
         layer.appendChild(canvas);
@@ -413,7 +452,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
           ctx,
           ratio,
           left: box.left,
-          top: box.top
+          top: box.top,
         });
         while (bursts.length > MAX_BURSTS) {
           const oldest = bursts[0];
@@ -449,7 +488,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
         spark: (x?: number, y?: number) => {
           const rect = root.getBoundingClientRect();
           spawn(rect.left + (x ?? rect.width / 2), rect.top + (y ?? rect.height / 2));
-        }
+        },
       };
 
       return () => {
@@ -464,13 +503,17 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
     useImperativeHandle(
       ref,
       () => ({
-        spark: (x?: number, y?: number) => engineRef.current?.spark(x, y)
+        spark: (x?: number, y?: number) => engineRef.current?.spark(x, y),
       }),
-      []
+      [],
     );
 
     return (
-      <div ref={rootRef} className={`relative isolate h-full w-full ${className}`.trim()} style={style}>
+      <div
+        ref={rootRef}
+        className={`relative isolate h-full w-full ${className}`.trim()}
+        style={style}
+      >
         {children}
         <span
           ref={layerRef}
@@ -479,7 +522,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
         />
       </div>
     );
-  }
+  },
 );
 
 ClickSpark.displayName = 'ClickSpark';

@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from 'react';
-import { Lottie } from 'lottie-react';
 import confetti from 'canvas-confetti';
 import type { Styling, ThankYouContent } from '../../types/survey';
 import { buttonStyleToCSS, marginToCSS, textStyleToCSS } from '../../utils/styleHelpers';
 import { decodeLottieFromSrc, isValidHttpUrl } from '../../utils/fileHelpers';
 import { useToastStore } from '../../store/useToastStore';
+import { LazyLottie } from '../ui/LazyLottie';
 
 interface ThankYouScreenProps {
   content: ThankYouContent;
@@ -95,7 +95,7 @@ export function ThankYouScreen({ content, styling, onClose, onRestart }: ThankYo
       <div style={mediaStyle} className="flex shrink-0 items-center justify-center overflow-hidden">
         {content.media ? (
           content.media.kind === 'lottie' && lottieData ? (
-            <Lottie src={lottieData} autoplay loop className="h-full w-full" />
+            <LazyLottie src={lottieData} className="h-full w-full" />
           ) : (
             <img
               src={content.media.src}

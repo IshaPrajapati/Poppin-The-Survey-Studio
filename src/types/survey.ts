@@ -155,12 +155,29 @@ export type StylingSectionKey =
   | 'cross'
   | 'thankYou';
 
-export type BuilderTab = 'content' | 'styling';
+export type BuilderTab = 'content' | 'styling' | 'reports';
 
 export type PreviewPage =
   { kind: 'question'; questionId: string } | { kind: 'thankyou' } | { kind: 'ended' };
 
 export type DeviceSize = 'sm' | 'md' | 'lg';
+
+export interface SurveyAnswerRecord {
+  questionId: string;
+  optionIds: string[];
+  comment?: string;
+}
+
+export interface SurveyResponseEntry {
+  id: string;
+  campaignId: string;
+  submittedAt: number;
+  durationSeconds: number;
+  completed: boolean;
+  logicTriggered: boolean;
+  deviceSize: DeviceSize;
+  answers: SurveyAnswerRecord[];
+}
 
 export interface SurveyCampaignConfig {
   introduction: {
@@ -169,6 +186,16 @@ export interface SurveyCampaignConfig {
   questions: Question[];
   thankYou: ThankYouContent;
   styling: Styling;
+}
+
+export interface PreviousCampaignRecord {
+  id: string;
+  name: string;
+  status: 'live' | 'archived';
+  updatedAt: number;
+  completionDelta: string;
+  config: SurveyCampaignConfig;
+  responses: SurveyResponseEntry[];
 }
 
 export interface SurveyUIState {
@@ -182,5 +209,8 @@ export interface SurveyUIState {
 }
 
 export interface SurveyStoreState extends SurveyCampaignConfig {
+  campaignName: string;
+  liveResponses: SurveyResponseEntry[];
+  previousCampaigns: PreviousCampaignRecord[];
   ui: SurveyUIState;
 }

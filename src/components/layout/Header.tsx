@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Code2,
   Command,
@@ -15,14 +15,22 @@ import { useSurveyStore } from '../../store/useSurveyStore';
 import { useToastStore } from '../../store/useToastStore';
 import type { SurveyCampaignConfig } from '../../types/survey';
 import { TabSwitcher } from './TabSwitcher';
-import { FlowMapModal } from '../modals/FlowMapModal';
-import { EmbedCodeModal } from '../modals/EmbedCodeModal';
-import { CommandPaletteModal } from '../modals/CommandPaletteModal';
+
+const FlowMapModal = lazy(() =>
+  import('../modals/FlowMapModal').then((m) => ({ default: m.FlowMapModal })),
+);
+const EmbedCodeModal = lazy(() =>
+  import('../modals/EmbedCodeModal').then((m) => ({ default: m.EmbedCodeModal })),
+);
+const CommandPaletteModal = lazy(() =>
+  import('../modals/CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal })),
+);
 
 export function Header() {
   const activeTab = useSurveyStore((s) => s.ui.activeTab);
   const theme = useSurveyStore((s) => s.ui.theme);
   const lastSavedAt = useSurveyStore((s) => s.ui.lastSavedAt);
+  const liveResponsesCount = useSurveyStore((s) => s.liveResponses.length);
   const canUndo = useSurveyStore((s) => s.past.length > 0);
   const canRedo = useSurveyStore((s) => s.future.length > 0);
 
@@ -174,7 +182,11 @@ export function Header() {
           </div>
 
           {/* Center Tab Switcher */}
-          <TabSwitcher activeTab={activeTab} onChange={setActiveTab} />
+          <TabSwitcher
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            reportBadge={liveResponsesCount}
+          />
 
           {/* Right Actions */}
           <div className="flex items-center gap-1.5">
@@ -296,14 +308,18 @@ export function Header() {
         </div>
       </header>
 
-      <FlowMapModal open={flowOpen} onClose={() => setFlowOpen(false)} />
-      <EmbedCodeModal open={embedOpen} onClose={() => setEmbedOpen(false)} />
-      <CommandPaletteModal
-        open={cmdOpen}
-        onClose={() => setCmdOpen(false)}
-        onOpenFlowMap={() => setFlowOpen(true)}
-        onOpenEmbed={() => setEmbedOpen(true)}
-      />
+      <Suspense fallback={null}>
+        {flowOpen && <FlowMapModal open={flowOpen} onClose={() => setFlowOpen(false)} />}
+        {embedOpen && <EmbedCodeModal open={embedOpen} onClose={() => setEmbedOpen(false)} />}
+        {cmdOpen && (
+          <CommandPaletteModal
+            open={cmdOpen}
+            onClose={() => setCmdOpen(false)}
+            onOpenFlowMap={() => setFlowOpen(true)}
+            onOpenEmbed={() => setEmbedOpen(true)}
+          />
+        )}
+      </Suspense>
     </>
   );
 }

@@ -86,7 +86,7 @@ export function OptionItem({
         borderRadius: `${radius}px`,
         justifyContent,
       }}
-      className="flex w-full cursor-pointer items-center px-3.5 py-2 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98]"
+      className="flex w-full cursor-pointer items-center px-3.5 py-2 transition-[background-color,border-color,color,transform,filter] duration-150 hover:brightness-[0.98] active:scale-[0.98]"
     >
       {renderIndicator()}
       <span
