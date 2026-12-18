@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { BarChart3, FileText, Paintbrush } from 'lucide-react';
 import clsx from 'clsx';
 import type { BuilderTab } from '../../types/survey';

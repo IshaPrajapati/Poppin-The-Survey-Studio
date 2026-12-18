@@ -92,6 +92,66 @@ const initialLiveResponses = generateSyntheticResponses(
 );
 const initialPreviousCampaigns = createSeedPreviousCampaigns();
 
+function mergeStyling(incoming?: Partial<Styling>): Styling {
+  const d = createDefaultStyling();
+  if (!incoming) return d;
+  return {
+    appearance: {
+      ...d.appearance,
+      ...incoming.appearance,
+      radius: { ...d.appearance.radius, ...incoming.appearance?.radius },
+    },
+    questionTitle: {
+      ...d.questionTitle,
+      ...incoming.questionTitle,
+      margin: { ...d.questionTitle.margin, ...incoming.questionTitle?.margin },
+    },
+    questionSubtitle: {
+      ...d.questionSubtitle,
+      ...incoming.questionSubtitle,
+      margin: { ...d.questionSubtitle.margin, ...incoming.questionSubtitle?.margin },
+    },
+    optionList: { ...d.optionList, ...incoming.optionList },
+    selectedOption: { ...d.selectedOption, ...incoming.selectedOption },
+    unselectedOption: { ...d.unselectedOption, ...incoming.unselectedOption },
+    comment: { ...d.comment, ...incoming.comment },
+    cta: {
+      ...d.cta,
+      ...incoming.cta,
+      radius: { ...d.cta.radius, ...incoming.cta?.radius },
+      margin: { ...d.cta.margin, ...incoming.cta?.margin },
+    },
+    cross: {
+      ...d.cross,
+      ...incoming.cross,
+      margin: { ...d.cross.margin, ...incoming.cross?.margin },
+    },
+    thankYou: {
+      title: {
+        ...d.thankYou.title,
+        ...incoming.thankYou?.title,
+        margin: { ...d.thankYou.title.margin, ...incoming.thankYou?.title?.margin },
+      },
+      subtitle: {
+        ...d.thankYou.subtitle,
+        ...incoming.thankYou?.subtitle,
+        margin: { ...d.thankYou.subtitle.margin, ...incoming.thankYou?.subtitle?.margin },
+      },
+      image: {
+        ...d.thankYou.image,
+        ...incoming.thankYou?.image,
+        margin: { ...d.thankYou.image.margin, ...incoming.thankYou?.image?.margin },
+      },
+      button: {
+        ...d.thankYou.button,
+        ...incoming.thankYou?.button,
+        radius: { ...d.thankYou.button.radius, ...incoming.thankYou?.button?.radius },
+        margin: { ...d.thankYou.button.margin, ...incoming.thankYou?.button?.margin },
+      },
+    },
+  };
+}
+
 function pushHistory(state: FullSurveyStore): void {
   const snapshot = cloneConfig(extractConfig(state));
   state.past.push(snapshot);
@@ -115,7 +175,7 @@ export const useSurveyStore = create<FullSurveyStore>()(
           kind: 'question',
           questionId: initialCampaign.questions[0]?.id ?? '',
         },
-        theme: 'dark',
+        theme: 'light',
         fauxAppTheme: 'light',
         deviceSize: 'md',
         activeQuestionId: initialCampaign.questions[0]?.id ?? null,
@@ -529,8 +589,12 @@ export const useSurveyStore = create<FullSurveyStore>()(
           pushHistory(state);
           state.introduction = { pageCount: config.questions.length };
           state.questions = config.questions;
-          state.thankYou = config.thankYou;
-          state.styling = config.styling;
+          state.thankYou = {
+            ...state.thankYou,
+            ...config.thankYou,
+            redirect: { ...state.thankYou.redirect, ...config.thankYou?.redirect },
+          };
+          state.styling = mergeStyling(config.styling);
           state.ui.previewPage = {
             kind: 'question',
             questionId: config.questions[0]?.id ?? '',
@@ -595,6 +659,21 @@ export const useSurveyStore = create<FullSurveyStore>()(
     })),
     {
       name: 'survey-studio-campaign-v1',
+      version: 2,
+      migrate: (persisted, version) => {
+        if (!persisted || typeof persisted !== 'object') return persisted;
+        const state = persisted as Partial<FullSurveyStore>;
+        if (version < 2 && state.ui) {
+          return {
+            ...state,
+            ui: {
+              ...state.ui,
+              theme: 'light',
+            },
+          };
+        }
+        return state;
+      },
       partialize: (state) => ({
         campaignName: state.campaignName,
         introduction: state.introduction,
@@ -619,8 +698,14 @@ export const useSurveyStore = create<FullSurveyStore>()(
           campaignName: p.campaignName ?? current.campaignName,
           introduction: p.introduction ?? current.introduction,
           questions,
-          thankYou: p.thankYou ?? current.thankYou,
-          styling: p.styling ?? current.styling,
+          thankYou: p.thankYou
+            ? {
+                ...current.thankYou,
+                ...p.thankYou,
+                redirect: { ...current.thankYou.redirect, ...p.thankYou.redirect },
+              }
+            : current.thankYou,
+          styling: mergeStyling(p.styling),
           liveResponses: Array.isArray(p.liveResponses) ? p.liveResponses : current.liveResponses,
           previousCampaigns:
             Array.isArray(p.previousCampaigns) && p.previousCampaigns.length > 0

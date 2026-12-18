@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { Check, Code2, Copy, X } from 'lucide-react';
 import clsx from 'clsx';
 import { useSurveyStore } from '../../store/useSurveyStore';

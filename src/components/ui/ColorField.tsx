@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import clsx from 'clsx';
 
 const PRESET_SWATCHES = [
@@ -87,7 +87,7 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-full z-50 mt-2 w-56 rounded-xl border border-black/[0.12] bg-[#faf8f3] p-3 shadow-xl dark:border-white/[0.12] dark:bg-[#19191b]"
+            className="absolute left-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-xl border border-black/[0.12] bg-[#faf8f3] p-3 shadow-xl dark:border-white/[0.12] dark:bg-[#19191b]"
           >
             <HexColorPicker color={value} onChange={onChange} className="!h-36 !w-full" />
             <div className="mt-3 grid grid-cols-6 gap-1.5">

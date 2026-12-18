@@ -5,6 +5,7 @@ import type { DeviceSize } from '../../types/survey';
 interface PhoneFrameProps {
   deviceSize: DeviceSize;
   fauxAppTheme: 'dark' | 'light';
+  compactHeight?: boolean;
   children: ReactNode;
 }
 
@@ -17,10 +18,16 @@ const SCALE_MAP: Record<DeviceSize, number> = {
 const LOGICAL_WIDTH = 390;
 const LOGICAL_HEIGHT = 844;
 
-export function PhoneFrame({ deviceSize, fauxAppTheme, children }: PhoneFrameProps) {
+export function PhoneFrame({
+  deviceSize,
+  fauxAppTheme,
+  compactHeight = false,
+  children,
+}: PhoneFrameProps) {
   const scale = SCALE_MAP[deviceSize];
+  const logicalHeight = compactHeight ? 720 : LOGICAL_HEIGHT;
   const outerWidth = Math.round(LOGICAL_WIDTH * scale);
-  const outerHeight = Math.round(LOGICAL_HEIGHT * scale);
+  const outerHeight = Math.round(logicalHeight * scale);
 
   return (
     <div
@@ -30,7 +37,7 @@ export function PhoneFrame({ deviceSize, fauxAppTheme, children }: PhoneFramePro
       <div
         style={{
           width: `${LOGICAL_WIDTH}px`,
-          height: `${LOGICAL_HEIGHT}px`,
+          height: `${logicalHeight}px`,
           transform: `scale(${scale})`,
           transformOrigin: 'top left',
         }}

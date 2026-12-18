@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, CheckCircle2, GitBranch, HelpCircle, OctagonX, X } from 'lucide-react';
 import clsx from 'clsx';
 import { useSurveyStore } from '../../store/useSurveyStore';
@@ -135,7 +135,7 @@ export function FlowMapModal({ open, onClose }: FlowMapModalProps) {
                               </div>
                               <p className="mt-0.5 text-xs text-[#737373] dark:text-[#85858b]">
                                 {q.options.length} options
-                                {q.commentsEnabled ? ' · Comments enabled' : ''}
+                                {q.commentsEnabled ? ' Â· Comments enabled' : ''}
                               </p>
                             </div>
                           </button>

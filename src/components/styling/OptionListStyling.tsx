@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import clsx from 'clsx';
 import type { OptionLayout } from '../../types/survey';
 import { useSurveyStore } from '../../store/useSurveyStore';
@@ -230,15 +230,14 @@ export function OptionListStyling() {
               <motion.button
                 key={card.id}
                 type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                whileTap={{ scale: 0.985 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => updateStyling('optionList.layout', card.id)}
                 className={clsx(
-                  'flex flex-col items-start rounded-lg border p-2.5 text-left transition-colors duration-150',
+                  'flex cursor-pointer flex-col items-start rounded-lg border p-2.5 text-left transition-[border-color,background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
                   active
-                    ? 'border-[#2563eb] bg-[#2563eb]/8 text-[#2563eb] dark:border-[#3b82f6] dark:bg-[#3b82f6]/12 dark:text-[#60a5fa]'
-                    : 'border-black/[0.1] bg-[#f1eee6] text-[#64748b] hover:border-black/[0.2] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#85858b] dark:hover:border-white/[0.16]',
+                    ? 'border-[#2563eb] bg-[#2563eb]/10 text-[#2563eb] shadow-xs dark:border-[#3b82f6] dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
+                    : 'border-black/[0.1] bg-[#f1eee6] text-[#64748b] hover:border-black/[0.24] hover:bg-[#ebe6db] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#85858b] dark:hover:border-white/[0.2] dark:hover:bg-[#2a2a2d]',
                 )}
               >
                 <LayoutIllustration layout={card.id} />

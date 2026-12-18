@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { ChevronDown, RotateCcw } from 'lucide-react';
 import clsx from 'clsx';
 

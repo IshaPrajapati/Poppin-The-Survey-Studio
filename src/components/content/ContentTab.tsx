@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { useSurveyStore } from '../../store/useSurveyStore';
 import { IntroductionSection } from './IntroductionSection';
 import { QuestionEditor } from './QuestionEditor';

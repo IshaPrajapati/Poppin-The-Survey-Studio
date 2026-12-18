@@ -1,5 +1,5 @@
 import { useRef, type HTMLAttributes, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import clsx from 'clsx';
 
 interface HoverSurfaceProps extends HTMLAttributes<HTMLDivElement> {
@@ -14,7 +14,6 @@ interface HoverSurfaceProps extends HTMLAttributes<HTMLDivElement> {
  */
 export function HoverSurface({
   children,
-  lift = false,
   className = '',
   onPointerMove,
   onPointerLeave,
@@ -44,8 +43,7 @@ export function HoverSurface({
   return (
     <motion.div
       ref={ref}
-      whileHover={lift ? { y: -2 } : undefined}
-      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       className={clsx('group/hover relative overflow-hidden', className)}

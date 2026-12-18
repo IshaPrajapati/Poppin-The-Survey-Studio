@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import clsx from 'clsx';
 import type { CrossStyle } from '../../types/survey';
 import { useSurveyStore } from '../../store/useSurveyStore';
@@ -90,15 +90,14 @@ export function CrossButtonStyling() {
                   <motion.button
                     key={preset.id}
                     type="button"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                    whileTap={{ scale: 0.975 }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => updateStyling('cross.style', preset.id)}
                     className={clsx(
-                      'flex flex-col items-center justify-center gap-1 rounded-lg border py-2.5 text-center transition-colors duration-150',
+                      'flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border py-2.5 text-center transition-[border-color,background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
                       active
-                        ? 'border-[#2563eb] bg-[#2563eb]/10 text-[#2563eb] dark:border-[#3b82f6] dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
-                        : 'border-black/[0.1] bg-[#f1eee6] text-[#475569] hover:border-black/[0.2] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:border-white/[0.16]',
+                        ? 'border-[#2563eb] bg-[#2563eb]/10 text-[#2563eb] shadow-xs dark:border-[#3b82f6] dark:bg-[#3b82f6]/15 dark:text-[#60a5fa]'
+                        : 'border-black/[0.1] bg-[#f1eee6] text-[#475569] hover:border-black/[0.24] hover:bg-[#ebe6db] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] dark:hover:border-white/[0.2] dark:hover:bg-[#2a2a2d]',
                     )}
                   >
                     <CrossThumbnail styleId={preset.id} />

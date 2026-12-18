@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { Smartphone, X } from 'lucide-react';
 import { Header } from './Header';
 
@@ -15,7 +15,7 @@ export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellPr
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#eeeae2] text-[#1e293b] dark:bg-[#141415] dark:text-[#ededed]">
+    <div className="min-h-screen bg-[#eeeae2] text-[#1e293b] transition-colors duration-300 ease-out dark:bg-[#141415] dark:text-[#ededed]">
       <Header />
 
       {fullWidthContent ? (

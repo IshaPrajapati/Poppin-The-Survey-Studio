@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Code2,
   Command,
@@ -148,9 +149,13 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-black/[0.1] bg-[#f7f5ef] dark:border-white/[0.08] dark:bg-[#141415]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          {/* Flat Wordmark & Product Mark */}
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#1e293b] text-[#faf8f3] dark:border-white/[0.1] dark:bg-[#232325]">
+          {/* Flat Wordmark & Product Mark linking back to / */}
+          <Link
+            to="/"
+            title="Back to Poppin landing page"
+            className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#1e293b] text-[#faf8f3] transition-transform duration-150 group-hover:scale-[1.03] dark:border-white/[0.1] dark:bg-[#232325]">
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
                 <rect
                   x="5"
@@ -171,7 +176,7 @@ export function Header() {
               </svg>
             </div>
             <div className="flex items-baseline gap-3">
-              <span className="text-base font-medium tracking-tight text-[#1e293b] dark:text-[#ededed]">
+              <span className="text-base font-medium tracking-tight text-[#1e293b] transition-colors group-hover:text-[#2563eb] dark:text-[#ededed] dark:group-hover:text-[#60a5fa]">
                 Survey Studio
               </span>
               <span className="hidden items-center gap-1.5 text-xs text-[#64748b] dark:text-[#85858b] md:inline-flex">
@@ -179,7 +184,7 @@ export function Header() {
                 <span>{lastSavedAt ? 'Saved' : 'Autosaved'}</span>
               </span>
             </div>
-          </div>
+          </Link>
 
           {/* Center Tab Switcher */}
           <TabSwitcher

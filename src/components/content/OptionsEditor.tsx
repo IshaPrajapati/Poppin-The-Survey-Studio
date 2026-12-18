@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { GripVertical, Plus, Trash2 } from 'lucide-react';
 import clsx from 'clsx';
 import type { QuestionOption } from '../../types/survey';

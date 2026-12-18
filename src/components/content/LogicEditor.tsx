@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { GitBranch, Plus, Trash2 } from 'lucide-react';
 import type { LogicRule, Question } from '../../types/survey';
 import { useSurveyStore } from '../../store/useSurveyStore';
@@ -68,7 +68,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                   ))}
                 </select>
 
-                <span className="text-[#737373] dark:text-[#85858b]">→</span>
+                <span className="text-[#737373] dark:text-[#85858b]">â†’</span>
 
                 <select
                   aria-label="Condition action"

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import {
   Archive,
   ArrowUpRight,
@@ -461,7 +461,7 @@ export function ReportsPage() {
                           {camp.status === 'live'
                             ? 'Active draft'
                             : formatRelativeTime(camp.updatedAt, referenceNow)}{' '}
-                          · {camp.config.questions.length} pages
+                          Â· {camp.config.questions.length} pages
                         </p>
                       </div>
                       <span className="font-mono-spec shrink-0 rounded-md border border-black/[0.1] bg-[#f1eee6] px-2 py-0.5 text-[11px] text-[#475569] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]">
@@ -652,7 +652,7 @@ export function ReportsPage() {
                         </h4>
                       </div>
                       <p className="font-mono-spec mt-0.5 text-xs text-[#64748b] dark:text-[#85858b]">
-                        {item.totalSelections} selections · {item.commentCount} comments
+                        {item.totalSelections} selections Â· {item.commentCount} comments
                       </p>
                     </div>
 
@@ -783,10 +783,11 @@ export function ReportsPage() {
                         </p>
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#737373] dark:text-[#85858b]">
                           <span>
-                            Q{item.questionIndex + 1} · {item.optionLabels.join(', ')}
+                            Q{item.questionIndex + 1} Â· {item.optionLabels.join(', ')}
                           </span>
                           <span className="font-mono-spec">
-                            {item.deviceSize} · {formatRelativeTime(item.submittedAt, referenceNow)}
+                            {item.deviceSize} Â·{' '}
+                            {formatRelativeTime(item.submittedAt, referenceNow)}
                           </span>
                         </div>
                       </div>

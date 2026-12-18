@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#FBF1C7"/>
+  <text x="28" y="42" font-family="monospace" font-size="12" font-weight="600" fill="#141414" letter-spacing="1.4">PER-CORNER RADIUS (0-48PX) · LINK LOCK</text>
+  <rect x="28" y="58" width="134" height="58" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <text x="95" y="80" text-anchor="middle" font-family="monospace" font-size="11" fill="#525252">TL</text>
+  <text x="95" y="102" text-anchor="middle" font-family="monospace" font-size="16" font-weight="600" fill="#141414">20px</text>
+  <rect x="176" y="58" width="134" height="58" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <text x="243" y="80" text-anchor="middle" font-family="monospace" font-size="11" fill="#525252">TR</text>
+  <text x="243" y="102" text-anchor="middle" font-family="monospace" font-size="16" font-weight="600" fill="#141414">20px</text>
+  <rect x="324" y="58" width="134" height="58" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <text x="391" y="80" text-anchor="middle" font-family="monospace" font-size="11" fill="#525252">BL</text>
+  <text x="391" y="102" text-anchor="middle" font-family="monospace" font-size="16" font-weight="600" fill="#141414">16px</text>
+  <rect x="472" y="58" width="140" height="58" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <text x="542" y="80" text-anchor="middle" font-family="monospace" font-size="11" fill="#525252">BR</text>
+  <text x="542" y="102" text-anchor="middle" font-family="monospace" font-size="16" font-weight="600" fill="#141414">16px</text>
+
+  <rect x="28" y="136" width="584" height="56" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <text x="46" y="169" font-family="monospace" font-size="12" fill="#141414">BACKDROP COLOR #0F0F10 · OPACITY 52% · DELAY 0-15S</text>
+
+  <rect x="28" y="210" width="284" height="92" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <text x="46" y="238" font-family="monospace" font-size="11" fill="#525252">OPTION LAYOUTS (4)</text>
+  <text x="46" y="264" font-family="sans-serif" font-size="14" font-weight="600" fill="#141414">Radio · Checkbox · Filled · 2-col Alt</text>
+  <text x="46" y="286" font-family="monospace" font-size="11" fill="#FF4F2B">Selected / Unselected / Comment CSS</text>
+
+  <rect x="328" y="210" width="284" height="92" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <text x="346" y="238" font-family="monospace" font-size="11" fill="#525252">CROSS BUTTONS (6 + CUSTOM SVG)</text>
+  <text x="346" y="264" font-family="sans-serif" font-size="14" font-weight="600" fill="#141414">Classic · Rounded · Circle · Square</text>
+  <text x="346" y="286" font-family="monospace" font-size="11" fill="#2F5D3A">Thin · Bold · Upload SVG/PNG</text>
+
+  <rect x="28" y="320" width="584" height="72" fill="#141414"/>
+  <text x="48" y="352" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFDF8">12 Fonts · Weights · Bold / Italic / Underline · Margins</text>
+  <text x="48" y="374" font-family="monospace" font-size="11" fill="#F6D86B">4 Presets: Minimal · Midnight Ink · Warm Paper · Corporate</text>
+</svg>

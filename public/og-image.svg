@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F4EFE6"/>
+  <rect x="32" y="32" width="1136" height="566" rx="16" stroke="#141414" stroke-width="2" fill="#FFFDF8"/>
+  <text x="80" y="120" fill="#141414" font-family="monospace" font-size="22" letter-spacing="3">POPPIN — IN-APP SURVEY CAMPAIGN BUILDER</text>
+  <text x="80" y="290" fill="#141414" font-family="Georgia, serif" font-size="92">Survey popups,</text>
+  <text x="80" y="392" fill="#FF4F2B" font-family="Georgia, serif" font-style="italic" font-size="92">designed live.</text>
+  <text x="80" y="476" fill="#525252" font-family="sans-serif" font-size="28">Two tabs. Instant mobile preview. No save button.</text>
+  <rect x="80" y="516" width="260" height="52" rx="8" fill="#FF4F2B" stroke="#141414" stroke-width="2"/>
+  <text x="122" y="549" fill="#FFFDF8" font-family="sans-serif" font-size="20" font-weight="600">Open the builder</text>
+  <rect x="840" y="110" width="260" height="420" rx="34" fill="#141414"/>
+  <rect x="852" y="122" width="236" height="396" rx="26" fill="#F4EFE6"/>
+  <rect x="870" y="274" width="200" height="220" rx="16" fill="#FFFDF8" stroke="#141414" stroke-width="2"/>
+  <rect x="886" y="298" width="130" height="14" rx="4" fill="#141414"/>
+  <rect x="886" y="330" width="168" height="34" rx="8" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <rect x="886" y="374" width="168" height="34" rx="8" fill="#FFFDF8" stroke="#141414" stroke-width="1.5"/>
+  <rect x="886" y="432" width="168" height="40" rx="8" fill="#FF4F2B"/>
+</svg>

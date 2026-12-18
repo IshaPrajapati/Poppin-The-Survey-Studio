@@ -11,11 +11,11 @@ export default defineConfig({
           groups: [
             {
               name: 'react-vendor',
-              test: /node_modules[\\/](react|react-dom|zustand|immer)[\\/]/,
+              test: /node_modules[\\/](react|react-dom|react-router-dom|react-router|zustand|immer)[\\/]/,
             },
             {
               name: 'motion-vendor',
-              test: /node_modules[\\/](framer-motion|motion)[\\/]/,
+              test: /node_modules[\\/](motion|motion-dom|motion-utils)[\\/]/,
             },
             {
               name: 'lottie-vendor',

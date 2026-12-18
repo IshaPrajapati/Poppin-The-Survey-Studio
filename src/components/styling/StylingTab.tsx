@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import {
   CheckSquare,
   Heading,
@@ -194,14 +194,13 @@ export function StylingTab() {
             <motion.button
               key={preset.id}
               type="button"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => {
                 applyStylingPreset(preset.build());
                 showToast(`Applied ${preset.name} preset`, 'success');
               }}
-              className="flex h-9 items-center gap-2.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-3 text-left transition-[border-color,background-color,box-shadow] duration-150 hover:border-black/[0.2] hover:bg-[#e8e4da] hover:shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:hover:border-white/[0.18]"
+              className="flex h-9 cursor-pointer items-center gap-2.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-3 text-left transition-[border-color,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-black/[0.25] hover:bg-[#e8e4da] hover:shadow-xs dark:border-white/[0.08] dark:bg-[#232325] dark:hover:border-white/[0.2] dark:hover:bg-[#2a2a2d]"
             >
               <div className="flex -space-x-1">
                 {preset.swatches.map((hex, i) => (
