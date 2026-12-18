@@ -4,6 +4,8 @@
 
 Poppin is a visual, no-code survey campaign builder built for product managers, growth teams, and founders who care about how their in-app prompts actually look and feel. Instead of guessing inside multi-step forms and hitting "Save" to preview changes, Poppin gives you an interactive mobile preview right on screen—updating on every keystroke, color pick, slider drag, and branching rule.
 
+**Live Landing Page:** [poppin-the-survey-studio.vercel.app](https://poppin-the-survey-studio.vercel.app)  
+**Live Builder Studio:** [poppin-the-survey-studio.vercel.app/app](https://poppin-the-survey-studio.vercel.app/app)  
 **Repository:** [github.com/IshaPrajapati/Poppin-The-Survey-Studio](https://github.com/IshaPrajapati/Poppin-The-Survey-Studio)  
 **Built by:** [Isha Prajapati](https://github.com/IshaPrajapati) · [LinkedIn](https://www.linkedin.com/in/isha-prajapati-370254299/) · `ishaprajapati207@gmail.com`
 
@@ -203,6 +205,7 @@ Or connect **IshaPrajapati/Poppin-The-Survey-Studio** directly in [vercel.com/ne
 
 Designed and built by **Isha Prajapati**.
 
+- **Live App**: [poppin-the-survey-studio.vercel.app/app](https://poppin-the-survey-studio.vercel.app/app)
 - **Repository**: [github.com/IshaPrajapati/Poppin-The-Survey-Studio](https://github.com/IshaPrajapati/Poppin-The-Survey-Studio)
 - **GitHub**: [github.com/IshaPrajapati](https://github.com/IshaPrajapati)
 - **LinkedIn**: [linkedin.com/in/isha-prajapati-370254299](https://www.linkedin.com/in/isha-prajapati-370254299/)

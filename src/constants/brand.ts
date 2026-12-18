@@ -1,6 +1,6 @@
 export const BRAND_NAME = 'Poppin';
 export const BRAND_TAGLINE = 'In-app survey popups, designed while you watch.';
-export const BRAND_SITE_URL = 'https://poppin.vercel.app';
+export const BRAND_SITE_URL = 'https://poppin-the-survey-studio.vercel.app';
 export const AUTHOR_NAME = 'Isha';
 export const AUTHOR_EMAIL = 'ishapr1210@gmail.com';
 export const BRAND_GITHUB_URL = 'https://github.com/IshaPrajapati';
