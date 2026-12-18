@@ -34,7 +34,12 @@ A modern, split-screen in-app survey campaign builder built with React 19, TypeS
   - **Typography & Content**: Reusable `TextStyling` for Question Title, Question Subtitle, Thank You Title, and Thank You Subtitle (12 Google Fonts + System UI, size, weight, Bold/Italic/Underline, alignment, 4-side margins).
   - **Options & Comments**: Visual layout cards (`Radio Style`, `Checkbox Style`, `Filled Option`, `Alternative` 2-column pill grid), height, bullet spacing, option spacing, corner radius, and reusable `OptionStateStyling` for Selected, Unselected, and Comment boxes.
   - **Buttons & Close Icon**: Reusable `ButtonStyling` (full-width toggle, colors, font, dimensions, border, per-corner radius, alignment, margins) for CTA & Thank You buttons; `CrossButtonStyling` with 6 predefined SVG styles, custom SVG/PNG upload, colors, size, and margins.
-- **Extras**
+- **Extras & Competition Enhancements**
+  - **React Bits Integration** (`components.json` `@react-bits` registry + `src/components/reactbits/`): `SpotlightCard` proofing stage, `RubberSegment` draggable device-scale control, `CountUp` animated roll counters, `ClickSpark` micro-feedback on preview CTAs, and `Magnet` Replay button.
+  - **Branching Flow Map** (`Flow map`): Interactive campaign graph displaying every question, option rule, and completion endpoint with click-to-jump preview sync.
+  - **Live Embed & SDK Code Generator** (`Embed`): Generates copy-ready React TSX, HTML/JS SDK mount snippet, and JSON config in real time.
+  - **Command Palette (`Ctrl+K` / `⌘K`)**: Keyboard launcher to jump screens, switch tabs, apply presets, or toggle themes.
+  - **Live Session Telemetry Strip**: Displays live answered count, evaluated next logic branch (`Rule → Thank you` / `Next → Q2`), and delay readout beneath the device frame.
   - Undo / Redo (`Ctrl+Z` / `Ctrl+Shift+Z`) history stack.
   - Full Campaign Export JSON & Import JSON.
   - Editing sync (focusing a question or Thank You section jumps the preview to that screen).

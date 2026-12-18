@@ -1,13 +1,14 @@
 import { Moon, RotateCw, Sun } from 'lucide-react';
-import clsx from 'clsx';
 import { useSurveyStore } from '../../store/useSurveyStore';
 import type { DeviceSize } from '../../types/survey';
+import RubberSegment from '../reactbits/RubberSegment';
+import Magnet from '../reactbits/Magnet';
 
 interface PreviewControlsProps {
   onReplay: () => void;
 }
 
-const SIZES: Array<{ value: DeviceSize; label: string }> = [
+const SIZE_ITEMS = [
   { value: 'sm', label: 'S' },
   { value: 'md', label: 'M' },
   { value: 'lg', label: 'L' },
@@ -19,6 +20,7 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
   const previewPage = useSurveyStore((s) => s.ui.previewPage);
   const deviceSize = useSurveyStore((s) => s.ui.deviceSize);
   const fauxAppTheme = useSurveyStore((s) => s.ui.fauxAppTheme);
+  const builderTheme = useSurveyStore((s) => s.ui.theme);
 
   const setPreviewPage = useSurveyStore((s) => s.setPreviewPage);
   const setDeviceSize = useSurveyStore((s) => s.setDeviceSize);
@@ -31,17 +33,21 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
         ? 'thankyou'
         : 'ended';
 
+  const isDark = builderTheme === 'dark';
+
   return (
     <div className="mb-4 flex w-full max-w-[390px] flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-white p-2 dark:border-white/[0.08] dark:bg-[#19191b]">
-      <button
-        type="button"
-        onClick={onReplay}
-        title="Replay survey and delay"
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#f4f4f5] px-2.5 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#e4e4e7] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
-      >
-        <RotateCw className="h-3.5 w-3.5" strokeWidth={1.5} />
-        <span>Replay</span>
-      </button>
+      <Magnet padding={28} magnetStrength={6} maxOffset={4}>
+        <button
+          type="button"
+          onClick={onReplay}
+          title="Replay survey and delay"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#f4f4f5] px-2.5 text-xs font-medium text-[#171717] transition-colors duration-150 hover:bg-[#e4e4e7] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:hover:bg-white/[0.1] active:scale-[0.98]"
+        >
+          <RotateCw className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <span>Replay</span>
+        </button>
+      </Magnet>
 
       <select
         aria-label="Jump to preview screen"
@@ -54,7 +60,7 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
             setPreviewPage({ kind: 'thankyou' });
           }
         }}
-        className="h-8 min-w-[115px] flex-1 cursor-pointer rounded-lg border border-black/[0.08] bg-[#fafafa] px-2.5 text-xs font-medium text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
+        className="h-8 min-w-[110px] flex-1 cursor-pointer rounded-lg border border-black/[0.08] bg-[#fafafa] px-2.5 text-xs font-medium text-[#171717] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
       >
         {questions.map((q, idx) => (
           <option key={q.id} value={`q:${q.id}`}>
@@ -69,24 +75,22 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
         )}
       </select>
 
-      <div className="flex h-8 items-center rounded-lg border border-black/[0.08] bg-[#f4f4f5] p-0.5 dark:border-white/[0.08] dark:bg-[#141415]">
-        {SIZES.map((sz) => (
-          <button
-            key={sz.value}
-            type="button"
-            title={`Device scale: ${sz.label}`}
-            onClick={() => setDeviceSize(sz.value)}
-            className={clsx(
-              'font-mono-spec h-6.5 rounded-md px-2 text-xs font-medium transition-colors duration-150',
-              deviceSize === sz.value
-                ? 'bg-white text-[#171717] shadow-xs dark:bg-[#232325] dark:text-[#ededed]'
-                : 'text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]',
-            )}
-          >
-            {sz.label}
-          </button>
-        ))}
-      </div>
+      <RubberSegment
+        aria-label="Device scale"
+        items={SIZE_ITEMS}
+        value={deviceSize}
+        onChange={(val) => setDeviceSize(val as DeviceSize)}
+        size="sm"
+        radius={8}
+        inset={3}
+        stretch={45}
+        squash={1}
+        trackColor={isDark ? '#141415' : '#f4f4f5'}
+        thumbColor={isDark ? '#232325' : '#ffffff'}
+        textColor={isDark ? '#85858b' : '#737373'}
+        activeTextColor={isDark ? '#ededed' : '#171717'}
+        className="font-mono-spec"
+      />
 
       <button
         type="button"

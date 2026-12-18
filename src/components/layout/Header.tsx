@@ -1,9 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, Moon, Redo2, RotateCcw, Sun, Undo2, Upload } from 'lucide-react';
+import {
+  Code2,
+  Command,
+  Download,
+  GitBranch,
+  Moon,
+  Redo2,
+  RotateCcw,
+  Sun,
+  Undo2,
+  Upload,
+} from 'lucide-react';
 import { useSurveyStore } from '../../store/useSurveyStore';
 import { useToastStore } from '../../store/useToastStore';
 import type { SurveyCampaignConfig } from '../../types/survey';
 import { TabSwitcher } from './TabSwitcher';
+import { FlowMapModal } from '../modals/FlowMapModal';
+import { EmbedCodeModal } from '../modals/EmbedCodeModal';
+import { CommandPaletteModal } from '../modals/CommandPaletteModal';
 
 export function Header() {
   const activeTab = useSurveyStore((s) => s.ui.activeTab);
@@ -22,6 +36,9 @@ export function Header() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [flowOpen, setFlowOpen] = useState(false);
+  const [embedOpen, setEmbedOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -34,6 +51,12 @@ export function Header() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((o) => !o);
+        return;
+      }
+
       const target = e.target as HTMLElement | null;
       const isInput =
         target &&
@@ -111,132 +134,176 @@ export function Header() {
     'flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-white text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
 
   const textBtnClass =
-    'flex h-8 items-center gap-2 rounded-lg border border-black/[0.08] bg-white px-3 text-xs font-medium text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
+    'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-medium text-[#525252] transition-colors duration-150 hover:bg-[#f4f4f5] hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#141415]">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        {/* Flat Wordmark & Product Mark */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-[#171717] text-[#ededed] dark:border-white/[0.1] dark:bg-[#232325]">
-            <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
-              <rect
-                x="5"
-                y="3.5"
-                width="14"
-                height="17"
-                rx="2.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M8.5 9h7M8.5 13h4.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-              <circle cx="15.5" cy="15.5" r="1.25" fill="#3B82F6" />
-            </svg>
+    <>
+      <header className="sticky top-0 z-40 border-b border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#141415]">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          {/* Flat Wordmark & Product Mark */}
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-[#171717] text-[#ededed] dark:border-white/[0.1] dark:bg-[#232325]">
+              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
+                <rect
+                  x="5"
+                  y="3.5"
+                  width="14"
+                  height="17"
+                  rx="2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M8.5 9h7M8.5 13h4.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <circle cx="15.5" cy="15.5" r="1.25" fill="#3B82F6" />
+              </svg>
+            </div>
+            <div className="flex items-baseline gap-3">
+              <span className="text-base font-medium tracking-tight text-[#171717] dark:text-[#ededed]">
+                Survey Studio
+              </span>
+              <span className="hidden items-center gap-1.5 text-xs text-[#737373] dark:text-[#85858b] md:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]" />
+                <span>{lastSavedAt ? 'Saved' : 'Autosaved'}</span>
+              </span>
+            </div>
           </div>
-          <div className="flex items-baseline gap-3">
-            <span className="text-base font-medium tracking-tight text-[#171717] dark:text-[#ededed]">
-              Survey Studio
-            </span>
-            <span className="hidden items-center gap-1.5 text-xs text-[#737373] dark:text-[#85858b] md:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]" />
-              <span>{lastSavedAt ? 'Saved' : 'Autosaved'}</span>
-            </span>
-          </div>
-        </div>
 
-        {/* Center Tab Switcher */}
-        <TabSwitcher activeTab={activeTab} onChange={setActiveTab} />
+          {/* Center Tab Switcher */}
+          <TabSwitcher activeTab={activeTab} onChange={setActiveTab} />
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-1 sm:flex">
+          {/* Right Actions */}
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              disabled={!canUndo}
-              onClick={undo}
-              title="Undo (Ctrl+Z)"
-              aria-label="Undo"
-              className={iconBtnClass}
+              onClick={() => setCmdOpen(true)}
+              title="Command palette (Ctrl+K)"
+              aria-label="Open command palette"
+              className="hidden h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-[#fafafa] px-2.5 text-xs text-[#737373] transition-colors duration-150 hover:text-[#171717] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#85858b] dark:hover:text-[#ededed] md:inline-flex"
             >
-              <Undo2 className="h-4 w-4" strokeWidth={1.5} />
+              <Command className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span className="font-mono-spec text-[11px]">Ctrl+K</span>
             </button>
+
             <button
               type="button"
-              disabled={!canRedo}
-              onClick={redo}
-              title="Redo (Ctrl+Shift+Z)"
-              aria-label="Redo"
+              onClick={() => setFlowOpen(true)}
+              title="Campaign branching map"
+              aria-label="Open branching flow map"
+              className={textBtnClass}
+            >
+              <GitBranch className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden xl:inline">Flow map</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setEmbedOpen(true)}
+              title="Generate embed & SDK code"
+              aria-label="Open embed code generator"
+              className={textBtnClass}
+            >
+              <Code2 className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden xl:inline">Embed</span>
+            </button>
+
+            <div className="hidden items-center gap-1 sm:flex">
+              <button
+                type="button"
+                disabled={!canUndo}
+                onClick={undo}
+                title="Undo (Ctrl+Z)"
+                aria-label="Undo"
+                className={iconBtnClass}
+              >
+                <Undo2 className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                disabled={!canRedo}
+                onClick={redo}
+                title="Redo (Ctrl+Shift+Z)"
+                aria-label="Redo"
+                className={iconBtnClass}
+              >
+                <Redo2 className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={(e) => handleImportFile(e.target.files?.[0])}
+              className="hidden"
+            />
+
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              title="Import JSON"
+              aria-label="Import campaign JSON"
+              className={textBtnClass}
+            >
+              <Upload className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden lg:inline">Import</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExport}
+              title="Export JSON"
+              aria-label="Export campaign JSON"
+              className={textBtnClass}
+            >
+              <Download className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden lg:inline">Export</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleResetAll}
+              title="Reset all content and styling"
+              aria-label="Reset all"
+              className={
+                confirmReset
+                  ? 'flex h-8 items-center gap-1.5 rounded-lg bg-[#dc2626] px-2.5 text-xs font-medium text-white transition-colors duration-150 dark:bg-[#e5484d] active:scale-[0.98]'
+                  : 'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-2.5 text-xs font-medium text-[#525252] transition-colors duration-150 hover:border-[#dc2626]/40 hover:text-[#dc2626] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:border-[#e5484d]/40 dark:hover:text-[#e5484d] active:scale-[0.98]'
+              }
+            >
+              <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden md:inline">{confirmReset ? 'Confirm' : 'Reset all'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               className={iconBtnClass}
             >
-              <Redo2 className="h-4 w-4" strokeWidth={1.5} />
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" strokeWidth={1.5} />
+              ) : (
+                <Moon className="h-4 w-4" strokeWidth={1.5} />
+              )}
             </button>
           </div>
-
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            onChange={(e) => handleImportFile(e.target.files?.[0])}
-            className="hidden"
-          />
-
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            title="Import JSON"
-            aria-label="Import campaign JSON"
-            className={textBtnClass}
-          >
-            <Upload className="h-4 w-4" strokeWidth={1.5} />
-            <span className="hidden lg:inline">Import</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExport}
-            title="Export JSON"
-            aria-label="Export campaign JSON"
-            className={textBtnClass}
-          >
-            <Download className="h-4 w-4" strokeWidth={1.5} />
-            <span className="hidden lg:inline">Export</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleResetAll}
-            title="Reset all content and styling"
-            aria-label="Reset all"
-            className={
-              confirmReset
-                ? 'flex h-8 items-center gap-1.5 rounded-lg bg-[#dc2626] px-3 text-xs font-medium text-white transition-colors duration-150 dark:bg-[#e5484d] active:scale-[0.98]'
-                : 'flex h-8 items-center gap-2 rounded-lg border border-black/[0.08] bg-white px-3 text-xs font-medium text-[#525252] transition-colors duration-150 hover:border-[#dc2626]/40 hover:text-[#dc2626] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:border-[#e5484d]/40 dark:hover:text-[#e5484d] active:scale-[0.98]'
-            }
-          >
-            <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
-            <span className="hidden md:inline">{confirmReset ? 'Confirm reset' : 'Reset all'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className={iconBtnClass}
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" strokeWidth={1.5} />
-            ) : (
-              <Moon className="h-4 w-4" strokeWidth={1.5} />
-            )}
-          </button>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <FlowMapModal open={flowOpen} onClose={() => setFlowOpen(false)} />
+      <EmbedCodeModal open={embedOpen} onClose={() => setEmbedOpen(false)} />
+      <CommandPaletteModal
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onOpenFlowMap={() => setFlowOpen(true)}
+        onOpenEmbed={() => setEmbedOpen(true)}
+      />
+    </>
   );
 }

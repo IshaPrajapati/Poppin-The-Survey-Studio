@@ -10,6 +10,9 @@ import { CrossButton } from './CrossButton';
 import { QuestionScreen } from './QuestionScreen';
 import { ThankYouScreen } from './ThankYouScreen';
 import { PreviewControls } from './PreviewControls';
+import SpotlightCard from '../reactbits/SpotlightCard';
+import ClickSpark from '../reactbits/ClickSpark';
+import CountUp from '../reactbits/CountUp';
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -20,6 +23,7 @@ export function SurveyPreview() {
   const previewPage = useSurveyStore((s) => s.ui.previewPage);
   const deviceSize = useSurveyStore((s) => s.ui.deviceSize);
   const fauxAppTheme = useSurveyStore((s) => s.ui.fauxAppTheme);
+  const builderTheme = useSurveyStore((s) => s.ui.theme);
   const setPreviewPage = useSurveyStore((s) => s.setPreviewPage);
 
   const delaySeconds = styling.appearance.delaySeconds;
@@ -98,8 +102,35 @@ export function SurveyPreview() {
 
   const showSurveyCard = isOpen && effectiveCountdown === 0 && previewPage.kind !== 'ended';
 
+  const answeredCount = useMemo(
+    () => Object.values(answers).filter((list) => list.length > 0).length,
+    [answers],
+  );
+
+  const liveRouteLabel = useMemo(() => {
+    if (previewPage.kind === 'thankyou') return 'Thank you screen';
+    if (previewPage.kind === 'ended') return 'Ended';
+    if (!activeQuestion) return 'Ready';
+    const selectedIds = answers[activeQuestion.id] ?? [];
+    if (selectedIds.length === 0) return 'Awaiting choice';
+    const matchedRule = activeQuestion.logic.find((r) => selectedIds.includes(r.optionId));
+    const resolved = resolveNextScreen(activeQuestion, selectedIds, questions, thankYou.enabled);
+    const prefix = matchedRule ? 'Rule' : 'Next';
+    if (resolved.kind === 'thankyou') return `${prefix} → Thank you`;
+    if (resolved.kind === 'ended') return `${prefix} → End`;
+    const nextIdx = questions.findIndex((q) => q.id === resolved.questionId);
+    return nextIdx >= 0 ? `${prefix} → Q${nextIdx + 1}` : 'Ready';
+  }, [previewPage, activeQuestion, answers, questions, thankYou.enabled]);
+
   return (
-    <div className="flex flex-col items-center">
+    <SpotlightCard
+      theme={builderTheme}
+      intensity={0.07}
+      borderGlow={0.32}
+      spotlightSize={300}
+      softness={0.8}
+      className="!rounded-2xl !p-4 sm:!p-5 w-full max-w-[440px] flex flex-col items-center"
+    >
       <PreviewControls onReplay={handleReplay} />
 
       <PhoneFrame deviceSize={deviceSize} fauxAppTheme={fauxAppTheme}>
@@ -169,64 +200,97 @@ export function SurveyPreview() {
                 }}
                 className="relative max-h-[86%] w-full overflow-y-auto shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
               >
-                {styling.cross.enabled && (
-                  <div className="flex justify-end">
-                    <CrossButton config={styling.cross} onClose={() => setIsOpen(false)} />
-                  </div>
-                )}
+                <ClickSpark
+                  sparkColor={styling.cta.backgroundColor || '#2563EB'}
+                  sparkSize={10}
+                  sparkRadius={22}
+                  sparkCount={7}
+                  duration={380}
+                >
+                  {styling.cross.enabled && (
+                    <div className="flex justify-end">
+                      <CrossButton config={styling.cross} onClose={() => setIsOpen(false)} />
+                    </div>
+                  )}
 
-                <div className="px-5 pb-5 pt-2">
-                  <AnimatePresence mode="wait">
-                    {previewPage.kind === 'thankyou' && thankYou.enabled ? (
-                      <motion.div
-                        key="thankyou-screen"
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        transition={{ duration: 0.16, ease: EASE_OUT }}
-                      >
-                        <ThankYouScreen
-                          content={thankYou}
-                          styling={styling}
-                          onClose={() => setIsOpen(false)}
-                          onRestart={handleRestartImmediate}
-                        />
-                      </motion.div>
-                    ) : (
-                      activeQuestion && (
+                  <div className="px-5 pb-5 pt-2">
+                    <AnimatePresence mode="wait">
+                      {previewPage.kind === 'thankyou' && thankYou.enabled ? (
                         <motion.div
-                          key={activeQuestion.id}
+                          key="thankyou-screen"
                           initial={{ opacity: 0, x: 10 }}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: -10 }}
                           transition={{ duration: 0.16, ease: EASE_OUT }}
                         >
-                          <QuestionScreen
-                            question={activeQuestion}
-                            questionIndex={Math.max(0, currentQuestionIndex)}
-                            totalQuestions={questions.length}
+                          <ThankYouScreen
+                            content={thankYou}
                             styling={styling}
-                            selectedIds={answers[activeQuestion.id] ?? []}
-                            commentText={comments[activeQuestion.id] ?? ''}
-                            onToggleOption={(optId) => handleToggleOption(activeQuestion.id, optId)}
-                            onChangeComment={(txt) =>
-                              setComments((prev) => ({
-                                ...prev,
-                                [activeQuestion.id]: txt,
-                              }))
-                            }
-                            onSubmit={handleSubmitQuestion}
+                            onClose={() => setIsOpen(false)}
+                            onRestart={handleRestartImmediate}
                           />
                         </motion.div>
-                      )
-                    )}
-                  </AnimatePresence>
-                </div>
+                      ) : (
+                        activeQuestion && (
+                          <motion.div
+                            key={activeQuestion.id}
+                            initial={{ opacity: 0, x: 10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -10 }}
+                            transition={{ duration: 0.16, ease: EASE_OUT }}
+                          >
+                            <QuestionScreen
+                              question={activeQuestion}
+                              questionIndex={Math.max(0, currentQuestionIndex)}
+                              totalQuestions={questions.length}
+                              styling={styling}
+                              selectedIds={answers[activeQuestion.id] ?? []}
+                              commentText={comments[activeQuestion.id] ?? ''}
+                              onToggleOption={(optId) =>
+                                handleToggleOption(activeQuestion.id, optId)
+                              }
+                              onChangeComment={(txt) =>
+                                setComments((prev) => ({
+                                  ...prev,
+                                  [activeQuestion.id]: txt,
+                                }))
+                              }
+                              onSubmit={handleSubmitQuestion}
+                            />
+                          </motion.div>
+                        )
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </ClickSpark>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </PhoneFrame>
-    </div>
+
+      {/* Live Session Telemetry Strip */}
+      <div className="mt-4 grid w-full max-w-[390px] grid-cols-3 divide-x divide-black/[0.08] rounded-xl border border-black/[0.08] bg-[#fafafa] text-center dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-[#141415]">
+        <div className="px-2 py-2">
+          <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">Answered</span>
+          <span className="font-mono-spec text-xs font-medium text-[#171717] dark:text-[#ededed]">
+            <CountUp to={answeredCount} mode="roll" duration={0.35} trigger="load" /> /{' '}
+            {questions.length}
+          </span>
+        </div>
+        <div className="px-2 py-2">
+          <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">Next route</span>
+          <span className="font-mono-spec block truncate text-xs font-medium text-[#2563eb] dark:text-[#60a5fa]">
+            {liveRouteLabel}
+          </span>
+        </div>
+        <div className="px-2 py-2">
+          <span className="block text-[11px] text-[#737373] dark:text-[#85858b]">Delay</span>
+          <span className="font-mono-spec text-xs font-medium text-[#171717] dark:text-[#ededed]">
+            {String(delaySeconds).padStart(2, '0')}s
+          </span>
+        </div>
+      </div>
+    </SpotlightCard>
   );
 }

@@ -6,6 +6,7 @@ import { useSurveyStore } from '../../store/useSurveyStore';
 import { useToastStore } from '../../store/useToastStore';
 import type { Question } from '../../types/survey';
 import { Section } from '../ui/Section';
+import CountUp from '../reactbits/CountUp';
 
 interface IntroductionSectionProps {
   isOpen: boolean;
@@ -61,6 +62,12 @@ export function IntroductionSection({
       badge={`${pageCount} ${pageCount === 1 ? 'page' : 'pages'}`}
       isOpen={isOpen}
       onToggle={onToggle}
+      headerRight={
+        <span className="font-mono-spec hidden items-center gap-1 rounded-md border border-black/[0.08] bg-[#fafafa] px-2 py-0.5 text-xs text-[#525252] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6] sm:inline-flex">
+          <CountUp to={pageCount} mode="roll" duration={0.45} trigger="load" />
+          <span>{pageCount === 1 ? 'pg' : 'pgs'}</span>
+        </span>
+      }
     >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
