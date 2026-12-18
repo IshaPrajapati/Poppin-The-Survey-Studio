@@ -1,24 +1,27 @@
 # Poppin — The Survey Studio
 
-No-code in-app survey popup builder with an instant live phone preview. Craft multi-question flows, branching logic, Lottie thank-you pages, per-corner radii, custom cross icons, and typography across **Content** & **Styling** tabs—plus reports, flow map, presets & JSON export. Built with React, TypeScript & Tailwind.
+No-code in-app survey popup builder with an instant live phone preview. Craft multi-question flows, branching logic, Lottie thank-you pages, per-corner radii, custom cross icons, and typography across **Content** & **Styling** tabs—plus interactive reports, flow map, presets, embed snippets, and JSON export.
 
 **Repository:** [github.com/IshaPrajapati/Poppin-The-Survey-Studio](https://github.com/IshaPrajapati/Poppin-The-Survey-Studio)  
-**Routes:** `/` (Editorial Landing Page) · `/app` (Split-Screen Survey Builder & Reports Studio)
+**Routes:** `/` (Editorial Studio Landing Page) · `/app` (Split-Screen Survey Builder & Reports Studio) · `*` (Custom 404 Page)
 
 ---
 
 ## Table of Contents
 
-- [Highlights](#highlights)
-- [Product Architecture](#product-architecture)
-  - [Landing Page (`/`)](#landing-page-)
-  - [Builder Studio (`/app`)](#builder-studio-app)
-  - [Reports & Campaign Archive](#reports--campaign-archive)
-- [Tech Stack & Third-Party Credits](#tech-stack--third-party-credits)
+- [Why Poppin? Uniqueness & Effectiveness](#why-poppin-uniqueness--effectiveness)
+- [End-to-End Site & Product Walkthrough](#end-to-end-site--product-walkthrough)
+  - [1. Editorial Landing Page (`/`)](#1-editorial-landing-page-)
+  - [2. Split-Screen Survey Builder (`/app`)](#2-split-screen-survey-builder-app)
+  - [3. Live Phone Preview Engine](#3-live-phone-preview-engine)
+  - [4. Survey Reports & Campaign Archive](#4-survey-reports--campaign-archive)
+  - [5. Flow Map, Embed Generator & Command Palette](#5-flow-map-embed-generator--command-palette)
+- [How It Works (User Journey)](#how-it-works-user-journey)
+- [Tech Stack & Libraries](#tech-stack--libraries)
 - [Performance & Motion Engineering](#performance--motion-engineering)
 - [Project Structure](#project-structure)
-- [Design System & Architecture Decisions](#design-system--architecture-decisions)
-- [Getting Started](#getting-started)
+- [Architecture Decisions](#architecture-decisions)
+- [Getting Started & Scripts](#getting-started--scripts)
 - [Deploying to Vercel](#deploying-to-vercel)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 - [Known Limitations](#known-limitations)
@@ -26,80 +29,118 @@ No-code in-app survey popup builder with an instant live phone preview. Craft mu
 
 ---
 
-## Highlights
+## Why Poppin? Uniqueness & Effectiveness
 
-- **Real Builder Engine in the Hero**: Instead of static marketing mockups, the landing page embeds the builder's actual `SurveyPreview` phone wired straight into the shared `useSurveyStore` alongside live hero controls (**Accent swatches**, **Corner radius slider**, **4 Option layouts**, **Display delay**, collapsible **Backdrop & Title font**, **Randomize**, **Reset**, and **Copy JSON**).
-- **Zero-Save Instant Sync**: Every edit across Content, Logic, and Styling updates the mobile preview live and autosaves to `localStorage` with a 40-step Undo/Redo history stack.
-- **Branching Logic & Flow Visualization**: Attach option-level rules (`Go to Question N`, `Go to Thank You`, or `End survey`) and inspect the entire campaign graph inside the interactive **Flow map** modal.
-- **10 Modular Styling Groups & 4 Built-in Presets**: Control appearance, per-corner radii, display delays, backdrop dimmers, typography (12 Google Fonts + System UI), 4 option layouts, selected/unselected/comment box states, CTA styling, 6 SVG cross icons (+ custom SVG/PNG upload up to 2 MB), and Thank You screen styling.
-- **Thank You Media & Confetti**: Upload validated PNG, JPG, JPEG, GIF, or Lottie (`.json`) animations up to 5 MB with interactive preview confetti bursts and configurable redirects (`Close`, `URL`, `Restart`, `Next survey`).
-- **Survey Reports Dashboard**: Inspect response funnels, per-question answer distributions, device mix, and searchable respondent comments across live preview submissions and archived campaigns (`Onboarding Flow v2.4`, `Checkout Exit Pulse`, `Feature Discovery Q3`), export CSV reports, or reopen any archived survey directly in `/app`.
-- **Developer Export & Embed Snippets**: Export or import campaign JSON files anytime, or copy generated **React TSX**, **HTML/JS SDK**, and raw **JSON** snippets from the **Embed** modal.
-- **Editorial Paper Light Mode + Dark Mode**: Warm Paper (`#F4EFE6`) and Cloud (`#FFFDF8`) light theme by default with a synchronized Light/Dark theme toggle shared across `/` and `/app`.
+Most feedback tools hide customization behind nested modals, delay visual feedback until publish time, or lock mobile previews inside static screenshots. **Poppin** is engineered around immediate visual truth and tactile studio speed:
 
----
-
-## Product Architecture
-
-### Landing Page (`/`)
-
-| Section             | Index  | Component                                             | Purpose                                                                                                                                                                                                                                                 |
-| ------------------- | ------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Navbar**          | —      | `LandingNavbar`                                       | Sticky header with wordmark, `Preview` → `How it works` → `Features` links, scroll progress rule, quick nav button (`⌘/`), theme toggle, and `Open the builder` CTA.                                                                                    |
-| **Hero**            | `(00)` | `LandingHero`, `LandingHeroPhone`, `HeroLiveControls` | Left-aligned `Instrument Serif` headline, CTAs with deep-link config handoff to `/app`, interactive **Live Controls** card (`SpotlightCard`), and right-side live `SurveyPreview` phone framed with a CSS conic border beam and pointer spotlight ring. |
-| **Ticker**          | —      | `LandingMarquee`                                      | Pause-on-hover mono feature strip highlighting core capabilities.                                                                                                                                                                                       |
-| **Workflow**        | `(01)` | `LandingSteps`                                        | Native CSS sticky stacked cards (`Content`, `Styling`, `Preview`) paired with preloaded SVG workspace previews and cursor spotlight borders.                                                                                                            |
-| **Product Anatomy** | `(02)` | `LandingBento`                                        | Asymmetric 4-tile interactive bento showing live option add/delete, branching logic rules, animated 4-corner radius preview, and cross-button styles + Lottie screen.                                                                                   |
-| **Theme Presets**   | `(03)` | `LandingPresetsGallery`                               | Live specimens of all 4 builder presets (**Minimal**, **Neon Night**, **Sunset**, **Corporate**) that restyle the hero phone on click.                                                                                                                  |
-| **Questions**       | `(04)` | `LandingFaq`                                          | Clean 4-item accordion answering persistence, branching, uploaded media formats, and export workflows.                                                                                                                                                  |
-| **CTA & Contact**   | `(05)` | `LandingFooter`                                       | Final dark Ink (`#141414`) CTA band, feedback/contact form, and bottom colophon with **Built by Isha**, email, LinkedIn, and GitHub links.                                                                                                              |
-
-### Builder Studio (`/app`)
-
-- **Content Tab** (`src/components/content/`):
-  - **Introduction**: Survey page count stepper (`1–20`) preserving existing questions when resizing, deletion safeguards for customized pages, and quick jump pills.
-  - **Question Editors**: Question title, subtitle, dynamic answer options (min 2 enforced in store and UI, auto-focus new option, drag-to-reorder handles), optional Additional Comments toggle, Answer Logic rule builder, and customizable CTA text.
-  - **Thank You Screen**: Enable/disable toggle, validated media upload (PNG/JPG/JPEG/GIF/Lottie `.json` ≤ 5 MB), title, subtitle, CTA label, and redirect target action (`Close`, `URL`, `Restart`, `Next survey`).
-- **Styling Tab** (`src/components/styling/`):
-  - Searchable accordion across 10 groups (`Appearance`, `Question title`, `Question subtitle`, `Option list`, `Selected option`, `Unselected option`, `Comment box`, `Submit CTA`, `Cross button`, `Thank You`) with per-section Reset and 4 theme presets.
-- **Sticky Mobile Preview** (`src/components/preview/`):
-  - Framed `390×844` iOS viewport (`sm` / `md` / `lg` scale presets + `compactHeight` mode), Light/Dark host app simulation, live delay countdown timer + Replay button, screen jump selector, real interactive tapping & logic progression, and responsive drawer for smaller screens.
-
-### Reports & Campaign Archive
-
-- Accessible from the workspace header (`Reports` mode inside `/app`).
-- Automatically records real preview survey completions into local state alongside 3 pre-seeded baseline campaigns (`Onboarding Flow v2.4`, `Checkout Exit Pulse`, `Feature Discovery Q3`).
-- Includes response simulation for testing dashboards, option share bars, device distribution (`iOS`, `Android`, `Web`), searchable respondent comments, CSV export, and one-click **Open in builder**.
+1. **Real Builder Engine in the Hero**: Instead of a fake hero graphic, `/` embeds the exact `SurveyPreview` phone component shared with `/app`, wired straight to the Zustand store. Visitors test accent colors, corner radius, all 4 option layouts, display delay, backdrop opacity, and title fonts live on first load—then click **Open the builder** to carry those exact choices straight into `/app`.
+2. **Zero-Save Instant Sync**: Every edit across Content, Branching Logic, or Styling renders immediately inside the mobile popup and autosaves to `localStorage` with a **40-step Undo / Redo** stack (`Ctrl+Z` / `Ctrl+Shift+Z`).
+3. **Editorial Paper Identity ("Not AI-Generic")**: Designed in Warm Paper (`#F4EFE6`), Cloud cards (`#FFFDF8`), Butter (`#F6D86B`), Ink (`#141414`), Moss (`#2F5D3A`), and a focused Vermilion (`#FF4F2B`) accent, pairing **Instrument Serif** display headlines, **DM Sans** body UI, and **JetBrains Mono** index labels—with a full Dark Mode toggle shared between `/` and `/app`.
+4. **Full Campaign Lifecycle in One Place**: Author questions, define conditional routing, inspect the visual branching graph (**Flow map**), simulate user submissions in the phone, inspect aggregated analytics and historical benchmarks in **Reports**, and copy production **React TSX**, **HTML/JS**, or **JSON** code cleanly.
+5. **Restrained, Zero-Bloat Motion**: An on-demand 2D `<canvas>` `InteractiveDotGrid` gently zooms monochrome grey paper dots near the cursor with zero idle CPU usage, paired with CSS conic phone bezel lighting, `SpotlightCard` edge glow, `Magnet` pull, and `ClickSpark` feedback—all respecting `prefers-reduced-motion`.
 
 ---
 
-## Tech Stack & Third-Party Credits
+## End-to-End Site & Product Walkthrough
 
-### Core Dependencies (`package.json`)
+### 1. Editorial Landing Page (`/`)
 
-| Category                 | Packages                                                                                  | Purpose                                                                  |
-| ------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **Core & Routing**       | `react` (`^19.3.1`), `react-dom`, `react-router-dom` (`^7.18.8`), `typescript` (`~5.7.3`) | UI runtime, multi-route SPA (`/` + `/app`), strict TypeScript            |
-| **Build & Styling**      | `vite` (`^8.4.3`), `tailwindcss` (`^4.3.5`), `@tailwindcss/vite`, `clsx`                  | Fast ESM bundling, Rolldown chunk splitting, utility styling             |
-| **State Management**     | `zustand` (`^5.1.0`), `immer` (`^11.2.15`)                                                | Immutable campaign state, `localStorage` persistence, 40-step Undo/Redo  |
-| **Motion & Celebration** | `motion` (`^15.0.3`), `lottie-react` (`^3.1.2`), `canvas-confetti` (`^1.9.4`)             | Reduced-motion-aware transitions, spring tabs, Lottie playback, confetti |
-| **UI & Controls**        | `lucide-react`, `react-colorful`, `nanoid`                                                | Crisp icons, hex/alpha color pickers, collision-free entity IDs          |
-| **Tooling**              | `eslint`, `typescript-eslint`, `prettier`                                                 | Strict lint rules (`no-explicit-any: error`) & formatting                |
+| Section                        | Index  | Components                                            | What It Does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | ------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Navbar**                     | —      | `LandingNavbar`                                       | Sticky header with scroll progress bar, `Poppin` editorial serif wordmark, navigation (`Preview`, `How it works`, `Features`), `⌘/` quick-nav button, Light/Dark theme switcher, mobile drawer, and `Open the builder` CTA.                                                                                                                                                                                                                                                                         |
+| **Hero**                       | `(00)` | `LandingHero`, `LandingHeroPhone`, `HeroLiveControls` | Left column features staggered `Instrument Serif` headline, CTAs with state handoff + idle/hover chunk prefetching, and the **Live Controls** spotlight card (**Accent swatches**, **Corner radius slider**, **4 Option layouts**, **Display delay `0s / 2s / 4s`**, collapsible **Backdrop & Title font**, **Randomize**, **Reset**, **Copy JSON**). Right column displays the interactive `SurveyPreview` phone framed with an orbital `.phone-border-beam` and pointer-reactive bezel spotlight. |
+| **Feature Ticker**             | —      | `LandingMarquee`, `Marquee`                           | Smooth pause-on-hover horizontal ticker highlighting core studio capabilities.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Workflow Stack**             | `(01)` | `LandingSteps`                                        | Three CSS-sticky editorial cards (**Content**, **Styling**, **Preview**) wrapped in `SpotlightCard` with visual preview specimens (`/shots/step-*.svg`).                                                                                                                                                                                                                                                                                                                                            |
+| **Product Anatomy**            | `(02)` | `LandingBento`                                        | Asymmetric 4-tile interactive bento grid letting visitors add/remove live option rows, preview answer branching (`Thank you / Follow-up / End`), toggle corner radius softness, and switch Thank You media modes (**Lottie**, **GIF**, **Image**).                                                                                                                                                                                                                                                  |
+| **Theme Presets Gallery**      | `(03)` | `LandingPresetsGallery`                               | Live specimens of Poppin's 4 built-in themes (**Minimal**, **Midnight Ink**, **Warm Paper**, **Corporate**); clicking any card restyles the hero phone instantaneously.                                                                                                                                                                                                                                                                                                                             |
+| **FAQ**                        | `(04)` | `LandingFaq`                                          | Crisp 4-question accordion answering autosave, branching logic, supported Thank You media formats, and app integration.                                                                                                                                                                                                                                                                                                                                                                             |
+| **Final CTA & Contact Footer** | `(05)` | `LandingFooter`                                       | Dark Ink editorial closing CTA (`Magnet` + `StarBorder` + `ClickSpark`), interactive **Contact us** card (`ishapr1210@gmail.com` copy helper, Email, LinkedIn, GitHub, topic chips & feedback note form), and `Built by Isha` colophon.                                                                                                                                                                                                                                                             |
+| **Quick Navigation**           | —      | `LandingQuickNav`                                     | Minimal command modal (`/` or `⌘K`) to jump cleanly to sections or open `/app`.                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
-### UI Pattern Credits
+---
 
-| Component / Pattern                                                                                                                                 | License                   | Source                              |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------- |
-| `StarBorder` (`src/components/landing/vendor/`) & `CountUp`, `SpotlightCard`, `Magnet`, `ClickSpark`, `RubberSegment` (`src/components/reactbits/`) | MIT + Commons Clause v1.0 | [React Bits](https://reactbits.dev) |
-| `Marquee` (`src/components/landing/vendor/`)                                                                                                        | MIT                       | [Magic UI](https://magicui.design)  |
+### 2. Split-Screen Survey Builder (`/app`)
+
+Built inside `AppShell` (`Header` + `TabSwitcher`), splitting the workspace into a ~60% left configuration panel (**Content**, **Styling**, and **Reports** views) and a sticky ~40% right **Live Mobile Preview** (collapsing cleanly into a responsive mobile drawer on viewports under `1024px`).
+
+#### Content Tab (`src/components/content/`)
+
+- **Survey Setup (`IntroductionSection`)**: Step number of survey pages between `1` and `20`. Adding pages creates clean default questions; reducing pages preserves remaining answers and prompts confirmation if an edited question is about to be trimmed. Includes live question jump chips.
+- **Question Editor (`QuestionEditor`, `OptionsEditor`)**: Configure per-question title, subtitle/description, custom submit button CTA label, and an **Additional Comment Box** toggle. Manage answer options with a 2-option minimum guard, auto-focus on add, inline delete, and drag/reorder controls.
+- **Branching Logic Engine (`LogicEditor` + `src/utils/logic.ts`)**: Attach option-level rules (`If answer is [option] → Go to Question N / Go to Thank You / End survey`). Prevents self-targeting loops, cleans up orphaned rules automatically on option deletion, and evaluates multi-select (`checkbox`) answers in priority rule order.
+- **Thank You Screen (`ThankYouEditor`)**: Enable/disable Thank You screen, upload validated **PNG, JPG, JPEG, GIF, or Lottie (`.json`)** files up to `5 MB`, customize title/subtitle/CTA text, and choose completion actions (`Close survey`, `Redirect to URL` with URL validation, `Restart survey`, or `Next survey`).
+
+#### Styling Tab (`src/components/styling/`)
+
+Search across **10 modular styling sections**, reset any single group independently, reset everything at once, or switch instantaneously between **Minimal**, **Midnight Ink**, **Warm Paper**, and **Corporate** presets:
+
+1. **Appearance**: Card background color, independent 4-corner border radius (`0–48px`) with link lock, timed display delay (`0–15s`), backdrop overlay color, and backdrop opacity (`0–100%`).
+2. **Question Title** (`TextStyling`): Font family (12 options: Inter, Poppins, Roboto, Montserrat, Playfair Display, Lora, DM Sans, Space Grotesk, Nunito, Merriweather, Source Code Pro, System UI), font size, weight, Bold/Italic/Underline toggles, alignment, and 4-side margins.
+3. **Question Subtitle** (`TextStyling`): Independent subtitle typography, color, alignment, and spacing.
+4. **Option List**: 4 layouts (**Radio**, **Checkbox**, **Filled**, and 2-column **Alternative** grid), row height, bullet spacing, option gap, and corner radius.
+5. **Selected Option** (`OptionStateStyling`): Active fill, border color/width, text color, and option font overrides.
+6. **Unselected Option** (`OptionStateStyling`): Resting fill, border, text color, and typography.
+7. **Comment Box** (`OptionStateStyling`): Styling for optional free-text comment inputs.
+8. **CTA Button** (`ButtonStyling`): Full-width toggle, width/height, fill/text/border colors, typography, per-corner radius, alignment, and margins.
+9. **Cross / Close Button**: Toggle visibility, choose from **6 built-in SVG styles** (`Classic`, `Rounded`, `Circle`, `Square`, `Thin`, `Bold`) or **Custom upload** (`SVG`/`PNG` up to `2 MB`), plus colors, size, and margins.
+10. **Thank You Screen** (`ThankYouStyling`, `TextStyling`, `ImageStyling`, `ButtonStyling`): Media width/height/radius, Thank You title & subtitle typography, and completion CTA styling.
+
+---
+
+### 3. Live Phone Preview Engine
+
+- **Realistic Device Frame (`PhoneFrame`)**: Logical `390×844` iOS-style viewport (and `720px` compact hero height) with Dynamic Island, status bar, home indicator, and interactive `RubberSegment` scale switcher (`sm`, `md`, `lg`).
+- **Host App Simulation**: Toggle between Light and Dark mock host app backgrounds behind your survey backdrop.
+- **Timed Delay & Replay**: When `delaySeconds > 0`, clicking **Replay** plays a live `Appears in Ns...` chip before animating the popup in.
+- **Confetti & Safe Redirect Simulation**: Reaching Thank You fires a `canvas-confetti` burst (respecting reduced motion), while external redirects trigger safe toast previews instead of navigating away mid-edit.
+
+---
+
+### 4. Survey Reports & Campaign Archive
+
+- Open the **Reports** tab inside `/app` to review both **live submissions captured from the preview phone** and **3 pre-seeded previous surveys** (`Onboarding Flow v2.4`, `Checkout Exit Pulse`, `Feature Discovery Q3`).
+- Includes campaign switcher, completion/response KPIs, per-question option distribution bars, device breakdown, searchable comment feed, **Simulate Response** generator, **Export CSV**, and **Open in builder** to load any archived survey back into the editor for iteration.
+
+---
+
+### 5. Flow Map, Embed Generator & Command Palette
+
+- **Flow Map (`FlowMapModal`)**: Visual diagram of every question, option logic branch, and termination outcome; click any node to jump the phone preview directly to that screen.
+- **Embed Code Generator (`EmbedCodeModal`)**: Live generated **React TSX**, **HTML/JS SDK**, and raw **JSON** tabs with one-click copy.
+- **Command Palette (`CommandPaletteModal`, `Ctrl+K` / `⌘K`)**: Jump screens, switch tabs, apply presets, or toggle Light/Dark mode from anywhere in `/app`.
+- **JSON Import & Export**: Export full portable campaign `.json` files or import saved configurations anytime.
+
+---
+
+## How It Works (User Journey)
+
+1. **Explore & Tweak on `/`**: Try accent colors, corner radius, option layout, and delay in the hero **Live Controls** while watching the real phone preview update on the right.
+2. **Carry Into Studio (`/app`)**: Click **Open the builder** to transfer your live hero config via `configTransfer.ts` into the full workspace.
+3. **Author Content & Logic**: Set question count (`1–20`), edit prompts and options, toggle optional comments, define option branching rules, and attach a Lottie/GIF/image Thank You screen.
+4. **Fine-Tune Styling & Test**: Refine all 10 styling groups, test desktop/mobile preview sizes, replay entry delays, and submit sample answers to log results in **Reports**.
+5. **Ship**: Export campaign JSON or copy the generated **React TSX** / **HTML/JS** snippet from the **Embed** modal.
+
+---
+
+## Tech Stack & Libraries
+
+| Category                   | Technology                                                                                                                                                               | Purpose                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| **Core**                   | React 19, TypeScript (strict), Vite 8, `react-router-dom`                                                                                                                | Routing (`/`, `/app`, `*`), strict type safety, fast HMR & build                     |
+| **Styling**                | Tailwind CSS v4 (`@tailwindcss/vite`), inline `CSSProperties`                                                                                                            | Editorial Paper & Builder themes + zero-latency preview styles                       |
+| **State & History**        | Zustand v5, `immer`, `zustand/middleware` (`persist`)                                                                                                                    | Unified store, `localStorage` autosave, 40-step Undo/Redo                            |
+| **Animation & Effects**    | `motion` (`motion/react`), `canvas-confetti`                                                                                                                             | Smooth transitions, `layoutId` pills, confetti (`MotionConfig reducedMotion="user"`) |
+| **Interactive Components** | [React Bits](https://reactbits.dev) (`ClickSpark`, `CountUp`, `Magnet`, `RubberSegment`, `SpotlightCard`, `StarBorder`) & [Magic UI](https://magicui.design) (`Marquee`) | Copied in-repo component primitives (`MIT` / `MIT + Commons Clause v1.0`)            |
+| **Media & Pickers**        | `lottie-react`, `react-colorful`, `lucide-react`                                                                                                                         | Lazy Lottie rendering, hex/alpha pickers, UI iconography                             |
+| **Utilities & Quality**    | `nanoid`, `clsx`, ESLint, `typescript-eslint`, Prettier                                                                                                                  | IDs, conditional classes, zero-`any` linting & formatting                            |
 
 ---
 
 ## Performance & Motion Engineering
 
-- **Critical Fonts Only at Boot**: `index.html` preloads only the 3 editorial fonts (`Instrument Serif`, `DM Sans`, `JetBrains Mono`) so first paint stays fast; extended builder fonts load asynchronously on demand via `loadBuilderFonts()` in [src/utils/loadFonts.ts](src/utils/loadFonts.ts).
-- **Zero-Idle-CPU Interactive Dot Grid**: [src/components/landing/InteractiveDotGrid.tsx](src/components/landing/InteractiveDotGrid.tsx) batches unhovered dots in a single canvas `fill()`, only runs `requestAnimationFrame` while pointer velocity or click waves are active, and disables animations under `prefers-reduced-motion`.
-- **Route & Chunk Splitting**: Lazy route loading for `/app`, `ReportsPage`, `LazyLottie`, and modals, paired with explicit Vite `codeSplitting.groups` (`react-vendor`, `motion-vendor`, `lottie-vendor`) in [vite.config.ts](vite.config.ts) and idle + hover route prefetching via [src/utils/prefetch.ts](src/utils/prefetch.ts).
+- **Split Font Loading (`index.html` + `src/utils/loadFonts.ts`)**: Only 3 core families (`DM Sans`, `Instrument Serif`, `JetBrains Mono`) load upfront on initial paint; the remaining extended builder typefaces load asynchronously when opening `/app` or expanding `"More controls"`.
+- **On-Demand Dot Grid (`InteractiveDotGrid.tsx`)**: Batches normal grey grid dots in one canvas path and only animates near the pointer or active click waves—dropping to `0%` idle CPU when stationary.
+- **Route & Chunk Splitting (`vite.config.ts` + `src/utils/prefetch.ts`)**: Splits `react-vendor`, `motion-vendor`, and `lottie-vendor`, lazy-loads `ReportsPage`, `LazyLottie`, and modals, and prefetches `/app` on idle and CTA hover/focus.
 
 ---
 
@@ -107,62 +148,61 @@ No-code in-app survey popup builder with an instant live phone preview. Craft mu
 
 ```text
 public/
-  favicon.svg
-  og-image.svg
-  robots.txt
-  sitemap.xml
-  shots/                     # SVG UI previews rendered inside workflow step cards
+  favicon.svg                  # Brand SVG icon
+  og-image.svg                 # Social share Open Graph artwork
+  robots.txt                   # Search crawler config
+  sitemap.xml                  # Route sitemap
+  shots/                       # Step specimen SVGs (step-content, step-styling, step-preview)
 src/
-  main.tsx
-  App.tsx                    # React Router setup (/, /app, * -> NotFoundPage)
-  index.css                  # Editorial Paper/Ink CSS variables, grain, GPU border beam
+  main.tsx                     # App entrypoint
+  App.tsx                      # BrowserRouter routes (/, /app, *)
+  index.css                    # Design tokens, Editorial fonts, GPU border beam & keyframes
   constants/
-    brand.ts                 # Single-source brand name, tagline, author & repository links
+    brand.ts                   # Single source for brand name, URLs, and author details
   data/
-    builderMetadata.ts       # Shared styling group schemas, cross styles, layouts & counts
+    builderMetadata.ts         # Option layouts, cross styles, real counts, and styling explorer metadata
   types/
-    survey.ts                # Full TypeScript models for survey schema & store state
+    survey.ts                  # Campaign, styling, logic, preset, and report TypeScript interfaces
   store/
-    useSurveyStore.ts        # Zustand + Immer + localStorage persist + Undo/Redo stack
-    useToastStore.ts         # Toast queue state
-    defaults.ts              # Default campaign, font list, and 4 theme presets
-    reportSeeds.ts           # Pre-seeded historical survey campaigns for Reports tab
+    useSurveyStore.ts          # Zustand + Immer + Persist store + 40-step history + report log actions
+    useToastStore.ts           # Notification queue
+    defaults.ts                # Default campaign, 12 fonts, and 4 presets
+    reportSeeds.ts             # Pre-seeded previous campaigns for Reports archive
   utils/
-    analytics.ts             # Event tracking hook helper
-    configTransfer.ts        # Hero -> Builder deep-link state serialization
-    fileHelpers.ts           # Image/SVG/Lottie validation & base64 conversion
-    loadFonts.ts             # Lazy Google Fonts loader for extended builder typography
-    logic.ts                 # Conditional branching next-screen evaluator
-    prefetch.ts              # Idle & hover chunk prefetcher for /app
-    styleHelpers.ts          # Styling config -> inline CSSProperties mappers & path helpers
+    analytics.ts               # Event tracking helper
+    configTransfer.ts          # Hero <-> Builder deep-link state serialization
+    fileHelpers.ts             # Media/icon validation (size, MIME, Lottie metadata) & base64 conversion
+    loadFonts.ts               # Deferred Google Fonts loader for extended typography
+    logic.ts                   # Option-level branching rule resolver
+    prefetch.ts                # Idle & hover route chunk prefetcher
+    styleHelpers.ts            # Config -> CSSProperties mappers & dot-path state helper
   pages/
-    LandingPage.tsx          # / marketing landing page
-    BuilderPage.tsx          # /app builder & reports workbench
-    NotFoundPage.tsx         # 404 fallback page
+    LandingPage.tsx            # Marketing studio landing page (/)
+    BuilderPage.tsx            # Builder workspace & Reports container (/app)
+    NotFoundPage.tsx           # Styled 404 page
   components/
-    landing/                 # LandingNavbar, InteractiveDotGrid, Hero, Bento, Presets, FAQ, Footer
-    reactbits/               # ClickSpark, CountUp, Magnet, RubberSegment, SpotlightCard
-    layout/                  # AppShell, Header, TabSwitcher
-    content/                 # ContentTab, IntroductionSection, QuestionEditor, OptionsEditor, LogicEditor, ThankYouEditor
-    styling/                 # StylingTab + 10 modular styling editors
-    preview/                 # PhoneFrame, SurveyPreview, QuestionScreen, ThankYouScreen, OptionItem, CommentBox, CrossButton
-    modals/                  # CommandPaletteModal, EmbedCodeModal, FlowMapModal
-    reports/                 # ReportsPage analytics & previous campaigns view
-    ui/                      # Reusable form primitives, ColorField, FileUpload, LazyLottie, HoverSurface, Toasts
+    landing/                   # InteractiveDotGrid, Navbar, Hero, HeroPhone, Marquee, Steps, Bento, Presets, FAQ, Footer, QuickNav, vendor/
+    reactbits/                 # ClickSpark, CountUp, Magnet, RubberSegment, SpotlightCard
+    layout/                    # AppShell, Header, TabSwitcher
+    content/                   # ContentTab, IntroductionSection, QuestionEditor, OptionsEditor, LogicEditor, ThankYouEditor
+    styling/                   # StylingTab + 10 modular styling editors
+    preview/                   # PhoneFrame, SurveyPreview, PreviewBackdrop, QuestionScreen, OptionItem, CommentBox, CrossButton, ThankYouScreen, PreviewControls
+    modals/                    # CommandPaletteModal, EmbedCodeModal, FlowMapModal
+    reports/                   # ReportsPage analytics & previous campaigns view
+    ui/                        # Reusable inputs, ColorField, FileUpload, FontFamilySelect, HoverSurface, LazyLottie, Toasts
 ```
 
 ---
 
-## Design System & Architecture Decisions
+## Architecture Decisions
 
-1. **Single Store with Immer & History (`src/store/useSurveyStore.ts`)**: Content and styling updates flow through a unified store where `past`/`future` maintain up to 40 undoable snapshots excluded from `localStorage` persistence.
-2. **DRY Reusable Styling Panels**: `TextStyling` drives 4 typography targets (`questionTitle`, `questionSubtitle`, `thankYou.title`, `thankYou.subtitle`); `OptionStateStyling` drives `selectedOption`, `unselectedOption`, and `comment`; `ButtonStyling` drives `cta` and `thankYou.button`.
-3. **Hero Config Handoff (`src/utils/configTransfer.ts`)**: Clicking **Open the builder** from the landing page transfers any live edits made in the hero controls directly into `/app` cleanly.
-4. **Editorial Paper Palette**: Warm Paper (`#F4EFE6`), Cloud cards (`#FFFDF8`), Ink (`#141414`), Butter (`#F6D86B`), Moss (`#2F5D3A`), and single Vermilion accent (`#FF4F2B`), paired with Light/Dark theme support.
+1. **DRY Reusable Styling Panels**: `TextStyling` powers 4 targets (`questionTitle`, `questionSubtitle`, `thankYou.title`, `thankYou.subtitle`), `OptionStateStyling` powers 3 (`selectedOption`, `unselectedOption`, `comment`), and `ButtonStyling` powers 2 (`cta`, `thankYou.button`) via unified `updateStyling(path, value)` mutations.
+2. **History Without Bloat**: `useSurveyStore` snapshots content/styling mutations up to `40` steps in memory (`past`/`future`) while `partialize` excludes history stacks from `localStorage`.
+3. **Validated Media Storage**: Uploads verify extension + MIME type + `5 MB` cap (Thank You) or `2 MB` cap (custom close icon), and verify Lottie JSON structure (`v`, `layers`, `fr`) before encoding.
 
 ---
 
-## Getting Started
+## Getting Started & Scripts
 
 ```bash
 # 1. Clone the repository
@@ -172,12 +212,13 @@ cd Poppin-The-Survey-Studio
 # 2. Install dependencies
 npm install
 
-# 3. Start development server
+# 3. Start local dev server (http://localhost:5173)
 npm run dev
 
-# 4. Run checks & production build
+# 4. Verify types, lint, format, and build
 npx tsc --noEmit
 npm run lint
+npm run format
 npm run build
 npm run preview
 ```
@@ -186,7 +227,7 @@ npm run preview
 
 ## Deploying to Vercel
 
-[vercel.json](vercel.json) includes SPA catch-all rewrites (`/(.*) -> /index.html`) so deep links to `/app` work cleanly.
+[vercel.json](vercel.json) configures SPA catch-all rewrites (`/(.*) -> /index.html`) so direct visits and refreshes to `/app` work seamlessly.
 
 ### Vercel CLI
 
@@ -195,9 +236,9 @@ npm i -g vercel
 vercel --prod
 ```
 
-### Vercel Git Integration
+### Vercel Dashboard
 
-1. Push this repository to GitHub (`main`).
+1. Push to GitHub (`main`).
 2. Import `IshaPrajapati/Poppin-The-Survey-Studio` at [vercel.com/new](https://vercel.com/new).
 3. Keep the detected **Vite** preset (`Build Command`: `npm run build`, `Output Directory`: `dist`) and click **Deploy**.
 
@@ -205,19 +246,20 @@ vercel --prod
 
 ## Keyboard Shortcuts
 
-| Shortcut                                 | Action                                    |
-| ---------------------------------------- | ----------------------------------------- |
-| `Ctrl+K` / `⌘K` (or `/` on landing page) | Open Quick Navigation / Command Palette   |
-| `Ctrl+Z` / `⌘Z`                          | Undo last builder change (up to 40 steps) |
-| `Ctrl+Shift+Z` / `⌘Shift+Z`              | Redo builder change                       |
+| Shortcut                    | Scope            | Action                                            |
+| --------------------------- | ---------------- | ------------------------------------------------- |
+| `/` or `Ctrl+K` / `⌘K`      | `/` (Landing)    | Open Quick Navigation modal                       |
+| `Ctrl+K` / `⌘K`             | `/app` (Builder) | Open Command Palette                              |
+| `Ctrl+Z` / `⌘Z`             | `/app` (Builder) | Undo last content/styling change (up to 40 steps) |
+| `Ctrl+Shift+Z` / `⌘Shift+Z` | `/app` (Builder) | Redo undone change                                |
 
 ---
 
 ## Known Limitations
 
-- **Browser Storage Quota**: Uploaded PNG/JPG/GIF/SVG and Lottie JSON assets persist locally as base64 data URLs in `localStorage` (~5–10 MB browser cap).
-- **Simulated Redirects**: External URL redirects and `"Next survey"` trigger safe preview notifications inside the studio instead of navigating away mid-design.
-- **Client-Side Persistence**: Campaigns and report logs persist locally in your browser without a remote database; use JSON Export/Import to share or back up campaigns across machines.
+- **Browser Storage Quota**: Uploaded images/GIFs/SVGs and Lottie JSONs persist locally as base64 data URLs inside `localStorage` (~5–10 MB total browser quota).
+- **Simulated Redirects**: External redirect URLs and `"Next survey"` actions trigger preview toast notifications instead of leaving the editor mid-flow.
+- **Client-Side Persistence**: Campaigns and analytics logs live locally in the browser without a remote database; use **JSON Export / Import** to move campaigns across devices.
 
 ---
 
@@ -225,6 +267,7 @@ vercel --prod
 
 Built by **Isha Prajapati**
 
-- **GitHub**: [github.com/IshaPrajapati](https://github.com/IshaPrajapati)
+- **GitHub**: [github.com/IshaPrajapati/Poppin-The-Survey-Studio](https://github.com/IshaPrajapati/Poppin-The-Survey-Studio)
+- **Profile**: [github.com/IshaPrajapati](https://github.com/IshaPrajapati)
 - **LinkedIn**: [linkedin.com/in/isha-prajapati-370254299](https://www.linkedin.com/in/isha-prajapati-370254299/)
 - **Email**: [ishapr1210@gmail.com](mailto:ishapr1210@gmail.com)
