@@ -59,7 +59,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                   onChange={(e) =>
                     updateLogicRule(question.id, rule.id, { optionId: e.target.value })
                   }
-                  className="h-8 max-w-[164px] truncate rounded-md border border-black/[0.1] bg-[#f3f0e8] px-2 text-xs font-medium text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
+                  className="h-8 w-full truncate rounded-md border border-black/[0.1] bg-[#f3f0e8] px-2 text-xs font-medium text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6] sm:w-auto sm:max-w-[164px]"
                 >
                   {question.options.map((opt, idx) => (
                     <option key={opt.id} value={opt.id}>
@@ -68,7 +68,7 @@ export function LogicEditor({ question, allQuestions, thankYouEnabled }: LogicEd
                   ))}
                 </select>
 
-                <span className="text-[#737373] dark:text-[#85858b]">â†’</span>
+                <span className="text-[#737373] dark:text-[#85858b]">&rarr;</span>
 
                 <select
                   aria-label="Condition action"

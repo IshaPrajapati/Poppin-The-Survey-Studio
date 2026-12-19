@@ -69,7 +69,7 @@ export function LandingSteps() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="border-b border-[var(--ink-border)] bg-transparent px-5 py-16 transition-colors duration-300 sm:px-8 sm:py-24"
+      className="border-b border-[var(--ink-border)] bg-transparent px-4 py-12 transition-colors duration-300 sm:px-8 sm:py-24"
     >
       <div className="mx-auto max-w-[1360px]">
         <motion.div
@@ -108,7 +108,7 @@ export function LandingSteps() {
               proximity={110}
               spotlightSize={320}
               grain={0}
-              className={`${step.stickyTop} !rounded-none !border !border-[var(--ink-border)] !p-6 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:!border-[#FF4F2B] sm:!p-9`}
+              className={`${step.stickyTop} !rounded-none !border !border-[var(--ink-border)] !p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:!border-[#FF4F2B] sm:!p-9`}
               style={
                 {
                   '--spotlight-card-surface': step.surfaceVar,
@@ -151,7 +151,7 @@ export function LandingSteps() {
                       src={step.shotSrc}
                       alt={step.shotAlt}
                       loading="lazy"
-                      className="h-56 w-full object-cover object-top sm:h-64"
+                      className="h-44 w-full object-cover object-top sm:h-64"
                     />
                   </div>
                 </div>

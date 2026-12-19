@@ -63,7 +63,7 @@ export function LandingHeroPhone({ onReplayReady }: LandingHeroPhoneProps) {
             '--phone-hover': '0',
           } as React.CSSProperties
         }
-        className="group/phone relative max-sm:origin-top max-sm:scale-[0.9] rounded-[46px] p-[3px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+        className="group/phone relative max-sm:-mb-14 max-sm:origin-top max-sm:scale-[0.86] rounded-[46px] p-[3px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
       >
         {/* Subtle animated conic border-beam orbiting the phone bezel */}
         <span
@@ -187,7 +187,7 @@ export function HeroLiveControls({ onReplay }: HeroLiveControlsProps) {
       proximity={110}
       spotlightSize={290}
       grain={0}
-      className="w-full max-w-xl !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[6px_6px_0_var(--shadow-hard)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#FF4F2B] sm:!p-5"
+      className="w-full max-w-xl !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-3.5 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#FF4F2B] sm:!p-5 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
     >
       <div className="mb-3 flex items-center justify-between border-b border-[var(--ink-border)]/25 pb-2.5">
         <span className="font-mono-label text-[10px] tracking-[0.16em] text-[var(--ink-soft)] uppercase">
@@ -415,30 +415,34 @@ export function HeroLiveControls({ onReplay }: HeroLiveControlsProps) {
       </div>
 
       {/* Action Strip: Randomize / Reset / Copy JSON */}
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--ink-border)]/20 pt-3">
+      <div className="mt-3 grid grid-cols-3 gap-1.5 border-t border-[var(--ink-border)]/20 pt-3 sm:flex sm:items-center sm:gap-2">
         <button
           type="button"
           onClick={handleRandomize}
-          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[var(--paper-subtle)] px-2.5 py-1.5 font-mono-label text-[10px] font-medium text-[var(--ink)] uppercase transition-[transform,border-color,box-shadow,color] duration-150 hover:-translate-y-0.5 hover:border-[#FF4F2B] hover:text-[#FF4F2B] hover:shadow-[3px_3px_0_var(--shadow-hard)] active:translate-y-0 active:shadow-none"
+          className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-md border border-[var(--ink-border)] bg-[var(--paper-subtle)] px-1.5 py-2 font-mono-label text-[10px] font-medium text-[var(--ink)] uppercase transition-[transform,border-color,box-shadow,color] duration-150 hover:-translate-y-0.5 hover:border-[#FF4F2B] hover:text-[#FF4F2B] hover:shadow-[3px_3px_0_var(--shadow-hard)] active:translate-y-0 active:shadow-none sm:flex-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5"
         >
-          <Shuffle className="h-3 w-3" />
-          <span>Randomize</span>
+          <Shuffle className="h-3 w-3 shrink-0" />
+          <span className="truncate">Random</span>
         </button>
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[var(--paper-subtle)] px-3 py-1.5 font-mono-label text-[10px] font-medium text-[var(--ink)] uppercase transition-[transform,border-color,box-shadow,color] duration-150 hover:-translate-y-0.5 hover:border-[#FF4F2B] hover:text-[#FF4F2B] hover:shadow-[3px_3px_0_var(--shadow-hard)] active:translate-y-0 active:shadow-none"
+          className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-md border border-[var(--ink-border)] bg-[var(--paper-subtle)] px-2 py-2 font-mono-label text-[10px] font-medium text-[var(--ink)] uppercase transition-[transform,border-color,box-shadow,color] duration-150 hover:-translate-y-0.5 hover:border-[#FF4F2B] hover:text-[#FF4F2B] hover:shadow-[3px_3px_0_var(--shadow-hard)] active:translate-y-0 active:shadow-none sm:gap-1.5 sm:px-3 sm:py-1.5"
         >
-          <RotateCcw className="h-3 w-3" />
+          <RotateCcw className="h-3 w-3 shrink-0" />
           <span>Reset</span>
         </button>
         <button
           type="button"
           onClick={() => void handleCopyJson()}
-          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[var(--ink)] px-2.5 py-1.5 font-mono-label text-[10px] font-medium text-[var(--paper-card)] uppercase transition-[transform,box-shadow,opacity] duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#FF4F2B] active:translate-y-0 active:shadow-none"
+          className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-md border border-[var(--ink-border)] bg-[var(--ink)] px-1.5 py-2 font-mono-label text-[10px] font-medium text-[var(--paper-card)] uppercase transition-[transform,box-shadow,opacity] duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#FF4F2B] active:translate-y-0 active:shadow-none sm:flex-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5"
         >
-          {copiedJson ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-          <span>{copiedJson ? 'Copied' : 'Copy JSON'}</span>
+          {copiedJson ? (
+            <Check className="h-3 w-3 shrink-0" />
+          ) : (
+            <Copy className="h-3 w-3 shrink-0" />
+          )}
+          <span className="truncate">{copiedJson ? 'Copied' : 'Copy JSON'}</span>
         </button>
       </div>
     </SpotlightCard>

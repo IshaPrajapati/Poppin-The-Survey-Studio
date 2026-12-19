@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --bg-deep: #e6e2d8;
     --bg-page: #eeeae2;
     --bg-card: #faf8f3;
@@ -32,6 +33,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     --bg-deep: #0f0f10;
     --bg-page: #141415;
     --bg-card: #19191b;
@@ -74,7 +76,7 @@
       sans-serif;
     background-color: var(--bg-page);
     color: var(--text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

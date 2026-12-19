@@ -14,7 +14,7 @@ export function LandingPresetsGallery() {
     <section
       id="presets"
       aria-labelledby="presets-heading"
-      className="border-b border-[var(--ink-border)] bg-[var(--paper-card)]/75 px-5 py-16 transition-colors duration-300 sm:px-8 sm:py-24"
+      className="border-b border-[var(--ink-border)] bg-[var(--paper-card)] px-4 py-12 transition-colors duration-300 sm:px-8 sm:py-24"
     >
       <div className="mx-auto max-w-[1360px]">
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">

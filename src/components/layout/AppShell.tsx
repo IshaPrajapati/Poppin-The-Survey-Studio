@@ -69,7 +69,7 @@ export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellPr
               exit={{ y: 24, opacity: 0 }}
               transition={{ duration: 0.24, ease: EASE_OUT }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full flex-col items-center overflow-y-auto rounded-t-2xl border-t border-black/[0.1] bg-[#eeeae2] p-4 pb-8 dark:border-white/[0.08] dark:bg-[#141415]"
+              className="relative flex max-h-[92vh] w-full flex-col items-center overflow-y-auto rounded-t-2xl border-t border-black/[0.1] bg-[#eeeae2] px-3 pt-4 pb-8 dark:border-white/[0.08] dark:bg-[#141415] sm:p-4 sm:pb-8"
             >
               <div className="mb-3 flex w-full max-w-md items-center justify-between">
                 <span className="text-sm font-medium text-[#1e293b] dark:text-[#ededed]">

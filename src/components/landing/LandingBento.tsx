@@ -28,7 +28,7 @@ export function LandingBento() {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="border-b border-[var(--ink-border)] bg-transparent px-5 py-16 transition-colors duration-300 sm:px-8 sm:py-24"
+      className="border-b border-[var(--ink-border)] bg-transparent px-4 py-12 transition-colors duration-300 sm:px-8 sm:py-24"
     >
       <div className="mx-auto max-w-[1360px]">
         <motion.div
@@ -62,9 +62,9 @@ export function LandingBento() {
             intensity={0.09}
             borderGlow={0.5}
             grain={0}
-            className="md:col-span-7 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-6 !shadow-[6px_6px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200"
+            className="md:col-span-7 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
               <div>
                 <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
                   Dynamic options
@@ -126,7 +126,7 @@ export function LandingBento() {
             intensity={0.09}
             borderGlow={0.5}
             grain={0}
-            className="md:col-span-5 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-6 !shadow-[6px_6px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200"
+            className="md:col-span-5 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
             <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
               Answer-based logic
@@ -173,7 +173,7 @@ export function LandingBento() {
             intensity={0.09}
             borderGlow={0.5}
             grain={0}
-            className="md:col-span-5 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-6 !shadow-[6px_6px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200"
+            className="md:col-span-5 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
             <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
               Per-corner radius
@@ -222,9 +222,9 @@ export function LandingBento() {
             intensity={0.09}
             borderGlow={0.5}
             grain={0}
-            className="md:col-span-7 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-6 !shadow-[6px_6px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200"
+            className="md:col-span-7 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
               <div>
                 <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
                   Thank you screen &amp; close styles

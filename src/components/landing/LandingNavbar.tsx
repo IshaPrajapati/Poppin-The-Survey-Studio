@@ -87,13 +87,15 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--ink-border)] bg-[var(--paper)]/95 backdrop-blur-sm transition-colors duration-300">
-        <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-14 max-w-[1320px] items-center justify-between px-4 sm:h-16 sm:px-8">
           {/* Wordmark */}
           <a
             href="#top"
             className="group flex items-baseline gap-2.5 text-[var(--ink)] transition-opacity duration-200 hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4F2B]"
           >
-            <span className="font-display text-3xl leading-none tracking-tight">{BRAND_NAME}</span>
+            <span className="font-display text-2xl leading-none tracking-tight sm:text-3xl">
+              {BRAND_NAME}
+            </span>
             <span className="font-mono-label hidden text-[10px] tracking-[0.18em] text-[var(--ink-soft)] uppercase sm:inline">
               Survey Studio
             </span>
@@ -121,7 +123,7 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
           </nav>
 
           {/* Quick-nav + Theme toggle + Primary CTA + Mobile Burger */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             {onOpenQuickNav && (
               <button
                 type="button"
@@ -143,7 +145,7 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
               }}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[var(--ink-border)] bg-[var(--paper-card)] text-[var(--ink)] shadow-[2px_2px_0_var(--shadow-hard)] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[#FF4F2B] hover:text-[#FF4F2B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4F2B]"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[var(--ink-border)] bg-[var(--paper-card)] text-[var(--ink)] shadow-[2px_2px_0_var(--shadow-hard)] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[#FF4F2B] hover:text-[#FF4F2B] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4F2B] sm:h-10 sm:w-10"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -157,9 +159,10 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
                   stashHeroConfigForBuilder(currentConfig);
                   track('cta_open_builder_navbar');
                 }}
-                className="group hidden h-10 items-center justify-center gap-2 rounded-md border border-[var(--ink-border)] bg-[#FF4F2B] px-4 text-sm font-medium text-[#FFFDF8] shadow-[3px_3px_0_var(--shadow-hard)] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:inline-flex"
+                className="group inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[#FF4F2B] px-2.5 text-xs font-medium text-[#FFFDF8] shadow-[2px_2px_0_var(--shadow-hard)] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:h-10 sm:gap-2 sm:px-4 sm:text-sm sm:shadow-[3px_3px_0_var(--shadow-hard)]"
               >
-                <span>Open the builder</span>
+                <span className="sm:hidden">Builder</span>
+                <span className="hidden sm:inline">Open the builder</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </ClickSpark>
@@ -169,7 +172,7 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[var(--ink-border)] bg-[var(--paper-card)] text-[var(--ink)] md:hidden"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[var(--ink-border)] bg-[var(--paper-card)] text-[var(--ink)] md:hidden sm:h-10 sm:w-10"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

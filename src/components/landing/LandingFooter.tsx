@@ -66,7 +66,7 @@ export function LandingFooter() {
   return (
     <footer className="border-t border-[var(--ink-border)] bg-[#141414] text-[#F4EFE6]">
       {/* Top Dark Editorial CTA + Contact Us grid */}
-      <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-12 px-5 pt-20 pb-16 sm:px-8 sm:pt-24 sm:pb-20 lg:grid-cols-12 lg:items-start">
+      <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-10 px-4 pt-14 pb-12 sm:gap-12 sm:px-8 sm:pt-24 sm:pb-20 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
           <p className="font-mono-label text-[11px] font-medium tracking-[0.14em] text-[#F4EFE6]/60 uppercase">
             (05) Start shipping
@@ -124,7 +124,7 @@ export function LandingFooter() {
         {/* Contact Us card with Email, LinkedIn & GitHub */}
         <div
           id="contact"
-          className="border border-[#F4EFE6]/25 bg-[#1B1B1E] p-6 shadow-[6px_6px_0_#000000] lg:col-span-5"
+          className="border border-[#F4EFE6]/25 bg-[#1B1B1E] p-4 shadow-[4px_4px_0_#000000] sm:p-6 sm:shadow-[6px_6px_0_#000000] lg:col-span-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F4EFE6]/15 pb-3">
             <span className="font-mono-label text-[11px] tracking-[0.14em] text-[#F6D86B] uppercase">

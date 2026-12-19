@@ -36,7 +36,7 @@ export function PreviewControls({ onReplay }: PreviewControlsProps) {
   const isDark = builderTheme === 'dark';
 
   return (
-    <div className="mb-4 flex w-full max-w-[390px] flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.1] bg-[#f3f0e8] p-2 dark:border-white/[0.08] dark:bg-[#19191b]">
+    <div className="mb-3 flex w-full max-w-[390px] flex-wrap items-center justify-between gap-1.5 rounded-xl border border-black/[0.1] bg-[#f3f0e8] p-1.5 dark:border-white/[0.08] dark:bg-[#19191b] sm:mb-4 sm:gap-2 sm:p-2">
       <Magnet padding={28} magnetStrength={6} maxOffset={4}>
         <button
           type="button"

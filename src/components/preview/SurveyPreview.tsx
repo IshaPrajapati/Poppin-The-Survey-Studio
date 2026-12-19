@@ -326,11 +326,11 @@ export function SurveyPreview({ compact = false, onReplayReady }: SurveyPreviewP
       borderGlow={0.32}
       spotlightSize={300}
       softness={0.8}
-      className="!rounded-2xl !p-4 sm:!p-5 w-full max-w-[440px] flex flex-col items-center"
+      className="flex w-full max-w-[440px] flex-col items-center !rounded-2xl !p-2.5 sm:!p-5"
     >
       <PreviewControls onReplay={handleReplay} />
 
-      {phoneBody}
+      <div className="flex w-full justify-center max-sm:overflow-hidden">{phoneBody}</div>
 
       {/* Live Session Telemetry Strip */}
       <div className="mt-4 grid w-full max-w-[390px] grid-cols-3 divide-x divide-black/[0.1] rounded-xl border border-black/[0.1] bg-[#f3f0e8] text-center dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-[#141415]">

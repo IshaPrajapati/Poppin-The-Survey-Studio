@@ -20,7 +20,7 @@ export function TabSwitcher({ activeTab, onChange, reportBadge }: TabSwitcherPro
     <div
       role="tablist"
       aria-label="Workspace view"
-      className="relative inline-flex items-center rounded-lg border border-black/[0.1] bg-[#e8e4da] p-1 dark:border-white/[0.08] dark:bg-[#0f0f10]"
+      className="relative flex w-full items-center rounded-lg border border-black/[0.1] bg-[#e8e4da] p-1 dark:border-white/[0.08] dark:bg-[#0f0f10] md:inline-flex md:w-auto"
     >
       {TABS.map((tab) => {
         const Icon = tab.icon;
@@ -33,7 +33,7 @@ export function TabSwitcher({ activeTab, onChange, reportBadge }: TabSwitcherPro
             type="button"
             onClick={() => onChange(tab.id)}
             className={clsx(
-              'relative flex h-7 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors duration-150 sm:text-sm',
+              'relative flex h-7 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors duration-150 md:flex-initial md:px-3 sm:text-sm',
               active
                 ? 'text-[#1e293b] dark:text-[#ededed]'
                 : 'text-[#64748b] hover:text-[#1e293b] dark:text-[#85858b] dark:hover:text-[#ededed]',
