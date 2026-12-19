@@ -2,9 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { useSurveyStore } from '../../store/useSurveyStore';
 import { track } from '../../utils/analytics';
-import { buildBuilderLinkWithConfig, stashHeroConfigForBuilder } from '../../utils/configTransfer';
 import { prefetchBuilderRoute } from '../../utils/prefetch';
 import Magnet from '../reactbits/Magnet';
 import ClickSpark from '../reactbits/ClickSpark';
@@ -14,15 +12,8 @@ const HERO_LINE_WORDS = ['Survey', 'popups,', 'designed'];
 
 export function LandingHero() {
   const prefersReduced = useReducedMotion();
-  const introduction = useSurveyStore((s) => s.introduction);
-  const questions = useSurveyStore((s) => s.questions);
-  const thankYou = useSurveyStore((s) => s.thankYou);
-  const styling = useSurveyStore((s) => s.styling);
 
   const replayFnRef = useRef<(() => void) | null>(null);
-
-  const currentConfig = { introduction, questions, thankYou, styling };
-  const builderHref = buildBuilderLinkWithConfig(currentConfig);
 
   return (
     <section
@@ -99,11 +90,12 @@ export function LandingHero() {
             >
               <Magnet magnetStrength={0.25} maxOffset={10} disabled={Boolean(prefersReduced)}>
                 <Link
-                  to={builderHref}
+                  to="/app"
                   onMouseEnter={prefetchBuilderRoute}
                   onFocus={prefetchBuilderRoute}
+                  onTouchStart={prefetchBuilderRoute}
+                  onPointerDown={prefetchBuilderRoute}
                   onClick={() => {
-                    stashHeroConfigForBuilder(currentConfig);
                     track('cta_open_builder_hero');
                   }}
                   className="group inline-flex items-center gap-2.5 border border-[var(--ink-border)] bg-[#FF4F2B] px-5 py-3 text-sm font-semibold text-[#FFFDF8] shadow-[4px_4px_0_var(--shadow-hard)] transition-transform duration-150 ease-out active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_var(--shadow-hard)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4F2B] sm:gap-3 sm:px-6 sm:py-3.5 sm:shadow-[6px_6px_0_var(--shadow-hard)]"

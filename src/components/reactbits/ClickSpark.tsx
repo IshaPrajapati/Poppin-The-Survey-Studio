@@ -511,7 +511,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
     return (
       <div
         ref={rootRef}
-        className={`relative isolate h-full w-full ${className}`.trim()}
+        className={`relative isolate ${className || 'h-full w-full'}`.trim()}
         style={style}
       >
         {children}

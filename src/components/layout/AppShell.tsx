@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Smartphone, X } from 'lucide-react';
 import { Header } from './Header';
@@ -13,6 +13,17 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellProps) {
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#eeeae2] text-[#1e293b] transition-colors duration-300 ease-out dark:bg-[#141415] dark:text-[#ededed]">
@@ -31,30 +42,34 @@ export function AppShell({ leftPanel, rightPanel, fullWidthContent }: AppShellPr
               {leftPanel}
             </section>
 
-            <aside aria-label="Live mobile preview" className="hidden lg:col-span-5 lg:block">
-              <div className="sticky top-20 flex min-h-[calc(100vh-104px)] flex-col items-center justify-center">
-                {rightPanel}
-              </div>
-            </aside>
+            {isDesktop && (
+              <aside aria-label="Live mobile preview" className="lg:col-span-5">
+                <div className="sticky top-20 flex min-h-[calc(100vh-104px)] flex-col items-center justify-center">
+                  {rightPanel}
+                </div>
+              </aside>
+            )}
           </main>
 
           {/* Mobile floating Preview trigger */}
-          <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 lg:hidden">
-            <button
-              type="button"
-              onClick={() => setMobilePreviewOpen(true)}
-              className="flex h-10 items-center gap-2 rounded-lg bg-[#1e293b] px-4 text-sm font-medium text-[#faf8f3] shadow-md transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-[#ededed] dark:text-[#141415]"
-            >
-              <Smartphone className="h-4 w-4" strokeWidth={1.5} />
-              <span>Preview</span>
-            </button>
-          </div>
+          {!isDesktop && (
+            <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2">
+              <button
+                type="button"
+                onClick={() => setMobilePreviewOpen(true)}
+                className="flex h-10 items-center gap-2 rounded-lg bg-[#1e293b] px-4 text-sm font-medium text-[#faf8f3] shadow-md transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-[#ededed] dark:text-[#141415]"
+              >
+                <Smartphone className="h-4 w-4" strokeWidth={1.5} />
+                <span>Preview</span>
+              </button>
+            </div>
+          )}
         </>
       )}
 
       {/* Mobile slide-up preview drawer */}
       <AnimatePresence>
-        {mobilePreviewOpen && (
+        {!isDesktop && mobilePreviewOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

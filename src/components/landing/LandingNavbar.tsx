@@ -5,7 +5,6 @@ import { ArrowRight, Command, Menu, Moon, Sun, X } from 'lucide-react';
 import { BRAND_NAME } from '../../constants/brand';
 import { useSurveyStore } from '../../store/useSurveyStore';
 import { track } from '../../utils/analytics';
-import { buildBuilderLinkWithConfig, stashHeroConfigForBuilder } from '../../utils/configTransfer';
 import { prefetchBuilderRoute } from '../../utils/prefetch';
 import ClickSpark from '../reactbits/ClickSpark';
 
@@ -27,15 +26,8 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
   const [activeId, setActiveId] = useState<string>('hero-preview');
 
   const theme = useSurveyStore((s) => s.ui.theme);
-  const introduction = useSurveyStore((s) => s.introduction);
-  const questions = useSurveyStore((s) => s.questions);
-  const thankYou = useSurveyStore((s) => s.thankYou);
-  const styling = useSurveyStore((s) => s.styling);
   const setTheme = useSurveyStore((s) => s.setTheme);
   const isDark = theme === 'dark';
-
-  const currentConfig = { introduction, questions, thankYou, styling };
-  const builderHref = buildBuilderLinkWithConfig(currentConfig);
 
   useEffect(() => {
     const onScroll = () => {
@@ -150,16 +142,23 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
-            <ClickSpark sparkColor="#FF4F2B" sparkCount={6} sparkRadius={20} duration={360}>
+            <ClickSpark
+              sparkColor="#FF4F2B"
+              sparkCount={6}
+              sparkRadius={20}
+              duration={360}
+              className="inline-flex shrink-0"
+            >
               <Link
-                to={builderHref}
+                to="/app"
                 onMouseEnter={prefetchBuilderRoute}
                 onFocus={prefetchBuilderRoute}
+                onTouchStart={prefetchBuilderRoute}
+                onPointerDown={prefetchBuilderRoute}
                 onClick={() => {
-                  stashHeroConfigForBuilder(currentConfig);
                   track('cta_open_builder_navbar');
                 }}
-                className="group inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[#FF4F2B] px-2.5 text-xs font-medium text-[#FFFDF8] shadow-[2px_2px_0_var(--shadow-hard)] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:h-10 sm:gap-2 sm:px-4 sm:text-sm sm:shadow-[3px_3px_0_var(--shadow-hard)]"
+                className="group inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[#FF4F2B] px-3 text-xs font-medium text-[#FFFDF8] shadow-[2px_2px_0_var(--shadow-hard)] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:h-10 sm:gap-2 sm:px-4 sm:text-sm sm:shadow-[3px_3px_0_var(--shadow-hard)]"
               >
                 <span className="sm:hidden">Builder</span>
                 <span className="hidden sm:inline">Open the builder</span>
@@ -233,9 +232,10 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
             </nav>
 
             <Link
-              to={builderHref}
+              to="/app"
+              onTouchStart={prefetchBuilderRoute}
+              onPointerDown={prefetchBuilderRoute}
               onClick={() => {
-                stashHeroConfigForBuilder(currentConfig);
                 setMenuOpen(false);
                 track('cta_open_builder_mobile_menu');
               }}

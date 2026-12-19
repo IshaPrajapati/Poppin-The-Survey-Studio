@@ -5,10 +5,8 @@ import { ArrowRight, ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react'
 import StarBorder from './vendor/StarBorder';
 import Magnet from '../reactbits/Magnet';
 import ClickSpark from '../reactbits/ClickSpark';
-import { useSurveyStore } from '../../store/useSurveyStore';
 import { useToastStore } from '../../store/useToastStore';
 import { track } from '../../utils/analytics';
-import { buildBuilderLinkWithConfig, stashHeroConfigForBuilder } from '../../utils/configTransfer';
 import { prefetchBuilderRoute } from '../../utils/prefetch';
 import {
   AUTHOR_EMAIL,
@@ -23,10 +21,6 @@ const TOPICS = ['Feedback', 'Partnership', 'Bug report'] as const;
 
 export function LandingFooter() {
   const prefersReduced = useReducedMotion();
-  const introduction = useSurveyStore((s) => s.introduction);
-  const questions = useSurveyStore((s) => s.questions);
-  const thankYou = useSurveyStore((s) => s.thankYou);
-  const styling = useSurveyStore((s) => s.styling);
   const showToast = useToastStore((s) => s.showToast);
 
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>('Feedback');
@@ -34,9 +28,6 @@ export function LandingFooter() {
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const currentConfig = { introduction, questions, thankYou, styling };
-  const builderHref = buildBuilderLinkWithConfig(currentConfig);
 
   const handleCopyEmail = async () => {
     try {
@@ -103,11 +94,12 @@ export function LandingFooter() {
                   className="!p-0"
                 >
                   <Link
-                    to={builderHref}
+                    to="/app"
                     onMouseEnter={prefetchBuilderRoute}
                     onFocus={prefetchBuilderRoute}
+                    onTouchStart={prefetchBuilderRoute}
+                    onPointerDown={prefetchBuilderRoute}
                     onClick={() => {
-                      stashHeroConfigForBuilder(currentConfig);
                       track('cta_open_builder_footer');
                     }}
                     className="group inline-flex items-center gap-3 border border-[#F4EFE6] bg-[#FF4F2B] px-7 py-4 text-sm font-semibold text-[#FFFDF8] shadow-[6px_6px_0_#F4EFE6] transition-transform duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6D86B]"

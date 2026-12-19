@@ -31,16 +31,16 @@ export function LandingPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    // Preload Builder route quietly after initial paint so navigating to /app feels instant
+    // Preload Builder route early after first paint so tapping Builder on mobile feels instant
     const idleWindow = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     if (idleWindow.requestIdleCallback) {
-      const id = idleWindow.requestIdleCallback(() => prefetchBuilderRoute(), { timeout: 1800 });
+      const id = idleWindow.requestIdleCallback(() => prefetchBuilderRoute(), { timeout: 350 });
       return () => idleWindow.cancelIdleCallback?.(id);
     }
-    const timer = window.setTimeout(prefetchBuilderRoute, 1200);
+    const timer = window.setTimeout(prefetchBuilderRoute, 120);
     return () => window.clearTimeout(timer);
   }, []);
 
