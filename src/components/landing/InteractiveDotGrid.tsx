@@ -238,6 +238,24 @@ export function InteractiveDotGrid() {
       schedule();
     };
 
+    const handleTouchStart = (e: TouchEvent) => {
+      if (prefersReduced) return;
+      const touch = e.touches[0];
+      if (!touch) return;
+      if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
+      lastTouchX = touch.clientX;
+      targetX = touch.clientX;
+      targetY = touch.clientY;
+      pointerActive = true;
+      waves.push({ x: touch.clientX, y: touch.clientY, startedAt: performance.now() });
+      if (waves.length > 4) waves.shift();
+      touchFadeTimer = window.setTimeout(() => {
+        pointerActive = false;
+        schedule();
+      }, 850);
+      schedule();
+    };
+
     const handleTouchEnd = () => {
       if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
       touchFadeTimer = window.setTimeout(() => {
@@ -275,6 +293,7 @@ export function InteractiveDotGrid() {
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('touchend', handleTouchEnd, { passive: true });
     window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
@@ -288,6 +307,7 @@ export function InteractiveDotGrid() {
       if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('touchend', handleTouchEnd);
       window.removeEventListener('touchcancel', handleTouchEnd);

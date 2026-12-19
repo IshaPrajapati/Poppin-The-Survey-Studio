@@ -31,17 +31,9 @@ export function LandingPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    // Preload Builder route early after first paint so tapping Builder on mobile feels instant
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (idleWindow.requestIdleCallback) {
-      const id = idleWindow.requestIdleCallback(() => prefetchBuilderRoute(), { timeout: 350 });
-      return () => idleWindow.cancelIdleCallback?.(id);
-    }
-    const timer = window.setTimeout(prefetchBuilderRoute, 120);
-    return () => window.clearTimeout(timer);
+    // Preload Builder route right after first paint so mobile navigation to /app is instant
+    const raf = window.requestAnimationFrame(() => prefetchBuilderRoute());
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   return (

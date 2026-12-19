@@ -30,7 +30,7 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
 
   useEffect(() => {
     if (!open) return;
-    const handlePointerDown = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
@@ -38,10 +38,10 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
-    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKey);
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKey);
     };
   }, [open]);
@@ -87,7 +87,7 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-xl border border-black/[0.12] bg-[#faf8f3] p-3 shadow-xl dark:border-white/[0.12] dark:bg-[#19191b]"
+            className="absolute left-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-3rem)] rounded-xl border border-black/[0.12] bg-[#faf8f3] p-3 shadow-xl dark:border-white/[0.12] dark:bg-[#19191b]"
           >
             <HexColorPicker color={value} onChange={onChange} className="!h-36 !w-full" />
             <div className="mt-3 grid grid-cols-6 gap-1.5">

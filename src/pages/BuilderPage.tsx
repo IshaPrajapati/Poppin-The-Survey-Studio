@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { useSurveyStore } from '../store/useSurveyStore';
 import { useToastStore } from '../store/useToastStore';
@@ -7,23 +7,11 @@ import { loadBuilderFonts } from '../utils/loadFonts';
 import { AppShell } from '../components/layout/AppShell';
 import { ContentTab } from '../components/content/ContentTab';
 import { StylingTab } from '../components/styling/StylingTab';
+import { ReportsPage } from '../components/reports/ReportsPage';
 import { SurveyPreview } from '../components/preview/SurveyPreview';
 import { ToastContainer } from '../components/ui/ToastContainer';
 
-const ReportsPage = lazy(() =>
-  import('../components/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })),
-);
-
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-
-function PanelFallback() {
-  return (
-    <div className="space-y-3">
-      <div className="h-24 rounded-xl border border-black/[0.1] bg-[#faf8f3] dark:border-white/[0.08] dark:bg-[#19191b]" />
-      <div className="h-44 rounded-xl border border-black/[0.1] bg-[#faf8f3] dark:border-white/[0.08] dark:bg-[#19191b]" />
-    </div>
-  );
-}
 
 export function BuilderPage() {
   const activeTab = useSurveyStore((s) => s.ui.activeTab);
@@ -51,16 +39,14 @@ export function BuilderPage() {
       <AppShell
         fullWidthContent={
           activeTab === 'reports' ? (
-            <Suspense fallback={<PanelFallback />}>
-              <motion.div
-                key="reports-page"
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.16, ease: EASE_OUT }}
-              >
-                <ReportsPage />
-              </motion.div>
-            </Suspense>
+            <motion.div
+              key="reports-page"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.14, ease: EASE_OUT }}
+            >
+              <ReportsPage />
+            </motion.div>
           ) : undefined
         }
         leftPanel={
@@ -69,7 +55,7 @@ export function BuilderPage() {
               key="styling-tab"
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.16, ease: EASE_OUT }}
+              transition={{ duration: 0.14, ease: EASE_OUT }}
             >
               <StylingTab />
             </motion.div>
@@ -78,7 +64,7 @@ export function BuilderPage() {
               key="content-tab"
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.16, ease: EASE_OUT }}
+              transition={{ duration: 0.14, ease: EASE_OUT }}
             >
               <ContentTab />
             </motion.div>

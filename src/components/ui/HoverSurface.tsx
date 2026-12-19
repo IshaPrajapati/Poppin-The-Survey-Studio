@@ -14,8 +14,10 @@ interface HoverSurfaceProps extends HTMLAttributes<HTMLDivElement> {
  */
 export function HoverSurface({
   children,
+  lift = false,
   className = '',
   onPointerMove,
+  onPointerDown,
   onPointerLeave,
   ...rest
 }: HoverSurfaceProps) {
@@ -23,13 +25,18 @@ export function HoverSurface({
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = ref.current;
-    if (el && e.pointerType !== 'touch') {
+    if (el) {
       const rect = el.getBoundingClientRect();
       el.style.setProperty('--hx', `${e.clientX - rect.left}px`);
       el.style.setProperty('--hy', `${e.clientY - rect.top}px`);
       el.style.setProperty('--ho', '1');
     }
     onPointerMove?.(e);
+  };
+
+  const handleDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    handleMove(e);
+    onPointerDown?.(e);
   };
 
   const handleLeave = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -43,8 +50,11 @@ export function HoverSurface({
   return (
     <motion.div
       ref={ref}
+      whileHover={lift ? { y: -2 } : undefined}
+      whileTap={lift ? { scale: 0.99 } : undefined}
       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
       onPointerMove={handleMove}
+      onPointerDown={handleDown}
       onPointerLeave={handleLeave}
       className={clsx('group/hover relative overflow-hidden', className)}
       {...(rest as Record<string, unknown>)}

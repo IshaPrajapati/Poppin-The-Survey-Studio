@@ -461,7 +461,7 @@ export function ReportsPage() {
                           {camp.status === 'live'
                             ? 'Active draft'
                             : formatRelativeTime(camp.updatedAt, referenceNow)}{' '}
-                          Â· {camp.config.questions.length} pages
+                          &middot; {camp.config.questions.length} pages
                         </p>
                       </div>
                       <span className="font-mono-spec shrink-0 rounded-md border border-black/[0.1] bg-[#f1eee6] px-2 py-0.5 text-[11px] text-[#475569] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#a1a1a6]">
@@ -652,7 +652,7 @@ export function ReportsPage() {
                         </h4>
                       </div>
                       <p className="font-mono-spec mt-0.5 text-xs text-[#64748b] dark:text-[#85858b]">
-                        {item.totalSelections} selections Â· {item.commentCount} comments
+                        {item.totalSelections} selections &middot; {item.commentCount} comments
                       </p>
                     </div>
 
@@ -763,7 +763,7 @@ export function ReportsPage() {
                     onChange={(e) => setCommentQuery(e.target.value)}
                     placeholder="Filter comments"
                     aria-label="Filter respondent comments"
-                    className="h-7 w-40 rounded-md border border-black/[0.1] bg-[#f3f0e8] px-2.5 text-xs text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6]"
+                    className="h-7 w-full rounded-md border border-black/[0.1] bg-[#f3f0e8] px-2.5 text-xs text-[#1e293b] outline-none focus:border-[#2563eb] dark:border-white/[0.08] dark:bg-[#232325] dark:text-[#ededed] dark:focus:border-[#3b82f6] sm:w-40"
                   />
                 </div>
 
@@ -783,10 +783,10 @@ export function ReportsPage() {
                         </p>
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#737373] dark:text-[#85858b]">
                           <span>
-                            Q{item.questionIndex + 1} Â· {item.optionLabels.join(', ')}
+                            Q{item.questionIndex + 1} &middot; {item.optionLabels.join(', ')}
                           </span>
                           <span className="font-mono-spec">
-                            {item.deviceSize} Â·{' '}
+                            {item.deviceSize} &middot;{' '}
                             {formatRelativeTime(item.submittedAt, referenceNow)}
                           </span>
                         </div>

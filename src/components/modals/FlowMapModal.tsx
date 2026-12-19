@@ -135,7 +135,7 @@ export function FlowMapModal({ open, onClose }: FlowMapModalProps) {
                               </div>
                               <p className="mt-0.5 text-xs text-[#737373] dark:text-[#85858b]">
                                 {q.options.length} options
-                                {q.commentsEnabled ? ' Â· Comments enabled' : ''}
+                                {q.commentsEnabled ? ' · Comments enabled' : ''}
                               </p>
                             </div>
                           </button>

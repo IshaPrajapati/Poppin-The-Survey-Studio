@@ -33,7 +33,7 @@ export function Section({
   const headerRef = useRef<HTMLDivElement>(null);
 
   const handleHeaderMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'touch' || !headerRef.current) return;
+    if (!headerRef.current) return;
     const rect = headerRef.current.getBoundingClientRect();
     headerRef.current.style.setProperty('--sx', `${e.clientX - rect.left}px`);
     headerRef.current.style.setProperty('--sy', `${e.clientY - rect.top}px`);
@@ -60,6 +60,7 @@ export function Section({
         aria-expanded={isOpen}
         onClick={onToggle}
         onPointerMove={handleHeaderMove}
+        onPointerDown={handleHeaderMove}
         onPointerLeave={handleHeaderLeave}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {

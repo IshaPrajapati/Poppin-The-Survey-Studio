@@ -64,7 +64,7 @@ export function LandingHeroPhone({ onReplayReady }: LandingHeroPhoneProps) {
             '--phone-hover': '0',
           } as React.CSSProperties
         }
-        className="group/phone relative max-sm:-mb-14 max-sm:origin-top max-sm:scale-[0.86] rounded-[46px] p-[3px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+        className="group/phone relative max-[360px]:-mb-24 max-[360px]:origin-top max-[360px]:scale-[0.76] max-sm:-mb-14 max-sm:origin-top max-sm:scale-[0.86] rounded-[46px] p-[3px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
       >
         {/* Subtle animated conic border-beam orbiting the phone bezel */}
         <span
