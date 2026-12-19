@@ -17,7 +17,7 @@ export function LandingPresetsGallery() {
       className="border-b border-[var(--ink-border)] bg-[var(--paper-card)] px-4 py-12 transition-colors duration-300 sm:px-8 sm:py-24"
     >
       <div className="mx-auto max-w-[1360px]">
-        <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col items-center justify-between gap-4 text-center md:flex-row md:items-end md:text-left">
           <div>
             <p className="font-mono-label text-[11px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase">
               (03) One-click theme presets · {STYLING_PRESETS.length} palettes
@@ -54,7 +54,7 @@ export function LandingPresetsGallery() {
                   showToast(`Applied "${preset.name}" preset to live preview`, 'success');
                 }}
                 aria-pressed={isActive}
-                className={`group flex cursor-pointer flex-col justify-between border p-4 text-left transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 active:scale-[0.99] ${
+                className={`group mx-auto flex w-full max-w-sm cursor-pointer flex-col justify-between border p-4 text-left transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 active:scale-[0.99] sm:max-w-none ${
                   isActive
                     ? 'border-[#FF4F2B] bg-[var(--paper-butter)] shadow-[6px_6px_0_#FF4F2B]'
                     : 'border-[var(--ink-border)] bg-[var(--paper)] shadow-[5px_5px_0_var(--shadow-hard)] hover:border-[#FF4F2B] hover:shadow-[7px_7px_0_#FF4F2B]'

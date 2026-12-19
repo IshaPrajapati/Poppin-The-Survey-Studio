@@ -130,10 +130,10 @@ export function LandingNavbar({ onOpenQuickNav }: LandingNavbarProps) {
                 onClick={onOpenQuickNav}
                 title="Quick section search (/ or Ctrl+K)"
                 aria-label="Open quick navigation palette"
-                className="hidden h-10 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[var(--paper-card)] px-2.5 font-mono-label text-[11px] text-[var(--ink-muted)] transition-colors hover:border-[#FF4F2B] hover:text-[var(--ink)] lg:inline-flex"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[var(--ink-border)] bg-[var(--paper-card)] font-mono-label text-[11px] text-[var(--ink-muted)] transition-colors hover:border-[#FF4F2B] hover:text-[var(--ink)] sm:h-10 sm:w-auto sm:px-2.5"
               >
                 <Command className="h-3.5 w-3.5" />
-                <span>/</span>
+                <span className="hidden sm:inline">/</span>
               </button>
             )}
 

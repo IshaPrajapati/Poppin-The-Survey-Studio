@@ -31,10 +31,10 @@ export function LandingFaq() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-24"
+      className="mx-auto max-w-[1320px] px-4 py-14 sm:px-8 sm:py-24"
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+      <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12">
+        <div className="text-center lg:col-span-4 lg:text-left">
           <p className="font-mono-label text-xs tracking-[0.16em] text-[var(--ink-soft)] uppercase">
             (04) Questions
           </p>

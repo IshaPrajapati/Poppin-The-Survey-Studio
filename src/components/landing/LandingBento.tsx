@@ -36,7 +36,7 @@ export function LandingBento() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"
+          className="mb-10 flex flex-col items-center justify-between gap-3 text-center sm:mb-12 md:flex-row md:items-end md:gap-4 md:text-left"
         >
           <div>
             <p className="font-mono-label text-[11px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase">
@@ -54,17 +54,17 @@ export function LandingBento() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-12">
           {/* Tile 1: Dynamic Options (7 cols) */}
           <SpotlightCard
             theme={isDark ? 'dark' : 'light'}
             spotlightColor="#FF4F2B"
-            intensity={0.09}
-            borderGlow={0.5}
+            intensity={0.11}
+            borderGlow={0.75}
             grain={0}
             className="md:col-span-7 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
-            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
+            <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:items-start sm:gap-4 sm:text-left">
               <div>
                 <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
                   Dynamic options
@@ -76,7 +76,7 @@ export function LandingBento() {
               <button
                 type="button"
                 onClick={handleAddOption}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1 border border-[var(--ink-border)] bg-[var(--paper-subtle)] px-2.5 py-1 font-mono-label text-[10px] font-semibold text-[var(--ink)] uppercase transition-colors hover:bg-[#F6D86B] hover:text-[#141414]"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1 border border-[var(--ink-border)] bg-[var(--paper-subtle)] px-3 py-1.5 font-mono-label text-[10px] font-semibold text-[var(--ink)] uppercase transition-colors hover:bg-[#F6D86B] hover:text-[#141414]"
               >
                 <Plus className="h-3 w-3" />
                 {options.length >= 4 ? 'Reset' : 'Add row'}
@@ -123,20 +123,22 @@ export function LandingBento() {
           <SpotlightCard
             theme={isDark ? 'dark' : 'light'}
             spotlightColor="#FF4F2B"
-            intensity={0.09}
-            borderGlow={0.5}
+            intensity={0.11}
+            borderGlow={0.75}
             grain={0}
             className="md:col-span-5 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
-            <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
-              Answer-based logic
-            </span>
-            <p className="mt-1 text-base font-medium text-[var(--ink)]">
-              Branch any answer to another question, Thank You, or close.
-            </p>
+            <div className="text-center sm:text-left">
+              <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
+                Answer-based logic
+              </span>
+              <p className="mt-1 text-base font-medium text-[var(--ink)]">
+                Branch any answer to another question, Thank You, or close.
+              </p>
+            </div>
 
-            <div className="mt-6 border border-[var(--ink-border)] bg-[var(--paper-subtle)]/70 p-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink)]">
+            <div className="mt-5 border border-[var(--ink-border)] bg-[var(--paper-subtle)]/70 p-4 text-center sm:mt-6 sm:text-left">
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-[var(--ink)] sm:justify-start">
                 <span className="font-mono-label text-[10px] text-[var(--ink-soft)] uppercase">
                   If
                 </span>
@@ -161,7 +163,7 @@ export function LandingBento() {
                 </button>
               </div>
               <p className="mt-3 font-mono-label text-[10px] text-[var(--ink-soft)]">
-                Click red target chip to test routing.
+                Tap red target chip to test routing.
               </p>
             </div>
           </SpotlightCard>
@@ -170,17 +172,19 @@ export function LandingBento() {
           <SpotlightCard
             theme={isDark ? 'dark' : 'light'}
             spotlightColor="#FF4F2B"
-            intensity={0.09}
-            borderGlow={0.5}
+            intensity={0.11}
+            borderGlow={0.75}
             grain={0}
             className="md:col-span-5 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
-            <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
-              Per-corner radius
-            </span>
-            <p className="mt-1 text-base font-medium text-[var(--ink)]">
-              Shape every popup corner cleanly with display delay &amp; backdrop tint.
-            </p>
+            <div className="text-center sm:text-left">
+              <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
+                Per-corner radius
+              </span>
+              <p className="mt-1 text-base font-medium text-[var(--ink)]">
+                Shape every popup corner cleanly with display delay &amp; backdrop tint.
+              </p>
+            </div>
 
             <div
               onMouseEnter={() => setRadiusHover(true)}
@@ -195,7 +199,7 @@ export function LandingBento() {
                 }
               }}
               aria-label="Toggle asymmetric corner radius preview"
-              className="mt-5 flex cursor-pointer items-center justify-between gap-4 border border-[var(--ink-border)] bg-[var(--paper-subtle)]/75 p-4 transition-all duration-300 hover:border-[#FF4F2B]"
+              className="mt-5 flex cursor-pointer flex-col items-center justify-between gap-3 border border-[var(--ink-border)] bg-[var(--paper-subtle)]/75 p-4 text-center transition-all duration-300 hover:border-[#FF4F2B] sm:flex-row sm:gap-4 sm:text-left"
               style={{
                 borderTopLeftRadius: radiusHover ? 24 : 4,
                 borderTopRightRadius: radiusHover ? 4 : 20,
@@ -219,12 +223,12 @@ export function LandingBento() {
           <SpotlightCard
             theme={isDark ? 'dark' : 'light'}
             spotlightColor="#FF4F2B"
-            intensity={0.09}
-            borderGlow={0.5}
+            intensity={0.11}
+            borderGlow={0.75}
             grain={0}
             className="md:col-span-7 !rounded-none !border !border-[var(--ink-border)] !bg-[var(--paper-card)] !p-4 !shadow-[4px_4px_0_var(--shadow-hard)] transition-[border-color,box-shadow] duration-200 sm:!p-6 sm:!shadow-[6px_6px_0_var(--shadow-hard)]"
           >
-            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+            <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:items-start sm:text-left">
               <div>
                 <span className="font-mono-label text-[10px] tracking-[0.12em] text-[var(--ink-soft)] uppercase">
                   Thank you screen &amp; close styles
@@ -240,7 +244,7 @@ export function LandingBento() {
                     key={mode}
                     type="button"
                     onClick={() => setThankMedia(mode)}
-                    className={`cursor-pointer px-2 py-1 font-mono-label text-[10px] uppercase transition-colors ${
+                    className={`cursor-pointer px-2.5 py-1 font-mono-label text-[10px] uppercase transition-colors ${
                       thankMedia === mode
                         ? 'bg-[var(--ink)] text-[var(--paper-card)]'
                         : 'bg-[var(--paper-card)] text-[var(--ink)] hover:text-[#FF4F2B]'
@@ -252,7 +256,7 @@ export function LandingBento() {
               </div>
             </div>
 
-            <div className="relative mt-5 flex items-center gap-4 border border-[var(--ink-border)] bg-[var(--paper-subtle)]/75 p-4">
+            <div className="relative mt-5 flex flex-col items-center gap-3 border border-[var(--ink-border)] bg-[var(--paper-subtle)]/75 p-4 text-center sm:flex-row sm:gap-4 sm:text-left">
               <span
                 aria-hidden="true"
                 className="absolute top-2.5 right-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--ink-border)] bg-[var(--paper-card)] text-[var(--ink)]"
@@ -272,7 +276,7 @@ export function LandingBento() {
               >
                 <Sparkles className="h-5 w-5" />
               </motion.div>
-              <div className="pr-8">
+              <div className="sm:pr-8">
                 <p className="font-display text-xl leading-[1.15] text-[var(--ink)]">
                   Response recorded
                 </p>

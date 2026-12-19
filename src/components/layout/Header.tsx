@@ -142,22 +142,22 @@ export function Header() {
   };
 
   const iconBtnClass =
-    'flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f1eee6] text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
+    'flex h-7 w-7 items-center justify-center rounded-lg border border-black/[0.1] bg-[#f1eee6] text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98] sm:h-8 sm:w-8';
 
   const textBtnClass =
-    'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-2 sm:px-2.5 text-xs font-medium text-[#334155] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98]';
+    'flex h-7 w-7 items-center justify-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-0 text-xs font-medium text-[#334155] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:bg-[#232325] dark:hover:text-[#ededed] active:scale-[0.98] sm:h-8 sm:w-auto sm:px-2.5';
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-black/[0.1] bg-[#f7f5ef] dark:border-white/[0.08] dark:bg-[#141415]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           {/* Flat Wordmark & Product Mark linking back to / */}
           <Link
             to="/"
             title="Back to Poppin landing page"
-            className="order-1 group flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] sm:gap-3"
+            className="order-1 group flex items-center gap-1.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] sm:gap-3"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.1] bg-[#1e293b] text-[#faf8f3] transition-transform duration-150 group-hover:scale-[1.03] dark:border-white/[0.1] dark:bg-[#232325]">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-black/[0.1] bg-[#1e293b] text-[#faf8f3] transition-transform duration-150 group-hover:scale-[1.03] dark:border-white/[0.1] dark:bg-[#232325] sm:h-8 sm:w-8">
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
                 <rect
                   x="5"
@@ -198,16 +198,16 @@ export function Header() {
           </div>
 
           {/* Right Actions */}
-          <div className="order-2 flex items-center gap-1 sm:gap-1.5 md:order-3">
+          <div className="order-2 flex items-center gap-[3px] sm:gap-1.5 md:order-3">
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
               title="Command palette (Ctrl+K)"
               aria-label="Open command palette"
-              className="hidden h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-2.5 text-xs text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#85858b] dark:hover:text-[#ededed] md:inline-flex"
+              className="inline-flex h-7 w-7 items-center justify-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] text-xs text-[#475569] transition-colors duration-150 hover:bg-[#e6e2d8] hover:text-[#1e293b] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#85858b] dark:hover:text-[#ededed] sm:h-8 sm:w-8 md:w-auto md:px-2.5"
             >
               <Command className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span className="font-mono-spec text-[11px]">Ctrl+K</span>
+              <span className="font-mono-spec hidden text-[11px] md:inline">Ctrl+K</span>
             </button>
 
             <button
@@ -292,8 +292,8 @@ export function Header() {
               aria-label="Reset all"
               className={
                 confirmReset
-                  ? 'flex h-8 items-center gap-1.5 rounded-lg bg-[#dc2626] px-2.5 text-xs font-medium text-white transition-colors duration-150 dark:bg-[#e5484d] active:scale-[0.98]'
-                  : 'flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-2.5 text-xs font-medium text-[#334155] transition-colors duration-150 hover:border-[#dc2626]/40 hover:text-[#dc2626] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:border-[#e5484d]/40 dark:hover:text-[#e5484d] active:scale-[0.98]'
+                  ? 'flex h-7 items-center gap-1 rounded-lg bg-[#dc2626] px-2 text-xs font-medium text-white transition-colors duration-150 dark:bg-[#e5484d] active:scale-[0.98] sm:h-8 sm:gap-1.5 sm:px-2.5'
+                  : 'flex h-7 w-7 items-center justify-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#f1eee6] px-0 text-xs font-medium text-[#334155] transition-colors duration-150 hover:border-[#dc2626]/40 hover:text-[#dc2626] dark:border-white/[0.08] dark:bg-[#19191b] dark:text-[#a1a1a6] dark:hover:border-[#e5484d]/40 dark:hover:text-[#e5484d] active:scale-[0.98] sm:h-8 sm:w-auto sm:px-2.5'
               }
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} />

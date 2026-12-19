@@ -75,9 +75,9 @@ export function LandingSteps() {
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 flex flex-col justify-between gap-6 border-b border-[var(--ink-border)] pb-8 md:flex-row md:items-end"
+          className="mb-10 flex flex-col items-center justify-between gap-5 border-b border-[var(--ink-border)] pb-8 text-center md:flex-row md:items-end md:text-left"
         >
           <div>
             <p className="font-mono-label text-[11px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase">
@@ -90,73 +90,81 @@ export function LandingSteps() {
               Two tabs. <span className="italic">Zero guesswork.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base md:mx-0">
             Most survey tools bury styling three modals deep. We split authoring and craft right
             beside the phone screen.
           </p>
         </motion.div>
 
-        {/* Native CSS sticky stacked cards with cursor spotlight borders */}
-        <div className="space-y-8 pb-4">
-          {STEPS.map((step) => (
-            <SpotlightCard
+        {/* Native CSS sticky stacked cards with cursor spotlight borders & scroll animation */}
+        <div className="space-y-6 pb-4 sm:space-y-8">
+          {STEPS.map((step, idx) => (
+            <motion.div
               key={step.number}
-              theme={isDark ? 'dark' : 'light'}
-              spotlightColor="#FF4F2B"
-              intensity={isDark ? 0.16 : 0.1}
-              borderGlow={0.85}
-              proximity={110}
-              spotlightSize={320}
-              grain={0}
-              className={`${step.stickyTop} !rounded-none !border !border-[var(--ink-border)] !p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:!border-[#FF4F2B] sm:!p-9`}
-              style={
-                {
-                  '--spotlight-card-surface': step.surfaceVar,
-                  backgroundColor: step.surfaceVar,
-                  boxShadow: '6px 6px 0 var(--shadow-hard)',
-                  color: 'var(--ink)',
-                } as React.CSSProperties
-              }
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.48, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className={step.stickyTop}
             >
-              <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-display text-5xl leading-none text-[var(--ink)] sm:text-6xl">
-                      {step.number}
-                    </span>
-                    <span className="font-mono-label text-[11px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase">
-                      {step.label}
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-4 text-3xl leading-[1.1] text-[var(--ink)] sm:text-4xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-                    {step.body}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-6">
-                  <div className="overflow-hidden border border-[var(--ink-border)] bg-[var(--paper)] shadow-[4px_4px_0_var(--shadow-hard)]">
-                    <div className="flex items-center justify-between border-b border-[var(--ink-border)] bg-[var(--paper-card)] px-3 py-1.5">
-                      <span className="font-mono-label text-[10px] tracking-[0.08em] text-[var(--ink-soft)] uppercase">
-                        {step.tag}
+              <SpotlightCard
+                theme={isDark ? 'dark' : 'light'}
+                spotlightColor="#FF4F2B"
+                intensity={isDark ? 0.16 : 0.1}
+                borderGlow={0.85}
+                proximity={110}
+                spotlightSize={320}
+                grain={0}
+                className="!rounded-none !border !border-[var(--ink-border)] !p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:!border-[#FF4F2B] sm:!p-9"
+                style={
+                  {
+                    '--spotlight-card-surface': step.surfaceVar,
+                    backgroundColor: step.surfaceVar,
+                    boxShadow: '5px 5px 0 var(--shadow-hard)',
+                    color: 'var(--ink)',
+                  } as React.CSSProperties
+                }
+              >
+                <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-7">
+                  <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
+                    <div className="flex items-baseline justify-center gap-3 lg:justify-start lg:gap-4">
+                      <span className="font-display text-5xl leading-none text-[var(--ink)] sm:text-6xl">
+                        {step.number}
                       </span>
-                      <span className="flex items-center gap-1" aria-hidden="true">
-                        <span className="h-2 w-2 rounded-full border border-[var(--ink-border)]" />
-                        <span className="h-2 w-2 rounded-full border border-[var(--ink-border)] bg-[#FF4F2B]" />
+                      <span className="font-mono-label text-[11px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase">
+                        {step.label}
                       </span>
                     </div>
-                    <img
-                      src={step.shotSrc}
-                      alt={step.shotAlt}
-                      loading="lazy"
-                      className="h-44 w-full object-cover object-top sm:h-64"
-                    />
+                    <h3 className="font-display mt-3.5 text-3xl leading-[1.1] text-[var(--ink)] sm:mt-4 sm:text-4xl">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-[var(--ink-muted)] sm:mt-3 sm:text-base">
+                      {step.body}
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-6">
+                    <div className="mx-auto w-full overflow-hidden border border-[var(--ink-border)] bg-[var(--paper)] shadow-[4px_4px_0_var(--shadow-hard)]">
+                      <div className="flex items-center justify-between border-b border-[var(--ink-border)] bg-[var(--paper-card)] px-3 py-1.5">
+                        <span className="font-mono-label truncate pr-2 text-[10px] tracking-[0.08em] text-[var(--ink-soft)] uppercase">
+                          {step.tag}
+                        </span>
+                        <span className="flex shrink-0 items-center gap-1" aria-hidden="true">
+                          <span className="h-2 w-2 rounded-full border border-[var(--ink-border)]" />
+                          <span className="h-2 w-2 rounded-full border border-[var(--ink-border)] bg-[#FF4F2B]" />
+                        </span>
+                      </div>
+                      <img
+                        src={step.shotSrc}
+                        alt={step.shotAlt}
+                        loading="lazy"
+                        className="aspect-[640/420] w-full bg-[var(--paper)] object-contain sm:aspect-auto sm:h-64 sm:object-cover sm:object-top"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </SpotlightCard>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
       </div>

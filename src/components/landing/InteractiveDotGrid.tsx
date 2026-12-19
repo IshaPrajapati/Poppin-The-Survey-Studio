@@ -191,6 +191,8 @@ export function InteractiveDotGrid() {
       }
     };
 
+    let touchFadeTimer: number | null = null;
+
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
       targetX = e.clientX;
@@ -206,9 +208,38 @@ export function InteractiveDotGrid() {
 
     const handlePointerDown = (e: PointerEvent) => {
       if (prefersReduced) return;
+      if (e.pointerType === 'touch') {
+        if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
+        targetX = e.clientX;
+        targetY = e.clientY;
+        pointerActive = true;
+        touchFadeTimer = window.setTimeout(() => {
+          pointerActive = false;
+          schedule();
+        }, 700);
+      }
       waves.push({ x: e.clientX, y: e.clientY, startedAt: performance.now() });
       if (waves.length > 4) waves.shift();
       schedule();
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (prefersReduced) return;
+      const touch = e.touches[0];
+      if (!touch) return;
+      if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
+      targetX = touch.clientX;
+      targetY = touch.clientY;
+      pointerActive = true;
+      schedule();
+    };
+
+    const handleTouchEnd = () => {
+      if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
+      touchFadeTimer = window.setTimeout(() => {
+        pointerActive = false;
+        schedule();
+      }, 550);
     };
 
     const handleScroll = () => {
@@ -228,6 +259,9 @@ export function InteractiveDotGrid() {
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
     document.addEventListener('mouseleave', handlePointerLeave);
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize);
@@ -235,8 +269,12 @@ export function InteractiveDotGrid() {
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', handleTouchEnd);
+      window.removeEventListener('touchcancel', handleTouchEnd);
       document.removeEventListener('mouseleave', handlePointerLeave);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);

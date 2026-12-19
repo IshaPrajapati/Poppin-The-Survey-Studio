@@ -35,7 +35,7 @@ export function LandingHeroPhone({ onReplayReady }: LandingHeroPhoneProps) {
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = bezelRef.current;
-    if (!el || e.pointerType === 'touch') return;
+    if (!el) return;
     const rect = el.getBoundingClientRect();
     el.style.setProperty('--phone-mx', `${e.clientX - rect.left}px`);
     el.style.setProperty('--phone-my', `${e.clientY - rect.top}px`);
@@ -55,6 +55,7 @@ export function LandingHeroPhone({ onReplayReady }: LandingHeroPhoneProps) {
         ref={bezelRef}
         data-preview-engine="shared-survey-preview"
         onPointerMove={handlePointerMove}
+        onPointerDown={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         style={
           {

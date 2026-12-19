@@ -249,6 +249,8 @@ const SpotlightCard = ({
     };
     wakeRef.current = wake;
 
+    let touchGlowTimer = 0;
+
     const onMove = (event: PointerEvent) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
@@ -266,6 +268,7 @@ const SpotlightCard = ({
       wake();
     };
     const onDown = (event: PointerEvent) => {
+      window.clearTimeout(touchGlowTimer);
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
@@ -273,9 +276,14 @@ const SpotlightCard = ({
       wake();
     };
     const onUp = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') pointer.active = false;
-      if (!state.pressed && event.pointerType === 'mouse') return;
       state.pressed = false;
+      if (event.pointerType !== 'mouse') {
+        window.clearTimeout(touchGlowTimer);
+        touchGlowTimer = window.setTimeout(() => {
+          pointer.active = false;
+          wake();
+        }, 900);
+      }
       wake();
     };
     const onFocusIn = (event: FocusEvent) => {
@@ -309,6 +317,7 @@ const SpotlightCard = ({
 
     return () => {
       alive = false;
+      window.clearTimeout(touchGlowTimer);
       cancelAnimationFrame(raf);
       observer.disconnect();
       window.removeEventListener('pointermove', onMove);

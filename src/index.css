@@ -141,26 +141,32 @@
   .animate-marquee,
   .animate-marquee-vertical,
   .animate-spin-slow,
-  .phone-border-beam {
+  .phone-border-beam::before {
     animation: none !important;
   }
 }
 
-@property --phone-beam-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes phone-beam-orbit {
+@keyframes phone-beam-spin {
   to {
-    --phone-beam-angle: 360deg;
+    transform: rotate(360deg);
   }
 }
 
 .phone-border-beam {
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.phone-border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -65%;
   background: conic-gradient(
-    from var(--phone-beam-angle, 0deg),
+    from 0deg,
     transparent 0deg,
     transparent 230deg,
     rgba(255, 79, 43, 0.72) 285deg,
@@ -168,12 +174,8 @@
     rgba(255, 79, 43, 0.35) 350deg,
     transparent 360deg
   );
-  animation: phone-beam-orbit 6.5s linear infinite;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  animation: phone-beam-spin 6.5s linear infinite;
+  will-change: transform;
 }
 
 /* Checkerboard background for transparent/alpha color swatches */
