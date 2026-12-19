@@ -141,6 +141,7 @@ const SpotlightCard = ({
     if (!root || !light || !noise || !edge) return undefined;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const isTouchEnv = window.matchMedia?.('(hover: none), (pointer: coarse)').matches ?? false;
     const state = {
       x: 0,
       y: 0,
@@ -215,14 +216,15 @@ const SpotlightCard = ({
         if (gap === 0) target = 1;
         else if (s.proximity > 0) target = Math.max(0, 1 - gap / s.proximity) ** 2;
       }
-      if (target < 0.6 && s.ambient && state.visible) {
+      const useAmbient = (s.ambient || isTouchEnv) && state.visible;
+      if (target < 0.6 && useAmbient) {
         if (!reduce) state.time += dt;
         const drift = 0.6 - target;
         tx += (rect.width * (0.5 + 0.34 * Math.sin(state.time * 0.43)) - tx) * (drift / 0.6);
         ty += (rect.height * (0.5 + 0.3 * Math.sin(state.time * 0.61 + 1.3)) - ty) * (drift / 0.6);
         target = 0.6;
       }
-      if (state.presence < 0.02 && target > 0 && !s.ambient) {
+      if (state.presence < 0.02 && target > 0 && !useAmbient) {
         state.x = tx;
         state.y = ty;
       }
@@ -239,7 +241,7 @@ const SpotlightCard = ({
       paint(s);
       const moving = Math.abs(tx - state.x) > 0.1 || Math.abs(ty - state.y) > 0.1;
       const settled = !moving && state.presence === target && state.flare === press;
-      if (!settled || (s.ambient && state.visible && !reduce)) raf = requestAnimationFrame(tick);
+      if (!settled || (useAmbient && !reduce)) raf = requestAnimationFrame(tick);
     };
 
     const wake = () => {

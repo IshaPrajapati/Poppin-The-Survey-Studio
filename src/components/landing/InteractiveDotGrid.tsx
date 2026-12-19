@@ -10,12 +10,12 @@ interface ClickWave {
 
 const GAP = 26;
 const BASE_RADIUS = 1.15;
-const MAX_ZOOM_BOOST = 1.3;
-const PROXIMITY = 124;
+const MAX_ZOOM_BOOST = 1.55;
+const PROXIMITY = 128;
 const PROXIMITY_SQ = PROXIMITY * PROXIMITY;
-const PUSH_STRENGTH = 2.0;
-const WAVE_DURATION = 460;
-const WAVE_MAX_RADIUS = 145;
+const PUSH_STRENGTH = 2.2;
+const WAVE_DURATION = 480;
+const WAVE_MAX_RADIUS = 155;
 
 /**
  * Full-page interactive canvas dot grid:
@@ -91,7 +91,7 @@ export function InteractiveDotGrid() {
       const rows = Math.ceil(height / GAP) + 3;
 
       const baseRgb = isDark ? '244, 239, 230' : '20, 20, 20';
-      const baseAlpha = isDark ? 0.08 : 0.075;
+      const baseAlpha = isDark ? 0.085 : 0.08;
 
       // Single fast batched path for all un-hovered grey dots
       ctx.beginPath();
@@ -165,7 +165,7 @@ export function InteractiveDotGrid() {
       // Individual draw only for subtle monochrome grey zoom dots near pointer / click waves
       for (let i = 0; i < hotDots.length; i++) {
         const d = hotDots[i]!;
-        const alpha = baseAlpha + d.t * 0.16;
+        const alpha = baseAlpha + d.t * 0.19;
 
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
@@ -192,6 +192,8 @@ export function InteractiveDotGrid() {
     };
 
     let touchFadeTimer: number | null = null;
+    const isTouchEnv = window.matchMedia?.('(hover: none), (pointer: coarse)').matches ?? false;
+    let lastTouchX = width * 0.5;
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
@@ -210,13 +212,14 @@ export function InteractiveDotGrid() {
       if (prefersReduced) return;
       if (e.pointerType === 'touch') {
         if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
+        lastTouchX = e.clientX;
         targetX = e.clientX;
         targetY = e.clientY;
         pointerActive = true;
         touchFadeTimer = window.setTimeout(() => {
           pointerActive = false;
           schedule();
-        }, 700);
+        }, 850);
       }
       waves.push({ x: e.clientX, y: e.clientY, startedAt: performance.now() });
       if (waves.length > 4) waves.shift();
@@ -228,6 +231,7 @@ export function InteractiveDotGrid() {
       const touch = e.touches[0];
       if (!touch) return;
       if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
+      lastTouchX = touch.clientX;
       targetX = touch.clientX;
       targetY = touch.clientY;
       pointerActive = true;
@@ -239,10 +243,22 @@ export function InteractiveDotGrid() {
       touchFadeTimer = window.setTimeout(() => {
         pointerActive = false;
         schedule();
-      }, 550);
+      }, 650);
     };
 
     const handleScroll = () => {
+      if (!prefersReduced && isTouchEnv) {
+        if (touchFadeTimer !== null) window.clearTimeout(touchFadeTimer);
+        // Subtle monochrome grey dot focal glide as mobile user scrolls
+        const drift = Math.sin(window.scrollY * 0.008) * (width * 0.16);
+        targetX = Math.max(32, Math.min(width - 32, (lastTouchX || width * 0.5) + drift));
+        targetY = height * 0.36;
+        pointerActive = true;
+        touchFadeTimer = window.setTimeout(() => {
+          pointerActive = false;
+          schedule();
+        }, 650);
+      }
       schedule();
     };
 

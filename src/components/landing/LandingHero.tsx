@@ -48,12 +48,14 @@ export function LandingHero() {
                   key={word}
                   initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
+                  whileHover={prefersReduced ? undefined : { y: -4, color: '#FF4F2B' }}
+                  whileTap={prefersReduced ? undefined : { y: -2, scale: 0.98, color: '#FF4F2B' }}
                   transition={{
                     duration: 0.48,
                     delay: idx * 0.045,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="inline-block transition-transform duration-150 ease-out hover:-translate-y-0.5"
+                  className="inline-block cursor-default transition-colors duration-150"
                 >
                   {word}
                 </motion.span>
@@ -62,8 +64,10 @@ export function LandingHero() {
             <motion.span
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
+              whileHover={prefersReduced ? undefined : { x: 4, color: '#FF4F2B' }}
+              whileTap={prefersReduced ? undefined : { scale: 0.985, color: '#FF4F2B' }}
               transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="block pb-1 italic text-[var(--ink)] transition-colors duration-200 hover:text-[#FF4F2B]"
+              className="block cursor-default pb-1 italic text-[var(--ink)] transition-colors duration-200 hover:text-[#FF4F2B]"
             >
               while you watch.
             </motion.span>

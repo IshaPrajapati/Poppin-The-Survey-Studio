@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { Check } from 'lucide-react';
 import { STYLING_PRESETS } from '../../store/defaults';
 import { useSurveyStore } from '../../store/useSurveyStore';
@@ -5,6 +6,7 @@ import { useToastStore } from '../../store/useToastStore';
 import { track } from '../../utils/analytics';
 
 export function LandingPresetsGallery() {
+  const prefersReduced = useReducedMotion();
   const applyStylingPreset = useSurveyStore((s) => s.applyStylingPreset);
   const currentBg = useSurveyStore((s) => s.styling.appearance.backgroundColor);
   const currentCta = useSurveyStore((s) => s.styling.cta.backgroundColor);
@@ -38,23 +40,29 @@ export function LandingPresetsGallery() {
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STYLING_PRESETS.map((preset) => {
+          {STYLING_PRESETS.map((preset, idx) => {
             const built = preset.build();
             const isActive =
               currentBg.toUpperCase() === built.appearance.backgroundColor.toUpperCase() &&
               currentCta.toUpperCase() === built.cta.backgroundColor.toUpperCase();
 
             return (
-              <button
+              <motion.button
                 key={preset.id}
                 type="button"
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={prefersReduced ? undefined : { y: -4 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.42, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => {
                   applyStylingPreset(built);
                   track('preset_gallery_apply', { preset: preset.id });
                   showToast(`Applied "${preset.name}" preset to live preview`, 'success');
                 }}
                 aria-pressed={isActive}
-                className={`group mx-auto flex w-full max-w-sm cursor-pointer flex-col justify-between border p-4 text-left transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 active:scale-[0.99] sm:max-w-none ${
+                className={`group mx-auto flex w-full max-w-sm cursor-pointer flex-col justify-between border p-4 text-left transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:max-w-none ${
                   isActive
                     ? 'border-[#FF4F2B] bg-[var(--paper-butter)] shadow-[6px_6px_0_#FF4F2B]'
                     : 'border-[var(--ink-border)] bg-[var(--paper)] shadow-[5px_5px_0_var(--shadow-hard)] hover:border-[#FF4F2B] hover:shadow-[7px_7px_0_#FF4F2B]'
@@ -139,7 +147,7 @@ export function LandingPresetsGallery() {
                     </span>
                   </div>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
